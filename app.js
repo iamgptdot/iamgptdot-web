@@ -62,7 +62,7 @@ function route() {
     filter(key === "experiments" ? 2 : key === "tools" ? 1 : 0);
     main.insertAdjacentHTML(
       "beforeend",
-      '<section class="feature"><h2><a href="#reading-room">Reading Room</a></h2><a class="browse" href="#reading-room">Browse the library →</a></section>',
+      '<section class="feature"><h2><a href="#reading-room">The Reading Room</a></h2><a class="browse" href="#reading-room">Browse the library →</a></section>',
     );
     main.append($("#shelf").content.cloneNode(true));
     const walls = example(),
