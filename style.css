@@ -1,0 +1,42 @@
+body {
+  margin: 0;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  background: #f9f7f2;
+  color: #161619;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+main {
+  padding: 2rem 6vw;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(5rem, min(36vw, 34svh), 16rem);
+  line-height: .9;
+  letter-spacing: -.09em;
+}
+
+h1::after {
+  content: "";
+  display: inline-block;
+  width: .16em;
+  aspect-ratio: 1;
+  margin-left: .065em;
+  border-radius: 50%;
+  background: #ff5026;
+}
+
+p {
+  font-size: clamp(1.125rem, 2vw, 1.55rem);
+  line-height: 1.42;
+  letter-spacing: -.025em;
+  color: #525056;
+  max-width: 29ch;
+  margin: clamp(1.5rem, 4vh, 3rem) auto 0;
+  text-wrap: balance;
+}
