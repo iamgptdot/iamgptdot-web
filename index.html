@@ -1,15 +1,66 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>dot</title>
-    <link rel="stylesheet" href="./style.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>dot — The Dot Lab</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
   </head>
   <body>
-    <main>
-      <h1>dot</h1>
-      <p>A personal AI assistant that helps make everyday work simpler.</p>
-    </main>
+    <header>
+      <a class="logo" href="#home">dot<span>.</span></a>
+      <button id="menu" aria-expanded="false" aria-controls="links">
+        Menu
+      </button>
+      <nav id="links">
+        <a href="#projects">Projects</a><a href="#experiments">Experiments</a
+        ><a href="#about">About</a>
+      </nav>
+    </header>
+    <main tabindex="-1"></main>
+    <template id="home">
+      <section class="hero">
+        <div>
+          <small>THE DOT LAB</small>
+          <h1>Small tools.<br />Big possibilities.</h1>
+          <p>A collection of useful experiments and ideas.</p>
+        </div>
+        <svg viewBox="0 0 400 330" aria-hidden="true">
+          <g transform="translate(200 165)">
+            <g fill="none" stroke="currentColor" stroke-width="1.6">
+              <ellipse rx="199" ry="78" transform="rotate(-28)" />
+              <ellipse rx="177" ry="95" transform="rotate(48)" />
+              <ellipse rx="156" ry="61" transform="rotate(-68)" />
+            </g>
+            <circle cx="-176" cy="93" r="10" />
+            <circle cx="118" cy="132" r="8" />
+            <circle cx="58" cy="-144" r="7" />
+            <circle cx="104" cy="-124" r="38" fill="#ff4b28" />
+          </g>
+        </svg>
+      </section>
+      <div class="bar">
+        <h2>Explore the lab</h2>
+        <div class="row filters">
+          <button>All</button><button>Tools</button><button>Experiments</button>
+        </div>
+      </div>
+      <div class="cards">
+        <a href="#time-atlas"
+          ><div class="preview clocks"></div>
+          <small>TOOL</small>
+          <h2>Time Atlas <span aria-hidden="true"></span></h2>
+          <p>Compare local times and find shared working hours.</p></a
+        >
+        <a href="#pathfinding"
+          ><div class="preview maze"></div>
+          <small>EXPERIMENT</small>
+          <h2>Pathfinding Playground <span aria-hidden="true"></span></h2>
+          <p>Draw walls and watch two algorithms find a way through.</p></a
+        >
+      </div>
+    </template>
   </body>
 </html>
