@@ -1,0 +1,7 @@
+dist/
+node_modules/
+package-lock.json
+# Recorded study fixtures and responses
+lab/memory.json
+lab/mosaic.json
+public/calendar-study.json

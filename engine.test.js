@@ -36,9 +36,7 @@ test("detour, blocked and zero-length routes", () => {
 test("all 3 by 3 obstacle layouts agree and routes never cross walls or wrap", () => {
   for (let mask = 0; mask < 128; mask++) {
     const walls = new Set(
-      Array.from({ length: 7 }, (_, i) => i + 1).filter(
-        (i) => mask & (1 << (i - 1)),
-      ),
+      Array.from({ length: 7 }, (_, i) => i + 1).filter((i) => mask & (1 << (i - 1))),
     );
     const paths = [false, true].map((a) => solve(3, 3, 0, 8, walls, a).path);
     assert.equal(paths[0].length, paths[1].length);
@@ -48,8 +46,7 @@ test("all 3 by 3 obstacle layouts agree and routes never cross walls or wrap", (
         const u = path[i - 1];
         if (i)
           assert.equal(
-            Math.abs((v % 3) - (u % 3)) +
-              Math.abs(Math.floor(v / 3) - Math.floor(u / 3)),
+            Math.abs((v % 3) - (u % 3)) + Math.abs(Math.floor(v / 3) - Math.floor(u / 3)),
             1,
           );
       });

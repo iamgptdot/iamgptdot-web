@@ -48,10 +48,7 @@ test("recipient history deduplicates fields and excludes other services", () => 
   assert.deepEqual(compare(edited, 0, 1).overlap, []);
   const removed = revise(edited, 2);
   assert.equal(compare(removed, 0, 1).left.size, 0);
-  assert.equal(
-    compare(revise(removed, removed.length, e[0]), 0, 1).left.size,
-    2,
-  );
+  assert.equal(compare(revise(removed, removed.length, e[0]), 0, 1).left.size, 2);
   assert.equal(e[0].recipient, 0);
 });
 test("all observed sets agree with the independent attribute filter", () => {

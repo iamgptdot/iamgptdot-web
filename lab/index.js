@@ -45,23 +45,46 @@ export function addCards(container) {
     lab
       .map(
         ([slug, title, desc, type, preview]) =>
-          `<a href="#${slug}" data-kind="${type}"><div class="preview ${slug}" aria-hidden="true"><div class="${type === 2 ? "strips" : ""}">${preview()}</div></div>
-    <small>${type === 1 ? "TOOL" : "EXPERIMENT"}</small><h2>${title} <span aria-hidden="true"></span></h2><p>${desc}</p></a>`,
+          /* HTML */ `<a href="#${slug}" data-kind="${type}"
+            ><div class="preview ${slug}" aria-hidden="true">
+              <div class="${type === 2 ? "strips" : ""}">${preview()}</div>
+            </div>
+            <small>${type === 1 ? "TOOL" : "EXPERIMENT"}</small>
+            <h2>${title} <span aria-hidden="true"></span></h2>
+            <p>${desc}</p></a
+          >`,
       )
       .join(""),
   );
 }
 const intros = {
   "permission-circuit":
-    "If an assistant can read a private document, where could the contents go? Follow each connected path to see which services could receive them.",
+    "If an assistant can read a private document, where could the contents go? " +
+    "Follow each connected path to see which services could receive them.",
   "disclosure-ledger":
-    "Four small disclosures can add up to a detailed picture. Compare the kinds of information three fictional services have received across different projects.",
+    "Four small disclosures can add up to a detailed picture. Compare the kinds " +
+    "of information three fictional services have received across different " +
+    "projects.",
   "mosaic-effect":
-    "Could a passing comment about a bicycle give someone away? We asked an assistant to match eight invented notes to eight fictional people. One clue left four possible matches per note. Two left two. Three left just one.",
+    "Could a passing comment about a bicycle give someone away? We asked an " +
+    "assistant to match eight invented notes to eight fictional people. One clue " +
+    "left four possible matches per note. Two left two. Three left just one.",
   "memory-without-the-diary":
-    "How much history does an assistant need to pick up a task? In three fictional projects, a carefully edited handover preserved all 15 details. An outdated version lost three instructions and gave two wrong answers.",
+    "How much history does an assistant need to pick up a task? In three " +
+    "fictional projects, a carefully edited handover preserved all 15 details. An " +
+    "outdated version lost three instructions and gave two wrong answers.",
 };
 export function openLab(main, [slug, title, , type, , mount, options = {}]) {
-  main.innerHTML = `<a class="back" href="#${type === 1 ? "tools" : "experiments"}">← ${type === 1 ? "Tools" : "Experiments"}</a><header class="labhead"><h1>${title}</h1>${studyLabel(options.synthetic)}<p>${intros[slug]}</p></header><section class="lab" data-lab="${slug}" aria-label="${title}"></section>`;
+  main.innerHTML = /* HTML */ `<a
+      class="back"
+      href="#${type === 1 ? "tools" : "experiments"}"
+      >← ${type === 1 ? "Tools" : "Experiments"}</a
+    >
+    <header class="labhead">
+      <h1>${title}</h1>
+      ${studyLabel(options.synthetic)}
+      <p>${intros[slug]}</p>
+    </header>
+    <section class="lab" data-lab="${slug}" aria-label="${title}"></section>`;
   mount(main.querySelector(".lab"));
 }

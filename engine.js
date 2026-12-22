@@ -21,17 +21,13 @@ export function local(zone, ms) {
     );
   const [date, time] = formats.get(zone).format(ms).split(" ");
   const minutes = Math.round(
-    (Date.parse(date + "T" + time + "Z") - Math.floor(ms / 60000) * 60000) /
-      60000,
+    (Date.parse(date + "T" + time + "Z") - Math.floor(ms / 60000) * 60000) / 60000,
   );
   const offset = "UTC" + (minutes < 0 ? "−" : "+") + formatMinutes(Math.abs(minutes));
   return { date, time, offset, work: time >= "09:00" && time < "17:00" };
 }
 export function slots(zone, start) {
-  return Array.from(
-    { length: 96 },
-    (_, i) => local(zone, start + i * 900000).work,
-  );
+  return Array.from({ length: 96 }, (_, i) => local(zone, start + i * 900000).work);
 }
 export function solve(width, height, start, end, walls, astar) {
   const x = (i) => i % width,

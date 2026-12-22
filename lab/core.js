@@ -20,9 +20,7 @@ export function revise(events, index, event) {
 
 export function compare(events, a, b) {
   const fields = (name) =>
-    new Set(
-      events.filter((e) => e.recipient === name).flatMap((e) => e.fields),
-    );
+    new Set(events.filter((e) => e.recipient === name).flatMap((e) => e.fields));
   const left = fields(a),
     right = fields(b);
   return {
@@ -49,8 +47,7 @@ export function score(data, run) {
         field,
         expected,
         value,
-        state:
-          value === expected ? "Correct" : value === null ? "Unknown" : "Wrong",
+        state: value === expected ? "Correct" : value === null ? "Unknown" : "Wrong",
       };
     }),
   );

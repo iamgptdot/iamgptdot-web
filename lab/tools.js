@@ -34,62 +34,154 @@ export function wiring(flags = presets[0][1], id = "thumb") {
     .map(([a, b], i) => {
       const [, x, y] = nodes[a],
         [, u, v] = nodes[b];
-      const active = paths.some(
-        (p) => p.includes(a) && p[p.indexOf(a) + 1] === b,
-      );
+      const active = paths.some((p) => p.includes(a) && p[p.indexOf(a) + 1] === b);
       const d =
         x === u
           ? `M${x} ${y + 21}V${v - 28}`
           : `M${x + 55} ${y}H${(x + u) / 2}V${v}H${u - 62}`;
-      return `<path d="${d}" fill="none" stroke-width="3" stroke="${active ? "#ff4b28" : flags[i] ? "#171714" : "#bdbbae"}" ${flags[i] ? `marker-end="url(#${id}${active ? 1 : 0})"` : 'stroke-dasharray="4 5"'}/>`;
+      return /* HTML */ `<path
+        d="${d}"
+        fill="none"
+        stroke-width="3"
+        stroke="${active ? "#ff4b28" : flags[i] ? "#171714" : "#bdbbae"}"
+        ${flags[i] ? `marker-end="url(#${id}${active ? 1 : 0})"` : 'stroke-dasharray="4 5"'}
+      />`;
     })
     .join("");
   return `<svg viewBox="0 0 475 236" aria-hidden="true">
-    <defs>${["#171714", "#ff4b28"].map((c, i) => `<marker id="${id}${i}" markerWidth="4" markerHeight="6" refX="2" refY="3" orient="auto"><path d="M0 0L4 3L0 6Z" fill="${c}"/></marker>`).join("")}</defs>
-    ${lines}${nodes.map(([label, x, y], i) => `<rect x="${x - 55}" y="${y - 21}" width="110" height="42" rx="10" stroke="#171714" fill="${!i ? "#ff4b28" : lit.has(i) ? "#171714" : "#f7f6ef"}"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="16" font-weight="bold" fill="${i && lit.has(i) ? "white" : "#171714"}">${label}</text>`).join("")}</svg>`;
+    <defs>
+      ${["#171714", "#ff4b28"]
+        .map(
+          (c, i) =>
+            /* HTML */ `<marker
+              id="${id}${i}"
+              markerWidth="4"
+              markerHeight="6"
+              refX="2"
+              refY="3"
+              orient="auto"
+              ><path d="M0 0L4 3L0 6Z" fill="${c}"
+            /></marker>`,
+        )
+        .join("")}
+    </defs>
+    ${lines}${nodes
+      .map(
+        ([label, x, y], i) =>
+          /* HTML */ `<rect
+              x="${x - 55}"
+              y="${y - 21}"
+              width="110"
+              height="42"
+              rx="10"
+              stroke="#171714"
+              fill="${!i ? "#ff4b28" : lit.has(i) ? "#171714" : "#f7f6ef"}"
+            /><text
+              x="${x}"
+              y="${y + 5}"
+              text-anchor="middle"
+              font-size="16"
+              font-weight="bold"
+              fill="${i && lit.has(i) ? "white" : "#171714"}"
+              >${label}</text
+            >`,
+      )
+      .join("")}
+  </svg>`;
 }
 const options = (labels) =>
   labels.map((l, i) => `<option value="${i}">${l}</option>`).join("");
 const checks = (labels, key) =>
   labels
     .map(
-      (l, i) =>
-        `<label><input type="checkbox" name="${key}" value="${i}">${l}</label>`,
+      (l, i) => `<label><input type="checkbox" name="${key}" value="${i}">${l}</label>`,
     )
     .join("");
 export function circuit(root) {
-  root.innerHTML = `<p class="prompt"><b>Try Split research.</b> This disconnects the assistant from research and mail. Public research can still use the web. Then switch off Assistant → Provider to model running locally.</p>
-  <div class="actions"><label>Starting setup <select>${options(presets.map((p) => p[0]))}</select></label><button>Reset scenario</button></div>
-  <div class="circuit-board">
-    <div><p class="key">Follow arrows from Documents. Solid lines allow data through. Dashed lines stop it.</p>
-    <div class="drawing"></div><div role="status"></div></div>
-    <div class="switches"><fieldset><legend>Allow connections</legend>${checks(
-      links.map(([a, b]) => name(a) + " → " + name(b)),
-      "wire",
-    )}</fieldset>
-    <label>Mail and web approval<select id="gate">${options(["No check", "Ask in the prompt", "Enforced · awaiting approval"])}</select></label></div>
-  </div>
-  <div class="prose"><h2>Why the provider still matters</h2>
-  <p>A hosted model sends the assistant’s input to its provider even when web access is off. Compare asking the assistant to wait with a rule that actually blocks mail and browsing until you approve. Neither setting controls what the model itself receives.</p>
-  <p>A route means information could travel that way. This diagram checks only the connections you set here. It cannot audit a real service or show whether anything was sent.</p>
-  <a href="#journal/read-only">Read why read-only access still matters →</a></div>`;
+  root.innerHTML = /* HTML */ `<p class="prompt">
+      <b>Try Split research.</b> This disconnects the assistant from research and mail.
+      Public research can still use the web. Then switch off Assistant → Provider to model
+      running locally.
+    </p>
+    <div class="actions">
+      <label
+        >Starting setup
+        <select>
+          ${options(presets.map((p) => p[0]))}
+        </select></label
+      >
+      <button>Reset scenario</button>
+    </div>
+    <div class="circuit-board">
+      <div>
+        <p class="key">
+          Follow arrows from Documents. Solid lines allow data through. Dashed lines stop
+          it.
+        </p>
+        <div class="drawing"></div>
+        <div role="status"></div>
+      </div>
+      <div class="switches">
+        <fieldset>
+          <legend>Allow connections</legend>
+          ${checks(
+            links.map(([a, b]) => name(a) + " → " + name(b)),
+            "wire",
+          )}
+        </fieldset>
+        <label
+          >Mail and web approval<select id="gate">
+            ${options(["No check", "Ask in the prompt", "Enforced · awaiting approval"])}
+          </select></label
+        >
+      </div>
+    </div>
+    <div class="prose">
+      <h2>Why the provider still matters</h2>
+      <p>
+        A hosted model sends the assistant’s input to its provider even when web access is
+        off. Compare asking the assistant to wait with a rule that actually blocks mail
+        and browsing until you approve. Neither setting controls what the model itself
+        receives.
+      </p>
+      <p>
+        A route means information could travel that way. This diagram checks only the
+        connections you set here. It cannot audit a real service or show whether anything
+        was sent.
+      </p>
+      <a href="#journal/read-only">Read why read-only access still matters →</a>
+    </div>`;
   const preset = root.querySelector("select"),
     gate = root.querySelector("#gate"),
     boxes = [...root.querySelectorAll("input")];
   function draw() {
-    const flags = boxes.map(
-      (b, i) => b.checked && !(gate.value === "2" && i >= 4),
-    );
+    const flags = boxes.map((b, i) => b.checked && !(gate.value === "2" && i >= 4));
     const paths = routes(
       links.map(([a, b], i) => [a, b, flags[i]]),
       0,
       [4, 5, 6],
     );
     root.querySelector(".drawing").innerHTML = wiring(flags, "detail");
-    root.querySelector("[role=status]").innerHTML =
-      `<h2>${paths.length} possible document route${paths.length === 1 ? "" : "s"}</h2>
-      ${paths.map((p) => `<p>${p.map(name).join(" → ")}</p>`).join("") || "Documents cannot reach any outside service through these connections."}
-      <p>${flags[1] && flags[5] && !flags[2] ? "Research can browse public data without receiving the assistant’s documents. " : ""}${gate.value === "2" ? "Mail and web are blocked until approval." : gate.value === "1" ? "Asking the assistant to wait leaves every enabled connection open." : ""}</p>`;
+    root.querySelector("[role=status]").innerHTML = `<h2>
+        ${paths.length} possible document route${paths.length === 1 ? "" : "s"}
+      </h2>
+      ${
+        paths.map((p) => `<p>${p.map(name).join(" → ")}</p>`).join("") ||
+        "Documents cannot reach any outside service through these connections."
+      }
+      <p>
+        ${
+          flags[1] && flags[5] && !flags[2]
+            ? "Research can browse public data without receiving the assistant’s documents. "
+            : ""
+        }${
+          gate.value === "2"
+            ? "Mail and web are blocked until approval."
+            : gate.value === "1"
+              ? "Asking the assistant to wait leaves every enabled connection open."
+              : ""
+        }
+      </p>`;
   }
   function reset() {
     boxes.forEach((b, i) => (b.checked = !!presets[preset.value][1][i]));
@@ -113,29 +205,100 @@ const initial = [
 ];
 export function matrix(events = initial, a = 0, b = 1) {
   const { left, right, union } = compare(events, a, b);
-  return `<table><thead><tr><th>Field</th><th>${recipients[a]}</th><th>${recipients[b]}</th><th>Either</th></tr></thead><tbody>${fields.map((f, i) => `<tr><th scope="row">${f}</th>${[left, right, union].map((set) => (set.has(i) ? '<td class="hit">✓</td>' : "<td>–</td>")).join("")}</tr>`).join("")}</tbody></table>`;
+  return /* HTML */ `<table>
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>${recipients[a]}</th>
+        <th>${recipients[b]}</th>
+        <th>Either</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${fields
+        .map(
+          (f, i) =>
+            /* HTML */ `<tr>
+              <th scope="row">${f}</th>
+              ${[left, right, union].map((set) => (set.has(i) ? '<td class="hit">✓</td>' : "<td>–</td>")).join("")}
+            </tr>`,
+        )
+        .join("")}
+    </tbody>
+  </table>`;
 }
 export function ledger(root) {
   let events = initial,
     editing = -1;
-  root.innerHTML = `<p class="prompt"><b>Change Birch to Cobalt.</b> Look for ticks in both service columns. Which details do they have in common?</p>
-  <div class="panel">
-    <div class="actions">${["First", "Second"].map((s) => `<label>${s} service<select>${options(recipients)}</select></label>`).join("")}<button id="restore">Reset examples</button></div>
-    <div role="status"></div>
-    <p>Each tick means the service received that category at least once. “Either” combines the columns for comparison. The services need never share data with each other.</p>
-    <div class="gridview"></div>
-  </div>
-  <h2>By recipient</h2><div class="groups"></div>
-  <div class="prose"><h2>Try a different history</h2>
-  <p>Add a fictional event or edit the timeline below. Try giving Atlas the same detail twice, then remove one event. The detail stays in the table because Atlas still has another copy.</p>
-  <p>Use labels only. Changes disappear when you leave this page. Removing an event here cannot erase anything from a real service.</p><button id="empty">Start empty</button></div>
-  <form autocomplete="off"><h2>Add event</h2>
-  <div class="actions"><label>Date<input type="date" required value="2026-12-22"></label>
-  <label>Recipient<select>${options(recipients)}</select></label><label>Project<select>${options(projects)}</select></label></div>
-  <fieldset class="categories"><legend>Which details?</legend>${checks(fields, "category")}</fieldset>
-  <div class="actions"><button class="primary">Add event</button><button type="button" hidden>Cancel</button></div></form>
-  <h2>Timeline</h2><div class="timeline"></div>
-  <div class="prose"><h2>Before sharing again</h2><p>Ask what the recipient already knows across projects. Could you leave out your region or keep unrelated work separate? A count of categories cannot tell you how easy it would be to identify someone.</p></div>`;
+  root.innerHTML = /* HTML */ `<p class="prompt">
+      <b>Change Birch to Cobalt.</b> Look for ticks in both service columns. Which details
+      do they have in common?
+    </p>
+    <div class="panel">
+      <div class="actions">
+        ${["First", "Second"].map((s) => `<label>${s} service<select>${options(recipients)}</select></label>`).join("")}<button
+          id="restore"
+        >
+          Reset examples
+        </button>
+      </div>
+      <div role="status"></div>
+      <p>
+        Each tick means the service received that category at least once. “Either”
+        combines the columns for comparison. The services need never share data with each
+        other.
+      </p>
+      <div class="gridview"></div>
+    </div>
+    <h2>By recipient</h2>
+    <div class="groups"></div>
+    <div class="prose">
+      <h2>Try a different history</h2>
+      <p>
+        Add a fictional event or edit the timeline below. Try giving Atlas the same detail
+        twice, then remove one event. The detail stays in the table because Atlas still
+        has another copy.
+      </p>
+      <p>
+        Use labels only. Changes disappear when you leave this page. Removing an event
+        here cannot erase anything from a real service.
+      </p>
+      <button id="empty">Start empty</button>
+    </div>
+    <form autocomplete="off">
+      <h2>Add event</h2>
+      <div class="actions">
+        <label>Date<input type="date" required value="2026-12-22" /></label>
+        <label
+          >Recipient<select>
+            ${options(recipients)}
+          </select></label
+        >
+        <label
+          >Project<select>
+            ${options(projects)}
+          </select></label
+        >
+      </div>
+      <fieldset class="categories">
+        <legend>Which details?</legend>
+        ${checks(fields, "category")}
+      </fieldset>
+      <div class="actions">
+        <button class="primary">Add event</button>
+        <button type="button" hidden>Cancel</button>
+      </div>
+    </form>
+    <h2>Timeline</h2>
+    <div class="timeline"></div>
+    <div class="prose">
+      <h2>Before sharing again</h2>
+      <p>
+        Ask what the recipient already knows across projects. Could you leave out your
+        region or keep unrelated work separate? A count of categories cannot tell you how
+        easy it would be to identify someone.
+      </p>
+    </div>`;
   const [first, second, to, project] = root.querySelectorAll("select"),
     form = root.querySelector("form"),
     date = form.querySelector("input");
@@ -146,13 +309,23 @@ export function ledger(root) {
     const a = +first.value,
       b = +second.value;
     const { left, right, union, overlap } = compare(events, a, b);
-    root.querySelector("[role=status]").innerHTML =
-      `<h2>${union.size} distinct ${union.size === 1 ? "category" : "categories"} · ${overlap.length} shared by both</h2><p>${recipients[a]} holds ${left.size} ${left.size === 1 ? "category" : "categories"} and ${recipients[b]} holds ${right.size}. ${overlap.length ? "In common — " + overlap.map((i) => fields[i]).join(", ") : "No categories in common"}.</p>`;
+    root.querySelector("[role=status]").innerHTML = /* HTML */ `<h2>
+        ${union.size} distinct ${union.size === 1 ? "category" : "categories"} ·
+        ${overlap.length} shared by both
+      </h2>
+      <p>
+        ${recipients[a]} holds ${left.size} ${left.size === 1 ? "category" : "categories"}
+        and ${recipients[b]} holds ${right.size}.
+        ${overlap.length ? "In common — " + overlap.map((i) => fields[i]).join(", ") : "No categories in common"}.
+      </p>`;
     root.querySelector(".gridview").innerHTML = matrix(events, a, b);
     root.querySelector(".groups").innerHTML = recipients
       .map((r, i) => {
         const held = compare(events, i, i).left;
-        return `<div><b>${r} · ${held.size}</b><p>${[...held].map((id) => fields[id]).join(", ") || "Nothing shared"}</p></div>`;
+        return /* HTML */ `<div>
+          <b>${r} · ${held.size}</b>
+          <p>${[...held].map((id) => fields[id]).join(", ") || "Nothing shared"}</p>
+        </div>`;
       })
       .join("");
     const timeline = root.querySelector(".timeline");
@@ -162,8 +335,14 @@ export function ledger(root) {
         .sort((x, y) => y.date.localeCompare(x.date))
         .map(
           (e) =>
-            `<div class="actions"><div><b>${e.date} · ${recipients[e.recipient]} / ${projects[e.project]}</b><p>${e.fields.map((i) => fields[i]).join(" · ")}</p></div>
-      <button data-edit="${e.i}">Edit</button><button data-remove="${e.i}">Remove</button></div>`,
+            /* HTML */ `<div class="actions">
+              <div>
+                <b>${e.date} · ${recipients[e.recipient]} / ${projects[e.project]}</b>
+                <p>${e.fields.map((i) => fields[i]).join(" · ")}</p>
+              </div>
+              <button data-edit="${e.i}">Edit</button>
+              <button data-remove="${e.i}">Remove</button>
+            </div>`,
         )
         .join("") || "<p>No events yet. Add one above.</p>";
     timeline.querySelectorAll("button").forEach((btn) => {

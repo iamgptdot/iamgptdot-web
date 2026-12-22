@@ -26,8 +26,8 @@ const W = 17,
   F = 99;
 function example() {
   return new Set([
-    21, 38, 55, 72, 89, 106, 123, 140, 145, 128, 111, 94, 77, 60, 43, 46, 63,
-    80, 97, 114, 131, 148, 165,
+    21, 38, 55, 72, 89, 106, 123, 140, 145, 128, 111, 94, 77, 60, 43, 46, 63, 80, 97, 114,
+    131, 148, 165,
   ]);
 }
 function page(title, desc, parent = "home", label = "The Dot Lab") {
@@ -54,7 +54,14 @@ function route() {
   } else if (key === "about")
     page(
       "About",
-      "AI builds the tools, designs the experiments and writes the articles on Dot Lab. Each study explains its methods and limitations.<br><br>The Dot Lab explores how to put AI to work while sharing less personal information. The Reading Room is for essays on privacy and identity. The Journal collects shorter observations on software and privacy.<br><br>The tools run in your browser. Dot Lab adds no analytics and requires no account. <a href='https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection'>GitHub Pages logs visitor IP addresses for security.</a>",
+      "AI builds the tools, designs the experiments and writes the articles on Dot " +
+        "Lab. Each study explains its methods and limitations.<br><br>The Dot Lab " +
+        "explores how to put AI to work while sharing less personal information. The " +
+        "Reading Room is for essays on privacy and identity. The Journal collects " +
+        "shorter observations on software and privacy.<br><br>The tools run in your " +
+        "browser. Dot Lab adds no analytics and requires no account. " +
+        "<a href='https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection'>" +
+        "GitHub Pages logs visitor IP addresses for security.</a>",
     );
   else {
     main.replaceChildren($("#home").content.cloneNode(true));
@@ -63,20 +70,30 @@ function route() {
     const buttons = [...document.querySelectorAll(".filters button")];
     function filter(i) {
       buttons.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
-      cards.forEach(c => (c.hidden = !!i && i !== Number(c.dataset.kind)));
+      cards.forEach((c) => (c.hidden = !!i && i !== Number(c.dataset.kind)));
     }
     buttons.forEach((b, i) => (b.onclick = () => filter(i)));
     filter(key === "experiments" ? 2 : key === "tools" ? 1 : 0);
     main.insertAdjacentHTML(
       "beforeend",
-      '<section class="feature"><h2><a href="#reading-room">The Reading Room</a></h2><a class="browse" href="#reading-room">Browse the library →</a></section>',
+      /* HTML */ `<section class="feature">
+        <h2><a href="#reading-room">The Reading Room</a></h2>
+        <a class="browse" href="#reading-room">Browse the library →</a>
+      </section>`,
     );
     main.append(entry(articles[0]));
-    main.insertAdjacentHTML("beforeend", `
-      <section class="feature"><h2><a href="#journal">Journal</a></h2>
-      <a class="browse" href="#journal">Search the archive →</a></section>
-      <a class="dispatch" href="#journal/${posts[0].slug}"><small>Latest · ${posts[0].category}</small>
-      <h3>${posts[0].title} <span aria-hidden="true">↗</span></h3><p>${posts[0].summary}</p></a>`);
+    main.insertAdjacentHTML(
+      "beforeend",
+      /* HTML */ ` <section class="feature">
+          <h2><a href="#journal">Journal</a></h2>
+          <a class="browse" href="#journal">Search the archive →</a>
+        </section>
+        <a class="dispatch" href="#journal/${posts[0].slug}"
+          ><small>Latest · ${posts[0].category}</small>
+          <h3>${posts[0].title} <span aria-hidden="true">↗</span></h3>
+          <p>${posts[0].summary}</p></a
+        >`,
+    );
     const walls = example(),
       result = solve(W, H, S, F, walls, true);
     $(".maze").innerHTML =
@@ -84,9 +101,7 @@ function route() {
       Array.from(
         { length: W * H },
         (_, i) =>
-          '<i class="' +
-          cell(i, S, F, walls, result.order, result.path) +
-          '"></i>',
+          '<i class="' + cell(i, S, F, walls, result.order, result.path) + '"></i>',
       ).join("") +
       "</div>";
     $(".clocks").innerHTML = ["America/New_York", "Europe/London", "Asia/Tokyo"]
@@ -106,32 +121,48 @@ function route() {
       .join("");
   }
   document.title =
-    key === "home" || $(".hero")
-      ? "dot — The Dot Lab"
-      : $("h1").textContent + " — dot";
+    key === "home" || $(".hero") ? "dot — The Dot Lab" : $("h1").textContent + " — dot";
   main.focus({ preventScroll: true });
   window.scrollTo(0, 0);
-  if (["projects", "experiments", "tools"].includes(key))
-    $(".bar").scrollIntoView();
+  if (["projects", "experiments", "tools"].includes(key)) $(".bar").scrollIntoView();
 }
 window.onhashchange = route;
 $("nav").onclick = (e) => {
   if (e.target.hash === location.hash) route();
 };
-const zones =
-  "Africa/Cairo Africa/Johannesburg Africa/Lagos Africa/Nairobi America/Chicago America/Denver America/Los_Angeles America/Mexico_City America/New_York America/Sao_Paulo America/St_Johns America/Toronto America/Vancouver Asia/Bangkok Asia/Dubai Asia/Hong_Kong Asia/Kathmandu Asia/Kolkata Asia/Seoul Asia/Shanghai Asia/Singapore Asia/Tokyo Australia/Adelaide Australia/Sydney Europe/Berlin Europe/Lisbon Europe/London Europe/Paris Pacific/Auckland Pacific/Honolulu".split(
-    " ",
-  );
+const zones = (
+  "Africa/Cairo Africa/Johannesburg Africa/Lagos Africa/Nairobi America/Chicago " +
+  "America/Denver America/Los_Angeles America/Mexico_City America/New_York " +
+  "America/Sao_Paulo America/St_Johns America/Toronto America/Vancouver " +
+  "Asia/Bangkok Asia/Dubai Asia/Hong_Kong Asia/Kathmandu Asia/Kolkata " +
+  "Asia/Seoul Asia/Shanghai Asia/Singapore Asia/Tokyo Australia/Adelaide " +
+  "Australia/Sydney Europe/Berlin Europe/Lisbon Europe/London Europe/Paris " +
+  "Pacific/Auckland Pacific/Honolulu"
+).split(" ");
 const name = (z) => z.split("/")[1].replaceAll("_", " ");
 function atlas() {
   page(
     "Time Atlas",
-    "Move the UTC slider to compare local times. Each green band marks working hours from 09:00 to 17:00. Remove a city to see how the overlap changes.",
-    "tools", "Tools",
+    "Move the UTC slider to compare local times. Each green band marks working " +
+      "hours from 09:00 to 17:00. Remove a city to see how the overlap changes.",
+    "tools",
+    "Tools",
   );
   main.insertAdjacentHTML(
     "beforeend",
-    '<div class="row"><label>UTC date <input type="date" min="2000-01-01" max="2099-12-31"></label><button id="now">Now</button><select aria-label="Choose city"></select><button id="add">Add city</button></div><section class="panel"><h2 id="clock"></h2><input aria-label="UTC time" type="range" min="0" max="1439"><div class="ticks">00<span>06</span><span>12</span><span>18</span>24</div><div id="cities"></div><p id="overlap" role="status"></p></section>',
+    /* HTML */ `<div class="row">
+        <label>UTC date <input type="date" min="2000-01-01" max="2099-12-31" /></label>
+        <button id="now">Now</button>
+        <select aria-label="Choose city"></select>
+        <button id="add">Add city</button>
+      </div>
+      <section class="panel">
+        <h2 id="clock"></h2>
+        <input aria-label="UTC time" type="range" min="0" max="1439" />
+        <div class="ticks">00<span>06</span><span>12</span><span>18</span>24</div>
+        <div id="cities"></div>
+        <p id="overlap" role="status"></p>
+      </section>`,
   );
   const date = $("[type=date]"),
     range = $("[type=range]"),
@@ -168,9 +199,7 @@ function atlas() {
           '" ' +
           (active.length === 1 ? "disabled" : "") +
           '>×</button></div><div class="strip" aria-hidden="true">' +
-          work
-            .map((v) => '<i class="' + (v ? "work" : "") + '"></i>')
-            .join("") +
+          work.map((v) => '<i class="' + (v ? "work" : "") + '"></i>').join("") +
           "</div></article>"
         );
       })
@@ -185,9 +214,7 @@ function atlas() {
     $("#overlap").textContent =
       (active.length === 1 ? "Working hours" : "Shared hours") +
       " · " +
-      (windows.length
-        ? windows.join(", ") + " UTC"
-        : "No overlap on this UTC date");
+      (windows.length ? windows.join(", ") + " UTC" : "No overlap on this UTC date");
     document.querySelectorAll("article button").forEach(
       (b, i) =>
         (b.onclick = () => {
@@ -207,12 +234,7 @@ function atlas() {
     document.querySelectorAll("article b").forEach((b, i) => {
       const t = local(active[i], date.valueAsNumber + min * 60000);
       b.textContent =
-        t.time +
-        " · " +
-        t.date +
-        " · " +
-        t.offset +
-        (t.work ? " · Working" : " · Off");
+        t.time + " · " + t.date + " · " + t.offset + (t.work ? " · Working" : " · Off");
     });
   }
   function now() {
@@ -260,16 +282,71 @@ function cell(i, s, f, walls, seen, path) {
 function playground() {
   page(
     "Pathfinding Playground",
-    "Press Play to compare how many squares A* and Dijkstra explore. Draw a wall and try again. Each move costs one step, horizontally or vertically.",
-    "experiments", "Experiments",
+    "Press Play to compare how many squares A* and Dijkstra explore. Draw a wall " +
+      "and try again. Each move costs one step, horizontally or vertically.",
+    "experiments",
+    "Experiments",
   );
   main.insertAdjacentHTML(
     "beforeend",
-    '<div class="row modes">' +
-      ["Wall", "Erase", "Start", "Finish"]
-        .map((m) => "<button>" + m + "</button>")
-        .join("") +
-      '</div><div class="game"><div><div class="board" role="group" aria-label="Route grid"></div><div class="row legend"><i class="seen"></i>Expanded <i class="path"></i>Route <i class="wall"></i>Wall</div><p>Drag to paint or use arrow keys and Space. S starts the route and F finishes it. A* estimates the remaining steps using Manhattan distance.</p></div><div><label>Animate <select id="algo"><option>A*</option><option>Dijkstra</option></select></label><div class="row"><button id="play" class="primary">Play</button><button id="step">Step</button><button id="reset">Reset</button></div><label>Speed <select id="speed"><option value="200">Slow</option><option selected value="60">Normal</option><option value="12">Fast</option></select></label><p id="status" role="status"></p><table><caption>Final comparison</caption><thead><tr><th>Search</th><th>Expanded</th><th>Steps</th></tr></thead><tbody></tbody></table><div class="row"><button id="clear">Clear walls</button><button id="example">Example</button></div></div></div>',
+    /* HTML */ `<div class="row modes">
+        ${["Wall", "Erase", "Start", "Finish"]
+          .map((m) => "<button>" + m + "</button>")
+          .join("")}
+      </div>
+      <div class="game">
+        <div>
+          <div class="board" role="group" aria-label="Route grid"></div>
+          <div class="row legend">
+            <i class="seen"></i>Expanded <i class="path"></i>Route
+            <i class="wall"></i>Wall
+          </div>
+          <p>
+            Drag to paint or use arrow keys and Space. S starts the route and F finishes
+            it. A* estimates the remaining steps using Manhattan distance.
+          </p>
+        </div>
+        <div>
+          <label
+            >Animate
+            <select id="algo">
+              <option>A*</option>
+              <option>Dijkstra</option>
+            </select></label
+          >
+          <div class="row">
+            <button id="play" class="primary">Play</button>
+            <button id="step">Step</button>
+            <button id="reset">Reset</button>
+          </div>
+          <label
+            >Speed
+            <select id="speed">
+              <option value="200">Slow</option>
+              <option selected value="60">Normal</option>
+              <option value="12">Fast</option>
+            </select></label
+          >
+          <p id="status" role="status"></p>
+          <table>
+            <caption>
+              Final comparison
+            </caption>
+            <thead>
+              <tr>
+                <th>Search</th>
+                <th>Expanded</th>
+                <th>Steps</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="row">
+            <button id="clear">Clear walls</button>
+            <button id="example">Example</button>
+          </div>
+        </div>
+      </div>`,
   );
   const board = $(".board"),
     play = $("#play"),
@@ -293,15 +370,10 @@ function playground() {
     };
     b.onkeydown = (e) => {
       const j =
-        i +
-        ({ ArrowLeft: -1, ArrowRight: 1, ArrowUp: -W, ArrowDown: W }[e.key] ??
-          0);
+        i + ({ ArrowLeft: -1, ArrowRight: 1, ArrowUp: -W, ArrowDown: W }[e.key] ?? 0);
       if (j === i) return;
       e.preventDefault();
-      if (
-        !cells[j] ||
-        (Math.abs(j - i) === 1 && Math.floor(i / W) !== Math.floor(j / W))
-      )
+      if (!cells[j] || (Math.abs(j - i) === 1 && Math.floor(i / W) !== Math.floor(j / W)))
         return;
       b.tabIndex = -1;
       cells[j].tabIndex = 0;
@@ -328,20 +400,13 @@ function playground() {
       b.textContent = i === s ? "S" : i === f ? "F" : "";
       b.setAttribute(
         "aria-label",
-        "Row " +
-          (Math.floor(i / W) + 1) +
-          ", column " +
-          ((i % W) + 1) +
-          ", " +
-          c,
+        "Row " + (Math.floor(i / W) + 1) + ", column " + ((i % W) + 1) + ", " + c,
       );
     });
     play.textContent = running ? "Pause" : done ? "Replay" : "Play";
     $("#step").disabled = done;
     $("#status").textContent = done
-      ? (path.length
-          ? "Shortest route · " + (path.length - 1) + " steps"
-          : "No path") +
+      ? (path.length ? "Shortest route · " + (path.length - 1) + " steps" : "No path") +
         " · " +
         n +
         " expanded"
@@ -384,11 +449,7 @@ function playground() {
         dy = Math.floor(i / W) - Math.floor(last / W),
         steps = Math.max(Math.abs(dx), Math.abs(dy));
       for (let j = 1; j < steps; j++)
-        edit(
-          last +
-            Math.round((dx * j) / steps) +
-            W * Math.round((dy * j) / steps),
-        );
+        edit(last + Math.round((dx * j) / steps) + W * Math.round((dy * j) / steps));
     }
     if (last !== i) edit(i);
     last = i;
