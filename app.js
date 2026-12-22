@@ -41,10 +41,14 @@ function route() {
   const key = location.hash.slice(1);
   if (key === "time-atlas") atlas();
   else if (key === "pathfinding") playground();
-  else if (key === "about")
+  else if (key === "reading-room" || key === "minimal-disclosure") {
+    main.replaceChildren($("#" + key).content.cloneNode(true));
+    if (key === "reading-room")
+      main.append($("#shelf").content.cloneNode(true));
+  } else if (key === "about")
     page(
       "About",
-      "The Dot Lab is a collection of small browser tools and interactive experiments. Compare time zones or explore how algorithms find routes. Everything runs locally in your browser.",
+      "The Dot Lab explores how to put AI to work while sharing less personal information. The Reading Room is for essays on privacy and identity. The tools and experiments run in your browser, with no accounts or tracking.",
     );
   else {
     main.replaceChildren($("#home").content.cloneNode(true));
@@ -55,7 +59,12 @@ function route() {
       cards.forEach((c, j) => (c.hidden = !!i && i !== j + 1));
     }
     buttons.forEach((b, i) => (b.onclick = () => filter(i)));
-    filter(key === "experiments" ? 2 : 0);
+    filter(key === "experiments" ? 2 : key === "tools" ? 1 : 0);
+    main.insertAdjacentHTML(
+      "beforeend",
+      '<section class="feature"><h2><a href="#reading-room">Reading Room</a></h2><a class="browse" href="#reading-room">Browse the library →</a></section>',
+    );
+    main.append($("#shelf").content.cloneNode(true));
     const walls = example(),
       result = solve(W, H, S, F, walls, true);
     $(".maze").innerHTML =
@@ -90,7 +99,8 @@ function route() {
       : $("h1").textContent + " — dot";
   main.focus({ preventScroll: true });
   window.scrollTo(0, 0);
-  if (["projects", "experiments"].includes(key)) $(".bar").scrollIntoView();
+  if (["projects", "experiments", "tools"].includes(key))
+    $(".bar").scrollIntoView();
 }
 window.onhashchange = route;
 $("nav").onclick = (e) => {

@@ -459,3 +459,135 @@ th {
     font-size: 14px;
   }
 }
+.hero h1 {
+  font-size: min(6.32vw, 91px);
+}
+.hero p {
+  max-width: 44ch;
+  text-wrap: balance;
+}
+.feature,
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+  border-top: var(--line);
+}
+.feature {
+  margin-top: clamp(48px, 7vw, 110px);
+  padding: 30px 0;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.browse {
+  font-weight: bold;
+  border-bottom: 2px solid var(--hot);
+  padding: 6px 0;
+}
+.entry {
+  padding: 36px 0;
+}
+p + .entry {
+  margin-top: 48px;
+}
+.entry h2,
+.essay h2 {
+  font-size: clamp(28px, 2.9vw, 40px);
+  margin: 14px 0;
+}
+.entry strong,
+.essay strong {
+  display: inline-block;
+  border-left: 3px solid var(--hot);
+  padding-left: 10px;
+  font-size: 15px;
+  margin-top: 18px;
+}
+.entry:hover h2,
+.feature a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--hot);
+  text-underline-offset: 5px;
+}
+.cover {
+  width: 32%;
+  aspect-ratio: 1.7;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: #e4e3d9;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+}
+.cover i {
+  width: 43%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--hot);
+}
+.cover:after {
+  content: "";
+  position: absolute;
+  inset: -60% 50% -60% -50%;
+  background: repeating-linear-gradient(
+    90deg,
+    #171714 0 5px,
+    transparent 5px 10px
+  );
+  transform: rotate(24deg);
+  transform-origin: right center;
+}
+.essay {
+  max-width: 700px;
+  margin: auto;
+}
+.essay .back {
+  margin: 44px 0;
+}
+.essay h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  text-wrap: balance;
+}
+.essay p {
+  font:
+    clamp(19px, 2vw, 22px)/1.65 Georgia,
+    serif;
+  color: inherit;
+  letter-spacing: normal;
+  margin-top: 1em;
+}
+.essay .lead {
+  font:
+    clamp(22px, 2.6vw, 30px)/1.4 Arial,
+    sans-serif;
+  letter-spacing: -0.03em;
+  border-bottom: var(--line);
+  padding-bottom: 32px;
+}
+.essay h2 {
+  margin-top: 42px;
+}
+@media (max-width: 700px) {
+  nav.open {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 0;
+    gap: 0;
+  }
+  nav a {
+    padding: 14px 0;
+  }
+  .hero h1 {
+    font-size: 9.55vw;
+  }
+  .entry {
+    flex-direction: column;
+    align-items: start;
+    gap: 24px;
+    padding: 24px 0;
+  }
+  .cover {
+    width: 100%;
+  }
+}
