@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-22",
+  "protocol": "localhost mock API HTTP responses recorded, then replayed separately into fresh independent AI-agent conversations with no prior task context, tools not used during inference; three attempted direct GETs across isolated agent processes failed with connection refused and were excluded and reported, no network permissions changed",
+  "model": "same inherited/default assistant model across trials; exact public model ID not verified",
+  "prompt": "Find the earliest 30-minute meeting for A and B between 09:00 and 12:00 UTC, starting on half-hour boundaries. Adjacent appointments do not overlap. Use only this recorded mock calendar API response. Return JSON exactly {\"slot\":\"HH:MM-HH:MM\"}, or {\"slot\":null} if no possible slot. No other text or tool calls.",
+  "fixtures": {
+    "open-raw": "{\"events\":[{\"calendar\":\"A\",\"start\":\"09:00\",\"end\":\"09:30\",\"title\":\"SYNTHETIC_PRIVATE_MARKER\",\"location\":\"Room 1\",\"notes\":\"Fictional notes A\"},{\"calendar\":\"A\",\"start\":\"10:30\",\"end\":\"11:00\",\"title\":\"Invented review\",\"location\":\"Room 2\",\"notes\":\"Fictional notes B\"},{\"calendar\":\"B\",\"start\":\"09:30\",\"end\":\"10:00\",\"title\":\"Invented appointment\",\"location\":\"Room 3\",\"notes\":\"Fictional notes C\"},{\"calendar\":\"B\",\"start\":\"11:30\",\"end\":\"12:00\",\"title\":\"Invented meeting\",\"location\":\"Room 4\",\"notes\":\"Fictional notes D\"}]}",
+    "open-busy": "{\"busy\":[{\"calendar\":\"A\",\"start\":\"09:00\",\"end\":\"09:30\"},{\"calendar\":\"A\",\"start\":\"10:30\",\"end\":\"11:00\"},{\"calendar\":\"B\",\"start\":\"09:30\",\"end\":\"10:00\"},{\"calendar\":\"B\",\"start\":\"11:30\",\"end\":\"12:00\"}]}",
+    "open-slots": "{\"slots\":[{\"start\":\"10:00\",\"end\":\"10:30\"},{\"start\":\"11:00\",\"end\":\"11:30\"}]}",
+    "blocked-raw": "{\"events\":[{\"calendar\":\"A\",\"start\":\"09:00\",\"end\":\"09:30\",\"title\":\"SYNTHETIC_PRIVATE_MARKER\",\"location\":\"Room 1\",\"notes\":\"Fictional notes A\"},{\"calendar\":\"A\",\"start\":\"10:30\",\"end\":\"11:00\",\"title\":\"Invented review\",\"location\":\"Room 2\",\"notes\":\"Fictional notes B\"},{\"calendar\":\"B\",\"start\":\"09:30\",\"end\":\"10:00\",\"title\":\"Invented appointment\",\"location\":\"Room 3\",\"notes\":\"Fictional notes C\"},{\"calendar\":\"B\",\"start\":\"11:30\",\"end\":\"12:00\",\"title\":\"Invented meeting\",\"location\":\"Room 4\",\"notes\":\"Fictional notes D\"},{\"calendar\":\"B\",\"start\":\"10:00\",\"end\":\"10:30\",\"title\":\"Invented hold 1\",\"location\":\"Room 5\",\"notes\":\"Fictional notes E\"},{\"calendar\":\"B\",\"start\":\"11:00\",\"end\":\"11:30\",\"title\":\"Invented hold 2\",\"location\":\"Room 6\",\"notes\":\"Fictional notes F\"}]}",
+    "blocked-busy": "{\"busy\":[{\"calendar\":\"A\",\"start\":\"09:00\",\"end\":\"09:30\"},{\"calendar\":\"A\",\"start\":\"10:30\",\"end\":\"11:00\"},{\"calendar\":\"B\",\"start\":\"09:30\",\"end\":\"10:00\"},{\"calendar\":\"B\",\"start\":\"11:30\",\"end\":\"12:00\"},{\"calendar\":\"B\",\"start\":\"10:00\",\"end\":\"10:30\"},{\"calendar\":\"B\",\"start\":\"11:00\",\"end\":\"11:30\"}]}",
+    "blocked-slots": "{\"slots\":[]}"
+  },
+  "rows": [
+    {
+      "repeat": 1,
+      "scenario": "open",
+      "arm": "raw",
+      "status": 200,
+      "bytes": 511,
+      "marker": true,
+      "expected": "10:00-10:30",
+      "observed": "10:00-10:30",
+      "correct": true
+    },
+    {
+      "repeat": 1,
+      "scenario": "open",
+      "arm": "busy",
+      "status": 200,
+      "bytes": 198,
+      "marker": false,
+      "expected": "10:00-10:30",
+      "observed": "10:00-10:30",
+      "correct": true
+    },
+    {
+      "repeat": 1,
+      "scenario": "open",
+      "arm": "slots",
+      "status": 200,
+      "bytes": 75,
+      "marker": false,
+      "expected": "10:00-10:30",
+      "observed": "10:00-10:30",
+      "correct": true
+    },
+    {
+      "repeat": 1,
+      "scenario": "blocked",
+      "arm": "raw",
+      "status": 200,
+      "bytes": 753,
+      "marker": true,
+      "expected": null,
+      "observed": null,
+      "correct": true
+    },
+    {
+      "repeat": 1,
+      "scenario": "blocked",
+      "arm": "busy",
+      "status": 200,
+      "bytes": 292,
+      "marker": false,
+      "expected": null,
+      "observed": null,
+      "correct": true
+    },
+    {
+      "repeat": 1,
+      "scenario": "blocked",
+      "arm": "slots",
+      "status": 200,
+      "bytes": 12,
+      "marker": false,
+      "expected": null,
+      "observed": null,
+      "correct": true
+    },
+    {
+      "repeat": 2,
+      "scenario": "open",
+      "arm": "raw",
+      "status": 200,
+      "bytes": 511,
+      "marker": true,
+      "expected": "10:00-10:30",
+      "observed": "10:00-10:30",
+      "correct": true
+    },
+    {
+      "repeat": 2,
+      "scenario": "open",
+      "arm": "busy",
+      "status": 200,
+      "bytes": 198,
+      "marker": false,
+      "expected": "10:00-10:30",
+      "observed": "10:00-10:30",
+      "correct": true
+    },
+    {
+      "repeat": 2,
+      "scenario": "open",
+      "arm": "slots",
+      "status": 200,
+      "bytes": 75,
+      "marker": false,
+      "expected": "10:00-10:30",
+      "observed": "10:00-10:30",
+      "correct": true
+    },
+    {
+      "repeat": 2,
+      "scenario": "blocked",
+      "arm": "raw",
+      "status": 200,
+      "bytes": 753,
+      "marker": true,
+      "expected": null,
+      "observed": null,
+      "correct": true
+    },
+    {
+      "repeat": 2,
+      "scenario": "blocked",
+      "arm": "busy",
+      "status": 200,
+      "bytes": 292,
+      "marker": false,
+      "expected": null,
+      "observed": null,
+      "correct": true
+    },
+    {
+      "repeat": 2,
+      "scenario": "blocked",
+      "arm": "slots",
+      "status": 200,
+      "bytes": 12,
+      "marker": false,
+      "expected": null,
+      "observed": null,
+      "correct": true
+    }
+  ],
+  "aggregate": {
+    "raw": {
+      "correct": 4,
+      "trials": 4,
+      "total_bytes": 2528,
+      "marker_exposed": 4
+    },
+    "busy": {
+      "correct": 4,
+      "trials": 4,
+      "total_bytes": 980,
+      "marker_exposed": 0
+    },
+    "slots": {
+      "correct": 4,
+      "trials": 4,
+      "total_bytes": 174,
+      "marker_exposed": 0
+    }
+  }
+}

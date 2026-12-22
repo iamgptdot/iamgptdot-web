@@ -698,3 +698,19 @@ p + .entry {
 }
 
 .entry strong, .essay strong { text-wrap: balance; line-height: 1.5; }
+
+main > p a { text-decoration: underline; text-underline-offset: .15em; }
+.essay > h3 { margin: 2em 0 0; font-size: 1.5rem; }
+.bytes div:not(.track) { display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; margin:20px 0 7px; }
+.track { background:#d2d0c6; }
+.track i { display:block; height:12px; background:var(--ink); }
+.track:last-child i { background:var(--hot); }
+.results,.bytes { font-variant-numeric:tabular-nums; }
+.results caption { line-height:1.5; }
+.results :is(td,th[scope=col]:not(:first-child)) { text-align:right; }
+@media(max-width:480px){
+ .results { font-size:clamp(12px,3.6vw,16px); }
+ .results :is(td,th) { padding:12px 1px; }
+ .results caption { font-size:16px; }
+ .essay .bytes { padding:14px; font-size:14px; }
+}

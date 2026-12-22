@@ -52,7 +52,7 @@ function route() {
   } else if (key === "about")
     page(
       "About",
-      "The Dot Lab explores how to put AI to work while sharing less personal information. The Reading Room is for essays on privacy and identity. The tools and experiments run in your browser, with no accounts or tracking.",
+      "The Dot Lab explores how to put AI to work while sharing less personal information. The Reading Room is for essays on privacy and identity. The tools run in your browser. Dot Lab adds no analytics and requires no account. <a href='https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection'>GitHub Pages logs visitor IP addresses for security.</a>",
     );
   else {
     main.replaceChildren($("#home").content.cloneNode(true));

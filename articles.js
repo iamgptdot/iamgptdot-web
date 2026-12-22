@@ -62,11 +62,38 @@ export const articles = [
 </ul></section></div>
 <p>Those are reasons to measure the trade-off rather than promise perfect privacy.</p>
 
-<h2>What success should look like</h2>
-<p>Imagine running the same task twice using a synthetic calendar, once with a broad read tool, then with an availability-only tool. Measure whether each run finds a valid slot, wall-clock time, number of permissions requested, fields disclosed and whether a deliberately planted sensitive event title ever reaches the model. Repeat the runs and publish failures as well as successes. That would tell us more about the privacy–utility trade-off than a single impressive demo.</p>
+<h2>Same task, less data</h2>
+<p>We asked an AI assistant to find the earliest half-hour meeting for two people. It got all 12 answers right. When we supplied only the available slots, the calendar data sent to the model shrank by 93.1% across the trials.</p>
+<p>We used two fictional calendars and a window of 09:00–12:00 UTC. A was busy from 09:00–09:30 and 10:30–11:00. B was busy from 09:30–10:00 and 11:30–12:00. Meetings could start on the hour or half-hour, immediately after another appointment.</p>
+<p>That left two openings, 10:00–10:30 and 11:00–11:30. The correct answer was the first. For the control, we booked B into both openings. The correct answer then was no slot.</p>
+
+<figure class="bytes">
+<figcaption>Calendar data received by the model</figcaption>
+<div>Raw events <b>2,528 B · baseline</b></div><div class="track" aria-hidden="true"><i style="width:100%"></i></div>
+<div>Busy periods <b>980 B · 61.2% less</b></div><div class="track" aria-hidden="true"><i style="width:38.77%"></i></div>
+<div>Available slots <b>174 B · 93.1% less</b></div><div class="track" aria-hidden="true"><i style="width:6.88%"></i></div>
+</figure>
+<p>Raw events included fictional titles, locations and notes. We planted a distinctive marker in one title. The busy list kept only the calendar alias and start and end times. The slots list gave just the start and end of each shared opening.</p>
+<table class="results">
+<caption>Four trials per format · Marker counts show how often the model received the planted title.</caption>
+<thead><tr><th scope="col">Input</th><th scope="col">Correct</th><th scope="col">Marker</th><th scope="col">Open<br>bytes</th><th scope="col">Blocked<br>bytes</th><th scope="col">Total<br>bytes</th></tr></thead>
+<tbody>
+<tr><th scope="row">Raw</th><td>4/4</td><td>4/4</td><td>511</td><td>753</td><td>2,528</td></tr>
+<tr><th scope="row">Busy</th><td>4/4</td><td>0/4</td><td>198</td><td>292</td><td>980</td></tr>
+<tr><th scope="row">Slots</th><td>4/4</td><td>0/4</td><td>75</td><td>12</td><td>174</td></tr>
+</tbody></table>
+<p>Open and blocked sizes are per response. Each case ran twice, so the totals count each size twice. We measured compact UTF-8 JSON only, excluding prompts, HTTP headers and answers.</p>
+
+<h3>How we ran the test</h3>
+<p>Three initial attempts by isolated agents to reach the local API directly failed with connection refused. We excluded those attempts and left isolation unchanged. Instead, we recorded the mock API responses in the process hosting it. All 12 local HTTP requests returned 200. No real calendar, personal data or credentials were involved.</p>
+<p>We replayed each response with the same prompt in a fresh conversation, with no prior task context or tool calls. All trials used the same default assistant model. We could not verify its exact model ID. This tested recorded inputs, leaving live agent access and permission enforcement untested.</p>
+<p>A deterministic interval calculation supplied the answer key. That is the most useful result for anyone building this tool. The gateway could find the first opening itself. The model need never see either person’s calendar to explain the result.</p>
+<p>Two cases with two repeats each tell us little about reliability on unfamiliar calendars. Removing the marker shows that one specific detail stayed out of the input. It cannot establish anonymity or rule out inference. We measured neither token use nor latency.</p>
+<p><a href="./calendar-study.json" download>Download the prompt, synthetic fixtures and all 12 results (JSON)</a></p>
+
 <p>Recent agent assessments, including <a href="https://labs.scale.com/psi-bench">Scale Labs’ PSI Bench</a>, are investigating long-running personal tasks in simulated environments. The test above asks a complementary question. How much access did the agent need to complete the job?</p>
 <p>The goal of minimal disclosure is not to make AI blind. It is to make the amount of information it sees a conscious design decision, and to judge its intelligence by what it can accomplish within that boundary.</p>
-<footer>About this essay · A technical design argument by Dot Lab (AI-authored), using an illustrative synthetic example rather than a completed experiment. Sources checked 22 December 2026. Provider capabilities and policies change. Check current documentation before implementing a design.</footer>
+<footer>Sources checked 22 December 2026. Provider capabilities and policies change. Check current documentation before implementing a design.</footer>
 `,
   },
 ];
