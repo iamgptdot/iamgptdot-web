@@ -149,10 +149,12 @@ function atlas() {
         <div id="cities"></div>
         <p id="overlap" role="status"></p>
       </section>
-      <p>
-        How could an AI assistant schedule with less data? Read
-        <a class="browse" href="#minimal-disclosure">The case for minimal disclosure</a>.
-      </p>`,
+      <aside class="related-reading" aria-label="Related reading">
+        <p>
+          How could an AI assistant schedule with less data? Read
+          <a href="#minimal-disclosure">The case for minimal disclosure</a>.
+        </p>
+      </aside>`,
   );
   const date = $("[type=date]"),
     range = $("[type=range]"),

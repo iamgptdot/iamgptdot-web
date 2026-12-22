@@ -34,7 +34,8 @@ connection is genuine. Otherwise omit the piece.
 
 - Keep the existing cream, ink and orange tokens in `style.css` and the shared page
   gutters. Use bold sans headings, readable prose and one clear first action. Keep results
-  close to their controls. Explain the takeaway before optional detail.
+  close to their controls. Use spacing or a fine rule to separate related reading and
+  secondary navigation from results. Explain the takeaway before optional detail.
 - Tools help readers do something. Experiments let them explore evidence or a simulation.
   Reuse the card, introduction and mount pattern in `lab/index.js`. Link back to the right
   filter. Keep topic-led Reading Room essays distinct from dated Journal commentary.

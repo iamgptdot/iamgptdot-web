@@ -270,6 +270,16 @@ article .row {
   color: inherit;
   font-weight: bold;
 }
+.related-reading {
+  margin-top: 36px;
+  border-top: var(--line);
+  padding-top: 24px;
+}
+.related-reading a {
+  font-weight: bold;
+  text-decoration: underline 2px var(--hot);
+  text-underline-offset: 0.15em;
+}
 table {
   width: 100%;
   border-collapse: collapse;
