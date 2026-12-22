@@ -22,7 +22,7 @@ export const lab = [
   [
     "disclosure-ledger",
     "Disclosure Ledger",
-    "Compare what services could learn across repeated disclosures.",
+    "Track what you share with each service, one detail at a time.",
     1,
     matrix,
     ledger,
@@ -30,7 +30,7 @@ export const lab = [
   [
     "memory-without-the-diary",
     "Memory Without the Diary",
-    "Replay four handovers and spot the cost of an outdated decision.",
+    "See which instructions survive when an assistant gets a shorter handover.",
     2,
     strips,
     memoryStudy,
@@ -48,7 +48,17 @@ export function addCards(container) {
       .join(""),
   );
 }
+const intros = {
+  "permission-circuit":
+    "If an assistant can read a private document, where could the contents go? Follow each connected path to see which services could receive them.",
+  "disclosure-ledger":
+    "Four small disclosures can add up to a detailed picture. Compare the kinds of information three fictional services have received across different projects.",
+  "mosaic-effect":
+    "Could a passing comment about a bicycle give someone away? We asked an assistant to match eight invented notes to eight fictional people. One clue left four possible matches per note. Two left two. Three left just one.",
+  "memory-without-the-diary":
+    "How much history does an assistant need to pick up a task? In three fictional projects, a carefully edited handover preserved all 15 details. An outdated version lost three instructions and gave two wrong answers.",
+};
 export function openLab(main, [slug, title, desc, type, , mount]) {
-  main.innerHTML = `<a class="back" href="#${type === 1 ? "tools" : "experiments"}">← ${type === 1 ? "Tools" : "Experiments"}</a><h1>${title}</h1><p>${desc}</p><section class="lab" aria-label="${title}"></section>`;
+  main.innerHTML = `<a class="back" href="#${type === 1 ? "tools" : "experiments"}">← ${type === 1 ? "Tools" : "Experiments"}</a><header class="labhead"><h1>${title}</h1><p>${intros[slug]}</p></header><section class="lab" data-lab="${slug}" aria-label="${title}"></section>`;
   mount(main.querySelector(".lab"));
 }

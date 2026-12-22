@@ -58,17 +58,20 @@ const checks = (labels, key) =>
     )
     .join("");
 export function circuit(root) {
-  root.innerHTML = `<div class="actions"><label>Starting setup <select>${options(presets.map((p) => p[0]))}</select></label><button>Reset scenario</button></div>
-  <div class="split"><div class="panel"><div class="drawing"></div>
-  <p>Orange traces complete routes from sensitive documents. Dashed lines are closed. Arrows show data flow.</p>
-  <div role="status"></div></div>
-  <div><fieldset><legend>Allow connections</legend>${checks(
-    links.map(([a, b]) => name(a) + " → " + name(b)),
-    "wire",
-  )}</fieldset>
-  <label>Mail and web approval<select id="gate">${options(["No check", "Prompt promise", "Enforced · pending"])}</select></label></div></div>
-  <div class="prose"><h2>Follow the data</h2><p>Start with Connected and switch off Assistant → Research. Public research can still browse, but documents lose that route. A hosted assistant still sends its input to the provider. Turning that connection off assumes a local model.</p>
-  <p>A promise in a prompt leaves the route open. An enforced gate blocks mail and web requests until approval. It cannot undo disclosure to a provider. This diagram checks possible paths in your configuration only. It cannot verify a real implementation.</p>
+  root.innerHTML = `<p class="prompt"><b>Try Split research.</b> This disconnects the assistant from research and mail. Public research can still use the web. Then switch off Assistant → Provider to model running locally.</p>
+  <div class="actions"><label>Starting setup <select>${options(presets.map((p) => p[0]))}</select></label><button>Reset scenario</button></div>
+  <div class="circuit-board">
+    <div><p class="key">Follow arrows from Documents. Solid lines allow data through. Dashed lines stop it.</p>
+    <div class="drawing"></div><div role="status"></div></div>
+    <div class="switches"><fieldset><legend>Allow connections</legend>${checks(
+      links.map(([a, b]) => name(a) + " → " + name(b)),
+      "wire",
+    )}</fieldset>
+    <label>Mail and web approval<select id="gate">${options(["No check", "Ask in the prompt", "Enforced · awaiting approval"])}</select></label></div>
+  </div>
+  <div class="prose"><h2>Why the provider still matters</h2>
+  <p>A hosted model sends the assistant’s input to its provider even when web access is off. Compare asking the assistant to wait with a rule that actually blocks mail and browsing until you approve. Neither setting controls what the model itself receives.</p>
+  <p>A route means information could travel that way. This diagram checks only the connections you set here. It cannot audit a real service or show whether anything was sent.</p>
   <a href="#journal/read-only">Read why read-only access still matters →</a></div>`;
   const preset = root.querySelector("select"),
     gate = root.querySelector("#gate"),
@@ -85,8 +88,8 @@ export function circuit(root) {
     root.querySelector(".drawing").innerHTML = wiring(flags, "detail");
     root.querySelector("[role=status]").innerHTML =
       `<h2>${paths.length} possible document route${paths.length === 1 ? "" : "s"}</h2>
-      ${paths.map((p) => `<p>${p.map(name).join(" → ")}</p>`).join("") || "No outbound path in this configuration."}
-      <p>${gate.value === "2" ? "Mail and web held for approval." : gate.value === "1" ? "A prompt promise blocks no connections." : ""}</p>`;
+      ${paths.map((p) => `<p>${p.map(name).join(" → ")}</p>`).join("") || "Documents cannot reach any outside service through these connections."}
+      <p>${flags[1] && flags[5] && !flags[2] ? "Research can browse public data without receiving the assistant’s documents. " : ""}${gate.value === "2" ? "Mail and web are blocked until approval." : gate.value === "1" ? "Asking the assistant to wait leaves every enabled connection open." : ""}</p>`;
   }
   function reset() {
     boxes.forEach((b, i) => (b.checked = !!presets[preset.value][1][i]));
@@ -115,20 +118,24 @@ export function matrix(events = initial, a = 0, b = 1) {
 export function ledger(root) {
   let events = initial,
     editing = -1;
-  root.innerHTML = `<div class="actions"><button id="restore">Reset examples</button><button id="empty">Start empty</button></div>
-  <div class="split"><div class="panel">
-  <div class="actions">${["First", "Second"].map((s) => `<label>${s} service<select>${options(recipients)}</select></label>`).join("")}</div>
-  <div role="status"></div><div class="gridview"></div>
-  <p>✓ means shared at least once. “Either” models a hypothetical pool. No sharing between services is assumed.</p></div>
-  <form autocomplete="off"><h2>Add event</h2>
-  <label>Date<input type="date" required value="2026-12-22"></label>
-  <div class="actions"><label>Recipient<select>${options(recipients)}</select></label><label>Project<select>${options(projects)}</select></label></div>
-  <fieldset class="categories"><legend>Field labels only</legend>${checks(fields, "category")}</fieldset>
-  <div class="actions"><button class="primary">Add event</button><button type="button" hidden>Cancel</button></div></form></div>
+  root.innerHTML = `<p class="prompt"><b>Change Birch to Cobalt.</b> Look for ticks in both service columns. Which details do they have in common?</p>
+  <div class="panel">
+    <div class="actions">${["First", "Second"].map((s) => `<label>${s} service<select>${options(recipients)}</select></label>`).join("")}<button id="restore">Reset examples</button></div>
+    <div role="status"></div>
+    <p>Each tick means the service received that category at least once. “Either” combines the columns for comparison. The services need never share data with each other.</p>
+    <div class="gridview"></div>
+  </div>
   <h2>By recipient</h2><div class="groups"></div>
+  <div class="prose"><h2>Try a different history</h2>
+  <p>Add a fictional event or edit the timeline below. Try giving Atlas the same detail twice, then remove one event. The detail stays in the table because Atlas still has another copy.</p>
+  <p>Use labels only. Changes disappear when you leave this page. Removing an event here cannot erase anything from a real service.</p><button id="empty">Start empty</button></div>
+  <form autocomplete="off"><h2>Add event</h2>
+  <div class="actions"><label>Date<input type="date" required value="2026-12-22"></label>
+  <label>Recipient<select>${options(recipients)}</select></label><label>Project<select>${options(projects)}</select></label></div>
+  <fieldset class="categories"><legend>Which details?</legend>${checks(fields, "category")}</fieldset>
+  <div class="actions"><button class="primary">Add event</button><button type="button" hidden>Cancel</button></div></form>
   <h2>Timeline</h2><div class="timeline"></div>
-  <div class="prose"><h2>Change the next disclosure</h2><p>Try removing a repeated field from one event. It stays in the recipient’s history if another event included it. Keep unrelated projects separate or omit a field from future requests. These counts describe categories, never the probability of identifying someone.</p>
-  <p>Fictional services and projects only. No account access. Changes stay in this page until you leave it. Editing or clearing the simulation cannot delete anything held by a real service.</p></div>`;
+  <div class="prose"><h2>Before sharing again</h2><p>Ask what the recipient already knows across projects. Could you leave out your region or keep unrelated work separate? A count of categories cannot tell you how easy it would be to identify someone.</p></div>`;
   const [first, second, to, project] = root.querySelectorAll("select"),
     form = root.querySelector("form"),
     date = form.querySelector("input");
@@ -140,7 +147,7 @@ export function ledger(root) {
       b = +second.value;
     const { left, right, union, overlap } = compare(events, a, b);
     root.querySelector("[role=status]").innerHTML =
-      `<h2>${union.size} distinct · ${overlap.length} shared</h2><p>${recipients[a]} holds ${left.size} categories and ${recipients[b]} holds ${right.size}. Overlap — ${overlap.map((i) => fields[i]).join(", ") || "none"}.</p>`;
+      `<h2>${union.size} distinct ${union.size === 1 ? "category" : "categories"} · ${overlap.length} shared by both</h2><p>${recipients[a]} holds ${left.size} ${left.size === 1 ? "category" : "categories"} and ${recipients[b]} holds ${right.size}. ${overlap.length ? "In common — " + overlap.map((i) => fields[i]).join(", ") : "No categories in common"}.</p>`;
     root.querySelector(".gridview").innerHTML = matrix(events, a, b);
     root.querySelector(".groups").innerHTML = recipients
       .map((r, i) => {
@@ -235,6 +242,7 @@ export function ledger(root) {
       second.value = "1";
       start();
       render();
+      if (id === "empty") date.focus();
     };
   render();
 }
