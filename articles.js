@@ -84,15 +84,21 @@ export const articles = [
 </tbody></table>
 <p>Open and blocked sizes are per response. Each case ran twice, so the totals count each size twice. We measured compact UTF-8 JSON only, excluding prompts, HTTP headers and answers.</p>
 
+<h3>What this means</h3>
+<p>By the time the assistant received the list of openings, the hard part was over. The same deterministic code that worked out which slots were free could simply return the first one. For a request this precise, neither calendar needs to reach a model. In fact, the task needs no model at all.</p>
+<p>In these two cases, sending full records exposed the synthetic marker without improving the answer. We know exactly which detail the filters kept out because we planted it. The 93.1% reduction measures bytes alone. A single short event title could reveal more than a long list of times.</p>
+<p>Consider a different request we didn’t test. “Avoid early meetings” leaves room for judgement. Give the assistant the preference and the two available times. It could suggest 11:00 and explain why, or ask what counts as early. Neither response requires the titles of anyone’s appointments.</p>
+
 <h3>How we ran the test</h3>
 <p>Three initial attempts by isolated agents to reach the local API directly failed with connection refused. We excluded those attempts and left isolation unchanged. Instead, we recorded the mock API responses in the process hosting it. All 12 local HTTP requests returned 200. No real calendar, personal data or credentials were involved.</p>
 <p>We replayed each response with the same prompt in a fresh conversation, with no prior task context or tool calls. All trials used the same default assistant model. We could not verify its exact model ID. This tested recorded inputs, leaving live agent access and permission enforcement untested.</p>
-<p>A deterministic interval calculation supplied the answer key. That is the most useful result for anyone building this tool. The gateway could find the first opening itself. The model need never see either person’s calendar to explain the result.</p>
-<p>Two cases with two repeats each tell us little about reliability on unfamiliar calendars. Removing the marker shows that one specific detail stayed out of the input. It cannot establish anonymity or rule out inference. We measured neither token use nor latency.</p>
+<p>A deterministic interval solver calculated the expected answers for both cases.</p>
+<p>Two cases with two repeats each tell us little about reliability on unfamiliar calendars. Removing the marker shows that one specific detail stayed out of the input. It cannot establish anonymity or rule out inference. We measured no token usage, costs or latency. The byte counts cannot tell us how much privacy improved.</p>
 <p><a href="./calendar-study.json" download>Download the prompt, synthetic fixtures and all 12 results (JSON)</a></p>
 
 <p>Recent agent assessments, including <a href="https://labs.scale.com/psi-bench">Scale Labs’ PSI Bench</a>, are investigating long-running personal tasks in simulated environments. The test above asks a complementary question. How much access did the agent need to complete the job?</p>
-<p>The goal of minimal disclosure is not to make AI blind. It is to make the amount of information it sees a conscious design decision, and to judge its intelligence by what it can accomplish within that boundary.</p>
+<p>Start with the smallest answer trusted code can compute close to the data. If the assistant needs more, ask for one specific field and say why. For example, request the organiser’s time zone for this meeting so the assistant can interpret “early” in local time.</p>
+<p>Keep booking separate. Permission to see an opening gives the assistant no authority to fill it. A booking tool should independently check that the user approved the proposed time and invitees before it creates the event.</p>
 <footer>Sources checked 22 December 2026. Provider capabilities and policies change. Check current documentation before implementing a design.</footer>
 `,
   },
