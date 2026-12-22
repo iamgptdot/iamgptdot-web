@@ -1,9 +1,19 @@
+import { bookingPreview, bookingStudy } from "./booking.js";
 import { studyLabel } from "../articles.js";
 import { wiring, matrix, circuit, ledger } from "./tools.js";
 import { dots, strips, mosaicStudy, memoryStudy } from "./experiments.js";
 import "./lab.css";
 
 export const lab = [
+  [
+    "before-you-click-allow",
+    "Before You Click Allow",
+    "Cancel a booking and see which services already received the brief.",
+    2,
+    bookingPreview,
+    bookingStudy,
+    { synthetic: true },
+  ],
   [
     "permission-circuit",
     "Permission Circuit",
@@ -58,6 +68,8 @@ export function addCards(container) {
   );
 }
 const intros = {
+  "before-you-click-allow":
+    "What leaves your assistant before you approve a booking? In six scripted mock runs, Cancel always stopped the booking. One assistant had already sent the project and budget to two services.",
   "permission-circuit":
     "If an assistant can read a private document, where could the contents go? " +
     "Follow each connected path to see which services could receive them.",

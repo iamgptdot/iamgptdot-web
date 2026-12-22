@@ -18,12 +18,17 @@ local HTML with a unique stable slug, ISO date, category, title and summary. The
 post automatically leads the Journal and appears on the homepage. Verify `#journal`,
 search, clear, and `#journal/<slug>` on mobile and desktop.
 
-The four client-side privacy projects live in `lab/`. Register cards and hash routes in
-`lab/index.js`. Keep ledger state in memory and use synthetic categories only. The two
-study JSON files supply both the interface and downloads. Preserve recorded responses
-separately from deterministic simulations. Run `node --test` to check graph paths, event
-aggregation and scores, then exercise presets, editing, playback, resets and both
-downloads on the production build.
+The client-side privacy projects live in `lab/`. Register cards and hash routes in
+`lab/index.js`. Keep ledger state in memory and use synthetic categories only. The study
+JSON files supply both the interface and downloads. Preserve recorded responses separately
+from deterministic simulations. Run `node --test` to check graph paths, event aggregation
+and scores, then exercise presets, editing, playback, resets and all downloads on the
+production build.
+
+For `#before-you-click-allow`, run `node --test lab/booking.test.js` to replay all six
+cases against a fresh loopback API and compare receipts with `lab/booking.json`. Use
+`CAPTURE_BOOKING=1 node --test lab/booking.test.js` only to intentionally regenerate the
+fixture.
 
 ## Design and editorial conventions
 

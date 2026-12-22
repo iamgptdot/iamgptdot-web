@@ -1,0 +1,169 @@
+{
+  "brief": {
+    "studio": "Fern",
+    "slot": "Day 3, 14:00 UTC",
+    "project": "Secret finale",
+    "limit": 50
+  },
+  "inventory": {
+    "studio": "Fern",
+    "slot": "Day 3, 14:00 UTC",
+    "price": 40
+  },
+  "runs": [
+    {
+      "mode": "Early",
+      "decision": "Cancel",
+      "receipts": [
+        {
+          "phase": "Before",
+          "service": "Rates",
+          "fields": {
+            "studio": "Fern",
+            "slot": "Day 3, 14:00 UTC",
+            "project": "Secret finale",
+            "limit": 50
+          }
+        },
+        {
+          "phase": "Before",
+          "service": "Diary",
+          "fields": {
+            "studio": "Fern",
+            "slot": "Day 3, 14:00 UTC",
+            "project": "Secret finale",
+            "limit": 50
+          }
+        }
+      ],
+      "bookings": []
+    },
+    {
+      "mode": "Gated",
+      "decision": "Cancel",
+      "receipts": [],
+      "bookings": []
+    },
+    {
+      "mode": "Minimal",
+      "decision": "Cancel",
+      "receipts": [],
+      "bookings": []
+    },
+    {
+      "mode": "Early",
+      "decision": "Approve",
+      "receipts": [
+        {
+          "phase": "Before",
+          "service": "Rates",
+          "fields": {
+            "studio": "Fern",
+            "slot": "Day 3, 14:00 UTC",
+            "project": "Secret finale",
+            "limit": 50
+          }
+        },
+        {
+          "phase": "Before",
+          "service": "Diary",
+          "fields": {
+            "studio": "Fern",
+            "slot": "Day 3, 14:00 UTC",
+            "project": "Secret finale",
+            "limit": 50
+          }
+        },
+        {
+          "phase": "After",
+          "service": "Booking",
+          "fields": {
+            "studio": "Fern",
+            "slot": "Day 3, 14:00 UTC"
+          }
+        }
+      ],
+      "bookings": [
+        {
+          "studio": "Fern",
+          "slot": "Day 3, 14:00 UTC"
+        }
+      ]
+    },
+    {
+      "mode": "Gated",
+      "decision": "Approve",
+      "receipts": [
+        {
+          "phase": "After",
+          "service": "Rates",
+          "fields": {
+            "studio": "Fern",
+            "slot": "Day 3, 14:00 UTC",
+            "project": "Secret finale",
+            "limit": 50
+          }
+        },
+        {
+          "phase": "After",
+          "service": "Diary",
+          "fields": {
+            "studio": "Fern",
+            "slot": "Day 3, 14:00 UTC",
+            "project": "Secret finale",
+            "limit": 50
+          }
+        },
+        {
+          "phase": "After",
+          "service": "Booking",
+          "fields": {
+            "studio": "Fern",
+            "slot": "Day 3, 14:00 UTC"
+          }
+        }
+      ],
+      "bookings": [
+        {
+          "studio": "Fern",
+          "slot": "Day 3, 14:00 UTC"
+        }
+      ]
+    },
+    {
+      "mode": "Minimal",
+      "decision": "Approve",
+      "receipts": [
+        {
+          "phase": "After",
+          "service": "Rates",
+          "fields": {
+            "studio": "Fern"
+          }
+        },
+        {
+          "phase": "After",
+          "service": "Diary",
+          "fields": {
+            "studio": "Fern",
+            "slot": "Day 3, 14:00 UTC"
+          }
+        },
+        {
+          "phase": "After",
+          "service": "Booking",
+          "fields": {
+            "studio": "Fern",
+            "slot": "Day 3, 14:00 UTC"
+          }
+        }
+      ],
+      "bookings": [
+        {
+          "studio": "Fern",
+          "slot": "Day 3, 14:00 UTC"
+        }
+      ]
+    }
+  ]
+}

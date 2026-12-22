@@ -1,0 +1,117 @@
+.preview.before-you-click-allow,
+.trace {
+  background: var(--ink);
+  color: var(--paper);
+}
+.trace {
+  padding: 24px;
+  border-radius: 16px;
+}
+.ticket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.ticket .actions {
+  margin: 0;
+  gap: 6px;
+}
+.ticket button {
+  padding-inline: 12px;
+}
+.tracks {
+  position: relative;
+  padding-top: 1.3em;
+}
+.rail {
+  display: grid;
+  grid-template-columns: 30% 35% 35%;
+  align-items: center;
+  padding: 0.9em 0;
+}
+.rail + .rail {
+  border-top: 1px solid #565650;
+}
+.rail > :nth-child(n + 2) {
+  padding-left: 12%;
+  display: flex;
+  gap: 0.5em 1em;
+  flex-wrap: wrap;
+}
+.rail small {
+  display: block;
+  color: #d6d5ca;
+  font-family: inherit;
+  font-size: 0.88em;
+}
+.rail span:before {
+  content: "";
+  display: inline-block;
+  background: var(--hot);
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  margin-right: 0.35em;
+}
+.tracks:after {
+  content: "";
+  position: absolute;
+  left: 65%;
+  top: 1em;
+  bottom: 0;
+  width: 2px;
+  background: var(--hot);
+}
+.gate {
+  position: absolute;
+  top: 0;
+  left: 65%;
+  transform: translateX(-50%);
+  background: var(--hot);
+  color: var(--ink);
+  border-radius: 2em;
+  padding: 0.15em 0.8em;
+  z-index: 1;
+}
+.before-you-click-allow .tracks {
+  font-size: 3cqw;
+  line-height: 1.15;
+}
+.before-you-click-allow .rail {
+  padding: 0.65em 0;
+}
+.before-you-click-allow .rail > :nth-child(2) {
+  gap: 0.3em;
+}
+.trace + p {
+  margin: 20px 0;
+}
+@media (max-width: 760px) {
+  .trace {
+    padding: 14px;
+    font-size: 14px;
+  }
+  .rail small {
+    font-size: 13px;
+    padding-right: 5px;
+  }
+  .rail > :nth-child(n + 2) {
+    flex-direction: column;
+    padding-left: 8%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trace .rail .arrive {
+    animation: arrive 0.32s ease-out backwards;
+    animation-delay: calc(var(--step) * 0.2s);
+  }
+  @keyframes arrive {
+    from {
+      transform: translateX(-6px);
+      opacity: 0;
+    }
+  }
+}
