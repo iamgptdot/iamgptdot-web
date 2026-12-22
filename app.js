@@ -1,4 +1,4 @@
-import { local, slots, solve } from "./engine.js";
+import { formatMinutes, local, slots, solve } from "./engine.js";
 const $ = (s) => document.querySelector(s),
   main = $("main"),
   menu = $("#menu");
@@ -101,10 +101,6 @@ const zones =
     " ",
   );
 const name = (z) => z.split("/")[1].replaceAll("_", " ");
-const utc = (i) =>
-  String(Math.floor(i / 4)).padStart(2, "0") +
-  ":" +
-  String((i % 4) * 15).padStart(2, "0");
 function atlas() {
   page(
     "Time Atlas",
@@ -161,7 +157,7 @@ function atlas() {
       if (shared[i]) {
         const from = i;
         while (shared[i]) i++;
-        windows.push(utc(from) + "–" + utc(i));
+        windows.push(formatMinutes(from * 15) + "–" + formatMinutes(i * 15));
       }
     $("#overlap").textContent =
       (active.length === 1 ? "Working hours" : "Shared hours") +
@@ -181,7 +177,7 @@ function atlas() {
   }
   function update() {
     const min = +range.value;
-    const text = utc(min / 15) + " UTC";
+    const text = formatMinutes(min) + " UTC";
     $("#clock").textContent = text + (live ? " · Live" : "");
     range.setAttribute("aria-valuetext", text);
     $("#cities").style.setProperty("--pos", min / 14.4 + "%");

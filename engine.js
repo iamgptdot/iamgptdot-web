@@ -1,3 +1,9 @@
+export function formatMinutes(value) {
+  const minutes = Math.round(value);
+  const pad = (n) => String(n).padStart(2, "0");
+  return pad(Math.floor(minutes / 60)) + ":" + pad(minutes % 60);
+}
+
 const formats = new Map();
 export function local(zone, ms) {
   if (!formats.has(zone))
@@ -18,13 +24,7 @@ export function local(zone, ms) {
     (Date.parse(date + "T" + time + "Z") - Math.floor(ms / 60000) * 60000) /
       60000,
   );
-  const pad = (n) => String(n).padStart(2, "0");
-  const offset =
-    "UTC" +
-    (minutes < 0 ? "−" : "+") +
-    pad(Math.floor(Math.abs(minutes) / 60)) +
-    ":" +
-    pad(Math.abs(minutes) % 60);
+  const offset = "UTC" + (minutes < 0 ? "−" : "+") + formatMinutes(Math.abs(minutes));
   return { date, time, offset, work: time >= "09:00" && time < "17:00" };
 }
 export function slots(zone, start) {

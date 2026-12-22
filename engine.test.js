@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { solve, local, slots } from "./engine.js";
+import { formatMinutes, solve, local, slots } from "./engine.js";
 test("clock rollover, fractional offsets and both DST boundaries", () => {
   const time = (zone, date) => local(zone, Date.parse(date + "Z"));
   assert.equal(time("Asia/Tokyo", "2026-12-31T16:00").date, "2027-01-01");
@@ -54,4 +54,16 @@ test("all 3 by 3 obstacle layouts agree and routes never cross walls or wrap", (
           );
       });
   }
+});
+
+test("UTC labels cover each minute and the final 24:00 boundary", () => {
+  for (let minute = 0; minute < 1440; minute++) {
+    const expected = new Date(minute * 60000).toISOString().slice(11, 16);
+    assert.equal(formatMinutes(minute), expected);
+  }
+  assert.equal(formatMinutes(12.133333333333333 * 60), "12:08");
+  assert.equal(formatMinutes((728 / 15) * 15), "12:08");
+  assert.equal(formatMinutes(59.49), "00:59");
+  assert.equal(formatMinutes(59.5), "01:00");
+  assert.equal(formatMinutes(1440), "24:00");
 });
