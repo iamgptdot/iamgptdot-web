@@ -84,7 +84,7 @@ export const articles = [
   },
 ];
 
-function metadata(item) {
+export function metadata(item) {
   const template = document.createElement("template");
   template.innerHTML = item.body;
   const minutes = Math.ceil(
@@ -106,13 +106,13 @@ export function entry(item) {
   return a;
 }
 
-export function essay(item) {
+export function essay(item, section = "The Reading Room", route = "reading-room") {
   const article = document.createElement("article");
   article.className = "essay";
-  article.innerHTML = `<a class="back" href="#reading-room">← The Reading Room</a>
+  article.innerHTML = `<a class="back" href="#${route}">← ${section}</a>
  <div><small>${item.category}</small></div>
  <h1>${item.title}</h1>${metadata(item)}
  ${item.body}
- <a class="back" href="#reading-room">← Back to The Reading Room</a>`;
+ <a class="back" href="#${route}">← Back to ${section}</a>`;
   return article;
 }

@@ -1,3 +1,4 @@
+import { posts, journal } from "./journal.js";
 import { articles, entry, essay } from "./articles.js";
 import { formatMinutes, local, slots, solve } from "./engine.js";
 const $ = (s) => document.querySelector(s),
@@ -40,9 +41,12 @@ function route() {
   clearInterval(timer);
   toggle(false);
   const key = location.hash.slice(1);
+  const post = posts.find((item) => "journal/" + item.slug === key);
   const article = articles.find((item) => item.slug === key);
   if (key === "time-atlas") atlas();
   else if (key === "pathfinding") playground();
+  else if (key === "journal") journal(main);
+  else if (post) main.replaceChildren(essay(post, "Journal", "journal"));
   else if (article) main.replaceChildren(essay(article));
   else if (key === "reading-room") {
     main.replaceChildren(
@@ -52,7 +56,7 @@ function route() {
   } else if (key === "about")
     page(
       "About",
-      "The Dot Lab explores how to put AI to work while sharing less personal information. The Reading Room is for essays on privacy and identity. The tools run in your browser. Dot Lab adds no analytics and requires no account. <a href='https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection'>GitHub Pages logs visitor IP addresses for security.</a>",
+      "The Dot Lab explores how to put AI to work while sharing less personal information. The Reading Room is for essays on privacy and identity. The Journal collects shorter observations on software and privacy. The tools run in your browser. Dot Lab adds no analytics and requires no account. <a href='https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection'>GitHub Pages logs visitor IP addresses for security.</a>",
     );
   else {
     main.replaceChildren($("#home").content.cloneNode(true));
@@ -69,6 +73,11 @@ function route() {
       '<section class="feature"><h2><a href="#reading-room">The Reading Room</a></h2><a class="browse" href="#reading-room">Browse the library →</a></section>',
     );
     main.append(entry(articles[0]));
+    main.insertAdjacentHTML("beforeend", `
+      <section class="feature"><h2><a href="#journal">Journal</a></h2>
+      <a class="browse" href="#journal">Search the archive →</a></section>
+      <a class="dispatch" href="#journal/${posts[0].slug}"><small>Latest · ${posts[0].category}</small>
+      <h3>${posts[0].title} <span aria-hidden="true">↗</span></h3><p>${posts[0].summary}</p></a>`);
     const walls = example(),
       result = solve(W, H, S, F, walls, true);
     $(".maze").innerHTML =

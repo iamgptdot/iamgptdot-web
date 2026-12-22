@@ -714,3 +714,24 @@ main > p a { text-decoration: underline; text-underline-offset: .15em; }
  .results caption { font-size:16px; }
  .essay .bytes { padding:14px; font-size:14px; }
 }
+
+@media (min-width:701px) and (max-width:900px) {
+  nav { gap: 2.5vw; font-size: 15px; }
+}
+.archive { display:block; max-width: 42rem; margin: 2.5rem 0 1rem; }
+.archive label { display:block; font-weight:700; margin-bottom: .65rem; }
+.archive div { display:flex; gap: .6rem; }
+.archive input { min-width:0; flex:1; padding: .8rem 1rem; font: inherit; color:inherit; background:transparent; border:var(--line); border-radius:2rem; }
+.archive button { min-height:46px; }
+.archive + p { font-size: .95rem; margin-bottom: 1rem; }
+.dispatch { display:block; border-top:var(--line); padding-top:2rem; }
+.dispatch small { font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
+.dispatch h3 { font-size:clamp(26px,3vw,42px); letter-spacing:-.04em; margin:.65rem 0; }
+.dispatch:hover h3 { text-decoration:underline var(--hot); text-underline-offset:5px; }
+.note { justify-content:space-between; }
+.note:first-child h2 { font-size:clamp(32px,4.5vw,68px); letter-spacing:-.05em; line-height:1.04; max-width:23ch; }
+.note span,.dispatch span { color:var(--hot); font-size:2.5rem; }
+@media(max-width:700px) {
+  .note span { display:none; }
+  .dispatch span { font-size:1em; }
+}

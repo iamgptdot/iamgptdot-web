@@ -7,3 +7,5 @@ Select GitHub Actions under Settings → Pages → Source. Push to main or run *
 To add Vue, install `vue` and the matching `@vitejs/plugin-vue`, register the plugin in Vite and mount the app from a module in `index.html`. Commit the updated lockfile. Keep the build command and output directory for Pages.
 
 Run `node --test` for clock and route checks. Test `#time-atlas` and `#pathfinding` on mobile and desktop after building.
+
+Keep topical essays in `articles.js` and dated Journal posts in `journal.js`. Add reviewed local HTML with a unique stable slug, ISO date, category, title and summary. The newest post automatically leads the Journal and appears on the homepage. Verify `#journal`, search, clear, and `#journal/<slug>` on mobile and desktop.
