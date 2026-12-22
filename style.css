@@ -144,8 +144,7 @@ main:focus {
 .filters {
   margin: 0;
 }
-.cards,
-.game {
+.cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3vw;
@@ -212,60 +211,8 @@ main:focus {
   background: var(--hot);
   transform: rotate(var(--hour));
 }
-.maze {
-  background: #22231f;
-}
-.board {
-  display: grid;
-  grid-template-columns: repeat(17, 1fr);
-  gap: 2px;
-  background: #d4d3ca;
-  padding: 2px;
-  touch-action: none;
-  user-select: none;
-}
-.maze .board {
-  width: 74%;
-  background: #22231f;
-  transform: rotate(-8deg) scale(1.22);
-  gap: 0.45cqw;
-}
-.board > * {
-  aspect-ratio: 1;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 12%;
-  font-size: clamp(12px, 1.5vw, 23px);
-  font-weight: bold;
-}
-.empty {
-  background: white;
-}
-.wall {
-  background: #262621;
-}
-.seen,
 .work {
   background: #a1c7b7;
-}
-.path,
-.finish {
-  background: var(--hot);
-}
-.start {
-  background: #ffcd45;
-}
-.maze .empty {
-  background: #43453d;
-}
-.maze .wall {
-  background: #faf8ec;
-}
-.board button:hover,
-.board button:focus-visible {
-  outline: 3px solid #3566fb;
-  outline-offset: -2px;
 }
 .back {
   display: inline-block;
@@ -323,16 +270,6 @@ article .row {
   color: inherit;
   font-weight: bold;
 }
-.game {
-  grid-template-columns: minmax(0, 2fr) minmax(315px, 1fr);
-}
-.game p {
-  font-size: 16px;
-}
-.legend i {
-  width: 14px;
-  height: 14px;
-}
 table {
   width: 100%;
   border-collapse: collapse;
@@ -348,13 +285,7 @@ th {
   padding: 10px 3px;
   border-top: var(--line);
 }
-#status {
-  margin-top: 20px;
-}
 @media (max-width: 850px) {
-  .game {
-    grid-template-columns: 100%;
-  }
   .bar {
     flex-wrap: wrap;
     gap: 16px;
@@ -422,9 +353,6 @@ th {
   .bar {
     padding: 24px 0;
   }
-  .game .board {
-    gap: 1px;
-  }
 }
 .cards h2 span {
   width: 0.6em;
@@ -445,18 +373,9 @@ th {
   transform-origin: top right;
   transform: rotate(-45deg);
 }
-.game .board {
-  align-self: start;
-}
 @media (max-width: 400px) {
   .cards h2 {
     font-size: 6.3vw;
-  }
-  .modes button {
-    padding-inline: 9px;
-  }
-  .legend {
-    font-size: 14px;
   }
 }
 .hero h1 {

@@ -10,8 +10,8 @@ To add Vue, install `vue` and the matching `@vitejs/plugin-vue`, register the pl
 Vite and mount the app from a module in `index.html`. Commit the updated lockfile. Keep
 the build command and output directory for Pages.
 
-Run `node --test` for clock and route checks. Test `#time-atlas` and `#pathfinding` on
-mobile and desktop after building.
+Run `node --test` and check the filters, Time Atlas city controls, date changes and
+article link on mobile and desktop after building.
 
 Keep topical essays in `articles.js` and dated Journal posts in `journal.js`. Add reviewed
 local HTML with a unique stable slug, ISO date, category, title and summary. The newest
@@ -26,6 +26,11 @@ aggregation and scores, then exercise presets, editing, playback, resets and bot
 downloads on the production build.
 
 ## Design and editorial conventions
+
+At idea selection and again at final critique, ask of every tool, experiment, essay and
+Journal post, “Does this help someone get more from AI while revealing less, or understand
+what they risk revealing?” Being built by AI is insufficient. Reframe only when the
+connection is genuine. Otherwise omit the piece.
 
 - Keep the existing cream, ink and orange tokens in `style.css` and the shared page
   gutters. Use bold sans headings, readable prose and one clear first action. Keep results

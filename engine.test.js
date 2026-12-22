@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatMinutes, solve, local, slots } from "./engine.js";
+import { formatMinutes, local, slots } from "./engine.js";
 test("clock rollover, fractional offsets and both DST boundaries", () => {
   const time = (zone, date) => local(zone, Date.parse(date + "Z"));
   assert.equal(time("Asia/Tokyo", "2026-12-31T16:00").date, "2027-01-01");
@@ -26,33 +26,6 @@ test("shared hours change when US and UK clocks move separately", () => {
   assert.equal(shared("2026-04-01", 2), 3);
   assert.equal(shared("2026-04-01", 3), 0);
 });
-test("detour, blocked and zero-length routes", () => {
-  for (const a of [true, false]) {
-    assert.equal(solve(3, 3, 0, 2, new Set([1, 4]), a).path.length, 7);
-    assert.equal(solve(3, 3, 0, 2, new Set([1, 4, 7]), a).path.length, 0);
-    assert.deepEqual(solve(3, 3, 4, 4, new Set(), a).path, [4]);
-  }
-});
-test("all 3 by 3 obstacle layouts agree and routes never cross walls or wrap", () => {
-  for (let mask = 0; mask < 128; mask++) {
-    const walls = new Set(
-      Array.from({ length: 7 }, (_, i) => i + 1).filter((i) => mask & (1 << (i - 1))),
-    );
-    const paths = [false, true].map((a) => solve(3, 3, 0, 8, walls, a).path);
-    assert.equal(paths[0].length, paths[1].length);
-    for (const path of paths)
-      path.forEach((v, i) => {
-        assert(!walls.has(v));
-        const u = path[i - 1];
-        if (i)
-          assert.equal(
-            Math.abs((v % 3) - (u % 3)) + Math.abs(Math.floor(v / 3) - Math.floor(u / 3)),
-            1,
-          );
-      });
-  }
-});
-
 test("UTC labels cover each minute and the final 24:00 boundary", () => {
   for (let minute = 0; minute < 1440; minute++) {
     const expected = new Date(minute * 60000).toISOString().slice(11, 16);

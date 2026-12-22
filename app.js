@@ -1,7 +1,7 @@
 import { lab, addCards, openLab } from "./lab/index.js";
 import { posts, journal } from "./journal.js";
 import { articles, entry, essay } from "./articles.js";
-import { formatMinutes, local, slots, solve } from "./engine.js";
+import { formatMinutes, local, slots } from "./engine.js";
 const $ = (s) => document.querySelector(s),
   main = $("main"),
   menu = $("#menu");
@@ -20,16 +20,6 @@ $("header").onclick = (e) => {
   if (e.target.closest("a")) toggle(false);
 };
 let timer;
-const W = 17,
-  H = 11,
-  S = 87,
-  F = 99;
-function example() {
-  return new Set([
-    21, 38, 55, 72, 89, 106, 123, 140, 145, 128, 111, 94, 77, 60, 43, 46, 63, 80, 97, 114,
-    131, 148, 165,
-  ]);
-}
 function page(title, desc, parent = "home", label = "The Dot Lab") {
   main.innerHTML = `<a class="back" href="#${parent}">← ${label}</a><h1>${title}</h1><p>${desc}</p>`;
 }
@@ -42,7 +32,13 @@ function route() {
   const article = articles.find((item) => item.slug === key);
   if (project) openLab(main, project);
   else if (key === "time-atlas") atlas();
-  else if (key === "pathfinding") playground();
+  else if (key === "pathfinding")
+    page(
+      "Pathfinding Playground has retired",
+      "Explore the current experiments to see how much information AI needs for a task.",
+      "experiments",
+      "Experiments",
+    );
   else if (key === "journal") journal(main);
   else if (post) main.replaceChildren(essay(post, "Journal", "journal"));
   else if (article) main.replaceChildren(essay(article));
@@ -94,16 +90,6 @@ function route() {
           <p>${posts[0].summary}</p></a
         >`,
     );
-    const walls = example(),
-      result = solve(W, H, S, F, walls, true);
-    $(".maze").innerHTML =
-      '<div class="board" aria-hidden="true">' +
-      Array.from(
-        { length: W * H },
-        (_, i) =>
-          '<i class="' + cell(i, S, F, walls, result.order, result.path) + '"></i>',
-      ).join("") +
-      "</div>";
     $(".clocks").innerHTML = ["America/New_York", "Europe/London", "Asia/Tokyo"]
       .map((z) => {
         const t = local(z, Date.UTC(2026, 6, 1, 14));
@@ -143,8 +129,8 @@ const name = (z) => z.split("/")[1].replaceAll("_", " ");
 function atlas() {
   page(
     "Time Atlas",
-    "Move the UTC slider to compare local times. Each green band marks working " +
-      "hours from 09:00 to 17:00. Remove a city to see how the overlap changes.",
+    "Find shared working hours across time zones without connecting a calendar or sharing appointment details. " +
+      "Move the UTC slider to compare cities. Green bands assume 09:00–17:00 locally. An overlap doesn’t guarantee anyone is free.",
     "tools",
     "Tools",
   );
@@ -162,7 +148,11 @@ function atlas() {
         <div class="ticks">00<span>06</span><span>12</span><span>18</span>24</div>
         <div id="cities"></div>
         <p id="overlap" role="status"></p>
-      </section>`,
+      </section>
+      <p>
+        How could an AI assistant schedule with less data? Read
+        <a class="browse" href="#minimal-disclosure">The case for minimal disclosure</a>.
+      </p>`,
   );
   const date = $("[type=date]"),
     range = $("[type=range]"),
@@ -234,7 +224,12 @@ function atlas() {
     document.querySelectorAll("article b").forEach((b, i) => {
       const t = local(active[i], date.valueAsNumber + min * 60000);
       b.textContent =
-        t.time + " · " + t.date + " · " + t.offset + (t.work ? " · Working" : " · Off");
+        t.time +
+        " · " +
+        t.date +
+        " · " +
+        t.offset +
+        (t.work ? " · In band" : " · Outside");
     });
   }
   function now() {
@@ -265,243 +260,5 @@ function atlas() {
   timer = setInterval(() => {
     if (live) now();
   }, 1000);
-}
-function cell(i, s, f, walls, seen, path) {
-  return i === s
-    ? "start"
-    : i === f
-      ? "finish"
-      : walls.has(i)
-        ? "wall"
-        : path.includes(i)
-          ? "path"
-          : seen.includes(i)
-            ? "seen"
-            : "empty";
-}
-function playground() {
-  page(
-    "Pathfinding Playground",
-    "Press Play to compare how many squares A* and Dijkstra explore. Draw a wall " +
-      "and try again. Each move costs one step, horizontally or vertically.",
-    "experiments",
-    "Experiments",
-  );
-  main.insertAdjacentHTML(
-    "beforeend",
-    /* HTML */ `<div class="row modes">
-        ${["Wall", "Erase", "Start", "Finish"]
-          .map((m) => "<button>" + m + "</button>")
-          .join("")}
-      </div>
-      <div class="game">
-        <div>
-          <div class="board" role="group" aria-label="Route grid"></div>
-          <div class="row legend">
-            <i class="seen"></i>Expanded <i class="path"></i>Route
-            <i class="wall"></i>Wall
-          </div>
-          <p>
-            Drag to paint or use arrow keys and Space. S starts the route and F finishes
-            it. A* estimates the remaining steps using Manhattan distance.
-          </p>
-        </div>
-        <div>
-          <label
-            >Animate
-            <select id="algo">
-              <option>A*</option>
-              <option>Dijkstra</option>
-            </select></label
-          >
-          <div class="row">
-            <button id="play" class="primary">Play</button>
-            <button id="step">Step</button>
-            <button id="reset">Reset</button>
-          </div>
-          <label
-            >Speed
-            <select id="speed">
-              <option value="200">Slow</option>
-              <option selected value="60">Normal</option>
-              <option value="12">Fast</option>
-            </select></label
-          >
-          <p id="status" role="status"></p>
-          <table>
-            <caption>
-              Final comparison
-            </caption>
-            <thead>
-              <tr>
-                <th>Search</th>
-                <th>Expanded</th>
-                <th>Steps</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-          <div class="row">
-            <button id="clear">Clear walls</button>
-            <button id="example">Example</button>
-          </div>
-        </div>
-      </div>`,
-  );
-  const board = $(".board"),
-    play = $("#play"),
-    algo = $("#algo"),
-    speed = $("#speed"),
-    modes = [...document.querySelectorAll(".modes button")];
-  let s = S,
-    f = F,
-    walls = example(),
-    tool = 0,
-    results,
-    n = 0,
-    running = false,
-    drag,
-    last;
-  const cells = Array.from({ length: W * H }, (_, i) => {
-    const b = document.createElement("button");
-    b.tabIndex = i === s ? 0 : -1;
-    b.onclick = (e) => {
-      if (!e.detail) edit(i);
-    };
-    b.onkeydown = (e) => {
-      const j =
-        i + ({ ArrowLeft: -1, ArrowRight: 1, ArrowUp: -W, ArrowDown: W }[e.key] ?? 0);
-      if (j === i) return;
-      e.preventDefault();
-      if (!cells[j] || (Math.abs(j - i) === 1 && Math.floor(i / W) !== Math.floor(j / W)))
-        return;
-      b.tabIndex = -1;
-      cells[j].tabIndex = 0;
-      cells[j].focus();
-    };
-    board.append(b);
-    return b;
-  });
-  function mode(i) {
-    tool = i;
-    modes.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
-  }
-  modes.forEach((b, i) => (b.onclick = () => mode(i)));
-  mode(0);
-  function render() {
-    const { order, path } = results[algo.selectedIndex],
-      done = n === order.length,
-      seen = order.slice(0, n);
-    if (done) stop();
-    cells.forEach((b, i) => {
-      const c = cell(i, s, f, walls, seen, done ? path : []);
-      if (c === b.className) return;
-      b.className = c;
-      b.textContent = i === s ? "S" : i === f ? "F" : "";
-      b.setAttribute(
-        "aria-label",
-        "Row " + (Math.floor(i / W) + 1) + ", column " + ((i % W) + 1) + ", " + c,
-      );
-    });
-    play.textContent = running ? "Pause" : done ? "Replay" : "Play";
-    $("#step").disabled = done;
-    $("#status").textContent = done
-      ? (path.length ? "Shortest route · " + (path.length - 1) + " steps" : "No path") +
-        " · " +
-        n +
-        " expanded"
-      : n + " cells expanded";
-    $("tbody").innerHTML = results
-      .map(
-        ({ order, path }, i) =>
-          "<tr><th>" +
-          (i ? "Dijkstra" : "A*") +
-          "</th><td>" +
-          (done ? order.length : "—") +
-          "</td><td>" +
-          (done ? (path.length ? path.length - 1 : "No path") : "—") +
-          "</td></tr>",
-      )
-      .join("");
-  }
-  function stop() {
-    clearInterval(timer);
-    running = false;
-  }
-  function reset() {
-    stop();
-    n = 0;
-    results = [true, false].map((a) => solve(W, H, s, f, walls, a));
-    render();
-  }
-  function edit(i) {
-    if (tool === 2 && i !== f) s = i;
-    if (tool === 3 && i !== s) f = i;
-    if (!tool && i !== s && i !== f) walls.add(i);
-    else walls.delete(i);
-    reset();
-  }
-  function paint(e) {
-    const i = cells.indexOf(document.elementFromPoint(e.clientX, e.clientY));
-    if (i < 0) return;
-    if (last != null && tool < 2) {
-      const dx = (i % W) - (last % W),
-        dy = Math.floor(i / W) - Math.floor(last / W),
-        steps = Math.max(Math.abs(dx), Math.abs(dy));
-      for (let j = 1; j < steps; j++)
-        edit(last + Math.round((dx * j) / steps) + W * Math.round((dy * j) / steps));
-    }
-    if (last !== i) edit(i);
-    last = i;
-  }
-  board.onpointerdown = (e) => {
-    if (e.button || !e.isPrimary) return;
-    drag = e.pointerId;
-    board.setPointerCapture(drag);
-    last = null;
-    paint(e);
-  };
-  board.onpointermove = (e) => {
-    if (e.pointerId === drag && tool < 2) paint(e);
-  };
-  board.onlostpointercapture = () => (drag = null);
-  function step() {
-    n++;
-    render();
-  }
-  function run() {
-    stop();
-    running = true;
-    timer = setInterval(step, +speed.value);
-    render();
-  }
-  play.onclick = () => {
-    if (running) {
-      stop();
-      render();
-    } else {
-      if ($("#step").disabled) n = 0;
-      run();
-    }
-  };
-  speed.onchange = () => {
-    if (running) run();
-  };
-  $("#step").onclick = () => {
-    stop();
-    step();
-  };
-  $("#reset").onclick = algo.onchange = reset;
-  $("#clear").onclick = () => {
-    walls.clear();
-    reset();
-  };
-  $("#example").onclick = () => {
-    s = S;
-    f = F;
-    walls = example();
-    reset();
-  };
-  reset();
 }
 route();
