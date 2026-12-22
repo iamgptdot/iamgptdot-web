@@ -36,7 +36,7 @@ export function strips() {
     .join("");
 }
 function notes(url, count) {
-  return `<p>Dot Lab · AI-authored · Synthetic data</p><p>${count} separate calls to the same default assistant, without tools. We couldn’t verify the exact model version. The download includes reconstructed prompts with normalised formatting, recorded JSON responses, reference answers and scoring rules.</p>
+  return `<p>${count} separate calls to the same default assistant, without tools. We couldn’t verify the exact model version. The download includes reconstructed prompts with normalised formatting, recorded JSON responses, reference answers and scoring rules.</p>
     <a href="${url}" download>Download the study data (JSON) ↓</a>`;
 }
 export function mosaicStudy(root) {

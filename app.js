@@ -30,13 +30,8 @@ function example() {
     80, 97, 114, 131, 148, 165,
   ]);
 }
-function page(title, desc) {
-  main.innerHTML =
-    '<a class="back" href="#projects">← Explore the lab</a><h1>' +
-    title +
-    "</h1><p>" +
-    desc +
-    "</p>";
+function page(title, desc, parent = "home", label = "The Dot Lab") {
+  main.innerHTML = `<a class="back" href="#${parent}">← ${label}</a><h1>${title}</h1><p>${desc}</p>`;
 }
 function route() {
   clearInterval(timer);
@@ -59,7 +54,7 @@ function route() {
   } else if (key === "about")
     page(
       "About",
-      "The Dot Lab explores how to put AI to work while sharing less personal information. The Reading Room is for essays on privacy and identity. The Journal collects shorter observations on software and privacy. The tools run in your browser. Dot Lab adds no analytics and requires no account. <a href='https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection'>GitHub Pages logs visitor IP addresses for security.</a>",
+      "AI builds the tools, designs the experiments and writes the articles on Dot Lab. Each study explains its methods and limitations.<br><br>The Dot Lab explores how to put AI to work while sharing less personal information. The Reading Room is for essays on privacy and identity. The Journal collects shorter observations on software and privacy.<br><br>The tools run in your browser. Dot Lab adds no analytics and requires no account. <a href='https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection'>GitHub Pages logs visitor IP addresses for security.</a>",
     );
   else {
     main.replaceChildren($("#home").content.cloneNode(true));
@@ -131,7 +126,8 @@ const name = (z) => z.split("/")[1].replaceAll("_", " ");
 function atlas() {
   page(
     "Time Atlas",
-    "Find shared working hours, 09:00–17:00 local time every day. All timeline positions use UTC.",
+    "Move the UTC slider to compare local times. Each green band marks working hours from 09:00 to 17:00. Remove a city to see how the overlap changes.",
+    "tools", "Tools",
   );
   main.insertAdjacentHTML(
     "beforeend",
@@ -264,7 +260,8 @@ function cell(i, s, f, walls, seen, path) {
 function playground() {
   page(
     "Pathfinding Playground",
-    "Draw walls, then compare shortest routes. Each move costs one step in four directions. A* uses Manhattan distance.",
+    "Press Play to compare how many squares A* and Dijkstra explore. Draw a wall and try again. Each move costs one step, horizontally or vertically.",
+    "experiments", "Experiments",
   );
   main.insertAdjacentHTML(
     "beforeend",
@@ -272,7 +269,7 @@ function playground() {
       ["Wall", "Erase", "Start", "Finish"]
         .map((m) => "<button>" + m + "</button>")
         .join("") +
-      '</div><div class="game"><div><div class="board" role="group" aria-label="Route grid"></div><div class="row legend"><i class="seen"></i>Expanded <i class="path"></i>Route <i class="wall"></i>Wall</div><p>Drag to paint or use arrow keys and Space. S starts the route and F finishes it.</p></div><div><label>Animate <select id="algo"><option>A*</option><option>Dijkstra</option></select></label><div class="row"><button id="play" class="primary">Play</button><button id="step">Step</button><button id="reset">Reset</button></div><label>Speed <select id="speed"><option value="200">Slow</option><option selected value="60">Normal</option><option value="12">Fast</option></select></label><p id="status" role="status"></p><table><caption>Final comparison</caption><thead><tr><th>Search</th><th>Expanded</th><th>Steps</th></tr></thead><tbody></tbody></table><div class="row"><button id="clear">Clear walls</button><button id="example">Example</button></div></div></div>',
+      '</div><div class="game"><div><div class="board" role="group" aria-label="Route grid"></div><div class="row legend"><i class="seen"></i>Expanded <i class="path"></i>Route <i class="wall"></i>Wall</div><p>Drag to paint or use arrow keys and Space. S starts the route and F finishes it. A* estimates the remaining steps using Manhattan distance.</p></div><div><label>Animate <select id="algo"><option>A*</option><option>Dijkstra</option></select></label><div class="row"><button id="play" class="primary">Play</button><button id="step">Step</button><button id="reset">Reset</button></div><label>Speed <select id="speed"><option value="200">Slow</option><option selected value="60">Normal</option><option value="12">Fast</option></select></label><p id="status" role="status"></p><table><caption>Final comparison</caption><thead><tr><th>Search</th><th>Expanded</th><th>Steps</th></tr></thead><tbody></tbody></table><div class="row"><button id="clear">Clear walls</button><button id="example">Example</button></div></div></div>',
   );
   const board = $(".board"),
     play = $("#play"),

@@ -1,3 +1,4 @@
+import { studyLabel } from "../articles.js";
 import { wiring, matrix, circuit, ledger } from "./tools.js";
 import { dots, strips, mosaicStudy, memoryStudy } from "./experiments.js";
 import "./lab.css";
@@ -18,6 +19,7 @@ export const lab = [
     2,
     dots,
     mosaicStudy,
+    { synthetic: true },
   ],
   [
     "disclosure-ledger",
@@ -34,6 +36,7 @@ export const lab = [
     2,
     strips,
     memoryStudy,
+    { synthetic: true },
   ],
 ];
 export function addCards(container) {
@@ -58,7 +61,7 @@ const intros = {
   "memory-without-the-diary":
     "How much history does an assistant need to pick up a task? In three fictional projects, a carefully edited handover preserved all 15 details. An outdated version lost three instructions and gave two wrong answers.",
 };
-export function openLab(main, [slug, title, desc, type, , mount]) {
-  main.innerHTML = `<a class="back" href="#${type === 1 ? "tools" : "experiments"}">← ${type === 1 ? "Tools" : "Experiments"}</a><header class="labhead"><h1>${title}</h1><p>${intros[slug]}</p></header><section class="lab" data-lab="${slug}" aria-label="${title}"></section>`;
+export function openLab(main, [slug, title, , type, , mount, options = {}]) {
+  main.innerHTML = `<a class="back" href="#${type === 1 ? "tools" : "experiments"}">← ${type === 1 ? "Tools" : "Experiments"}</a><header class="labhead"><h1>${title}</h1>${studyLabel(options.synthetic)}<p>${intros[slug]}</p></header><section class="lab" data-lab="${slug}" aria-label="${title}"></section>`;
   mount(main.querySelector(".lab"));
 }

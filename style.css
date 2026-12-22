@@ -735,3 +735,13 @@ main > p a { text-decoration: underline; text-underline-offset: .15em; }
   .note span { display:none; }
   .dispatch span { font-size:1em; }
 }
+
+.evidence {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  border-bottom: 2px solid var(--hot);
+  margin: 0 14px 12px 0;
+}
+.essay .evidence + strong { margin-top: 0; }

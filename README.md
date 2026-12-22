@@ -11,3 +11,10 @@ Run `node --test` for clock and route checks. Test `#time-atlas` and `#pathfindi
 Keep topical essays in `articles.js` and dated Journal posts in `journal.js`. Add reviewed local HTML with a unique stable slug, ISO date, category, title and summary. The newest post automatically leads the Journal and appears on the homepage. Verify `#journal`, search, clear, and `#journal/<slug>` on mobile and desktop.
 
 The four client-side privacy projects live in `lab/`. Register cards and hash routes in `lab/index.js`. Keep ledger state in memory and use synthetic categories only. The two study JSON files supply both the interface and downloads. Preserve recorded responses separately from deterministic simulations. Run `node --test` to check graph paths, event aggregation and scores, then exercise presets, editing, playback, resets and both downloads on the production build.
+
+## Design and editorial conventions
+
+- Keep the existing cream, ink and orange tokens in `style.css` and the shared page gutters. Use bold sans headings, readable prose and one clear first action. Keep results close to their controls. Explain the takeaway before optional detail.
+- Tools help readers do something. Experiments let them explore evidence or a simulation. Reuse the card, introduction and mount pattern in `lab/index.js`. Link back to the right filter. Keep topic-led Reading Room essays distinct from dated Journal commentary.
+- Use the shared `metadata` and `essay` renderers for articles. Show category, date and reading time. Set `synthetic: true` on a study’s article or lab options to place `studyLabel` directly below its title. Describe hypothetical examples and simulations in context. Keep site-wide authorship on About only.
+- Before release, critique the copy, sources, first action and interpretation. View the built homepage, relevant section and detail at desktop and phone widths. Try keyboard and touch, check focus, contrast, non-colour cues, overflow, changed states, downloads, back links and reload. Revise and recheck, including existing routes.

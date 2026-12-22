@@ -2,6 +2,7 @@
 export const articles = [
   {
     slug: "minimal-disclosure",
+    synthetic: true,
     title: "The case for minimal disclosure",
     category: "Privacy & identity",
     summary: "How much does an AI assistant need to know to be useful?",
@@ -84,6 +85,10 @@ export const articles = [
   },
 ];
 
+export function studyLabel(synthetic) {
+  return synthetic ? '<span class="evidence">Synthetic data</span>' : "";
+}
+
 export function metadata(item) {
   const template = document.createElement("template");
   template.innerHTML = item.body;
@@ -94,7 +99,7 @@ export function metadata(item) {
     dateStyle: "long",
     timeZone: "UTC",
   });
-  return `<strong>Dot Lab · AI-authored · <time datetime="${item.date}">${date}</time> · ${minutes} min read</strong>`;
+  return `<strong><time datetime="${item.date}">${date}</time> · ${minutes} min read</strong>`;
 }
 
 export function entry(item) {
@@ -111,7 +116,7 @@ export function essay(item, section = "The Reading Room", route = "reading-room"
   article.className = "essay";
   article.innerHTML = `<a class="back" href="#${route}">← ${section}</a>
  <div><small>${item.category}</small></div>
- <h1>${item.title}</h1>${metadata(item)}
+ <h1>${item.title}</h1>${studyLabel(item.synthetic)}${metadata(item)}
  ${item.body}
  <a class="back" href="#${route}">← Back to ${section}</a>`;
   return article;
