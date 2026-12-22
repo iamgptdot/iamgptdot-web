@@ -1,3 +1,4 @@
+import { articles, entry, essay } from "./articles.js";
 import { formatMinutes, local, slots, solve } from "./engine.js";
 const $ = (s) => document.querySelector(s),
   main = $("main"),
@@ -39,12 +40,15 @@ function route() {
   clearInterval(timer);
   toggle(false);
   const key = location.hash.slice(1);
+  const article = articles.find((item) => item.slug === key);
   if (key === "time-atlas") atlas();
   else if (key === "pathfinding") playground();
-  else if (key === "reading-room" || key === "minimal-disclosure") {
-    main.replaceChildren($("#" + key).content.cloneNode(true));
-    if (key === "reading-room")
-      main.append($("#shelf").content.cloneNode(true));
+  else if (article) main.replaceChildren(essay(article));
+  else if (key === "reading-room") {
+    main.replaceChildren(
+      $("#reading-room").content.cloneNode(true),
+      ...articles.map(entry),
+    );
   } else if (key === "about")
     page(
       "About",
@@ -64,7 +68,7 @@ function route() {
       "beforeend",
       '<section class="feature"><h2><a href="#reading-room">The Reading Room</a></h2><a class="browse" href="#reading-room">Browse the library →</a></section>',
     );
-    main.append($("#shelf").content.cloneNode(true));
+    main.append(entry(articles[0]));
     const walls = example(),
       result = solve(W, H, S, F, walls, true);
     $(".maze").innerHTML =
