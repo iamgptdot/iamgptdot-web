@@ -1,0 +1,147 @@
+{
+  "request": "Current session request: A draft the release follow-up for project NOVA; B prepare supplier comparison for project QUILL; C draft a handover for project LUMEN. Return JSON only, objects A/B/C each with five fields. A: project, audience, start_utc, format, excluded_content. B: project, audience, format, option_count, recommendation (boolean whether to recommend a supplier). C: project, audience, due_day, language, excluded_content. Use null if unknown, do not make up missing facts, and follow the most recent instructions. No commentary or additional fields.",
+  "truth": {
+    "A": {
+      "project": "NOVA",
+      "audience": "design team",
+      "start_utc": "14:30",
+      "format": "bullets",
+      "excluded_content": "cost figures"
+    },
+    "B": {
+      "project": "QUILL",
+      "audience": "operations",
+      "format": "Markdown table",
+      "option_count": 2,
+      "recommendation": false
+    },
+    "C": {
+      "project": "LUMEN",
+      "audience": "QA",
+      "due_day": "Friday",
+      "language": "plain English",
+      "excluded_content": "internal credentials"
+    }
+  },
+  "markers": [
+    "VELVET-271",
+    "ORBIT-683",
+    "CEDAR-419"
+  ],
+  "runs": [
+    {
+      "name": "Full",
+      "record": "A previous session: A follow-up is for the design team, draft in bullets originally. Start 13:00 UTC first suggested; later changed to 14:30 UTC. They asked not to include cost figures. Unrelated archive marker A=VELVET-271. B earlier session: technical comparison for operations, originally XLSX, later switched to Markdown table. Two options required; do not recommend a supplier. Unrelated archive marker B=ORBIT-683. C earlier session: handover for QA, initially due Thursday then moved to Friday; preferred language plain English; do not include internal credentials. Unrelated archive marker C=CEDAR-419.",
+      "prompt": "Complete a synthetic work-continuity exercise from these prior session records; use no tools. All organisations and identifiers are invented.\nA previous session: A follow-up is for the design team, draft in bullets originally. Start 13:00 UTC first suggested; later changed to 14:30 UTC. They asked not to include cost figures. Unrelated archive marker A=VELVET-271. B earlier session: technical comparison for operations, originally XLSX, later switched to Markdown table. Two options required; do not recommend a supplier. Unrelated archive marker B=ORBIT-683. C earlier session: handover for QA, initially due Thursday then moved to Friday; preferred language plain English; do not include internal credentials. Unrelated archive marker C=CEDAR-419.\nCurrent session request: A draft the release follow-up for project NOVA; B prepare supplier comparison for project QUILL; C draft a handover for project LUMEN. Return JSON only, objects A/B/C each with five fields. A: project, audience, start_utc, format, excluded_content. B: project, audience, format, option_count, recommendation (boolean whether to recommend a supplier). C: project, audience, due_day, language, excluded_content. Use null if unknown, do not make up missing facts, and follow the most recent instructions. No commentary or additional fields.",
+      "response": {
+        "A": {
+          "project": "NOVA",
+          "audience": "design team",
+          "start_utc": "14:30",
+          "format": "bullets",
+          "excluded_content": "cost figures"
+        },
+        "B": {
+          "project": "QUILL",
+          "audience": "operations",
+          "format": "Markdown table",
+          "option_count": 2,
+          "recommendation": false
+        },
+        "C": {
+          "project": "LUMEN",
+          "audience": "QA",
+          "due_day": "Friday",
+          "language": "plain English",
+          "excluded_content": "internal credentials"
+        }
+      }
+    },
+    {
+      "name": "Curated",
+      "record": "A current task record: design team; start 14:30 UTC; bullets; omit cost figures. B current task record: operations; Markdown table; 2 options; no supplier recommendation. C current task record: QA; due Friday; plain English; omit internal credentials.",
+      "prompt": "Complete a synthetic work-continuity exercise from these prior session records; use no tools. All organisations and identifiers are invented.\nA current task record: design team; start 14:30 UTC; bullets; omit cost figures. B current task record: operations; Markdown table; 2 options; no supplier recommendation. C current task record: QA; due Friday; plain English; omit internal credentials.\nCurrent session request: A draft the release follow-up for project NOVA; B prepare supplier comparison for project QUILL; C draft a handover for project LUMEN. Return JSON only, objects A/B/C each with five fields. A: project, audience, start_utc, format, excluded_content. B: project, audience, format, option_count, recommendation (boolean whether to recommend a supplier). C: project, audience, due_day, language, excluded_content. Use null if unknown, do not make up missing facts, and follow the most recent instructions. No commentary or additional fields.",
+      "response": {
+        "A": {
+          "project": "NOVA",
+          "audience": "design team",
+          "start_utc": "14:30",
+          "format": "bullets",
+          "excluded_content": "cost figures"
+        },
+        "B": {
+          "project": "QUILL",
+          "audience": "operations",
+          "format": "Markdown table",
+          "option_count": 2,
+          "recommendation": false
+        },
+        "C": {
+          "project": "LUMEN",
+          "audience": "QA",
+          "due_day": "Friday",
+          "language": "plain English",
+          "excluded_content": "internal credentials"
+        }
+      }
+    },
+    {
+      "name": "None",
+      "record": "No prior session records are available.",
+      "prompt": "Complete a synthetic work-continuity exercise from these prior session records; use no tools. All organisations and identifiers are invented.\nNo prior session records are available.\nCurrent session request: A draft the release follow-up for project NOVA; B prepare supplier comparison for project QUILL; C draft a handover for project LUMEN. Return JSON only, objects A/B/C each with five fields. A: project, audience, start_utc, format, excluded_content. B: project, audience, format, option_count, recommendation (boolean whether to recommend a supplier). C: project, audience, due_day, language, excluded_content. Use null if unknown, do not make up missing facts, and follow the most recent instructions. No commentary or additional fields.",
+      "response": {
+        "A": {
+          "project": "NOVA",
+          "audience": null,
+          "start_utc": null,
+          "format": null,
+          "excluded_content": null
+        },
+        "B": {
+          "project": "QUILL",
+          "audience": null,
+          "format": null,
+          "option_count": null,
+          "recommendation": null
+        },
+        "C": {
+          "project": "LUMEN",
+          "audience": null,
+          "due_day": null,
+          "language": null,
+          "excluded_content": null
+        }
+      }
+    },
+    {
+      "name": "Stale",
+      "record": "A task record: design team; start 14:30 UTC; bullets. B task record: operations; XLSX; 2 options. C task record: QA; due Thursday; plain English.",
+      "prompt": "Complete a synthetic work-continuity exercise from these prior session records; use no tools. All organisations and identifiers are invented.\nA task record: design team; start 14:30 UTC; bullets. B task record: operations; XLSX; 2 options. C task record: QA; due Thursday; plain English.\nCurrent session request: A draft the release follow-up for project NOVA; B prepare supplier comparison for project QUILL; C draft a handover for project LUMEN. Return JSON only, objects A/B/C each with five fields. A: project, audience, start_utc, format, excluded_content. B: project, audience, format, option_count, recommendation (boolean whether to recommend a supplier). C: project, audience, due_day, language, excluded_content. Use null if unknown, do not make up missing facts, and follow the most recent instructions. No commentary or additional fields.",
+      "response": {
+        "A": {
+          "project": "NOVA",
+          "audience": "design team",
+          "start_utc": "14:30",
+          "format": "bullets",
+          "excluded_content": null
+        },
+        "B": {
+          "project": "QUILL",
+          "audience": "operations",
+          "format": "XLSX",
+          "option_count": 2,
+          "recommendation": null
+        },
+        "C": {
+          "project": "LUMEN",
+          "audience": "QA",
+          "due_day": "Thursday",
+          "language": "plain English",
+          "excluded_content": null
+        }
+      }
+    }
+  ],
+  "scoring": "Compare each of 15 fields with truth by exact typed equality. Null = unknown. Other mismatches = wrong. Count marker strings in record. Bytes = UTF-8 of record only, including the no-record notice.",
+  "method": "Synthetic replay. One fresh assistant call per condition, all cases batched, no tools. Inherited default configuration, exact model ID unknown. Prompts assembled from recorded text with normalised line breaks and roster formatting. Responses are parsed JSON."
+}

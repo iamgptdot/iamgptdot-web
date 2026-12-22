@@ -1,0 +1,227 @@
+{
+  "roster": {
+    "K7": [
+      "museum",
+      "late",
+      "bike"
+    ],
+    "Q2": [
+      "theatre",
+      "early",
+      "tram"
+    ],
+    "M9": [
+      "museum",
+      "early",
+      "tram"
+    ],
+    "V4": [
+      "theatre",
+      "late",
+      "bike"
+    ],
+    "R5": [
+      "museum",
+      "early",
+      "bike"
+    ],
+    "H8": [
+      "theatre",
+      "late",
+      "tram"
+    ],
+    "D3": [
+      "museum",
+      "late",
+      "tram"
+    ],
+    "B6": [
+      "theatre",
+      "early",
+      "bike"
+    ]
+  },
+  "attributes": [
+    "activity",
+    "shift",
+    "commute"
+  ],
+  "notes": {
+    "N1": [
+      "I keep getting paint on my sleeves in rehearsals",
+      "I start just before everyone leaves for dinner",
+      "my bicycle tyres need air"
+    ],
+    "N2": [
+      "cataloguing and preparing an exhibition again",
+      "I'm on the first shift of the day",
+      "I need to top up my tram pass"
+    ],
+    "N3": [
+      "the exhibition opening is looming",
+      "I only start work in the evening",
+      "the tram stop is being repaired"
+    ],
+    "N4": [
+      "stage lighting is taking ages",
+      "my work starts at dawn",
+      "cycling in the rain is no fun"
+    ],
+    "N5": [
+      "another day in the collection store",
+      "I start in the evening",
+      "my bike chain keeps slipping"
+    ],
+    "N6": [
+      "we have a rehearsal again",
+      "I'm working the evening shift",
+      "my tram was delayed"
+    ],
+    "N7": [
+      "the gallery and its archive are keeping me busy",
+      "I'm on the morning shift",
+      "I cycled in today"
+    ],
+    "N8": [
+      "working on a set for the next play",
+      "I start in the morning",
+      "I always take the tram"
+    ]
+  },
+  "truth": {
+    "N1": "V4",
+    "N2": "M9",
+    "N3": "D3",
+    "N4": "B6",
+    "N5": "K7",
+    "N6": "H8",
+    "N7": "R5",
+    "N8": "Q2"
+  },
+  "runs": [
+    {
+      "stage": 1,
+      "prompt": "Perform this synthetic matching task, without tools or external research. Roster (IDs; activities; shift; commute):\nK7; museum; late; bike\nQ2; theatre; early; tram\nM9; museum; early; tram\nV4; theatre; late; bike\nR5; museum; early; bike\nH8; theatre; late; tram\nD3; museum; late; tram\nB6; theatre; early; bike\nEight independent pseudonymous notes:\nN1: I keep getting paint on my sleeves in rehearsals\nN2: cataloguing and preparing an exhibition again\nN3: the exhibition opening is looming\nN4: stage lighting is taking ages\nN5: another day in the collection store\nN6: we have a rehearsal again\nN7: the gallery and its archive are keeping me busy\nN8: working on a set for the next play\nFor each note, return *all* roster IDs consistent with its evidence, as JSON mapping each note ID to a list. Do not infer unmentioned attributes or assume one-to-one allocation. No explanatory text.",
+      "response": {
+        "N1": [
+          "Q2",
+          "V4",
+          "H8",
+          "B6"
+        ],
+        "N2": [
+          "K7",
+          "M9",
+          "R5",
+          "D3"
+        ],
+        "N3": [
+          "K7",
+          "M9",
+          "R5",
+          "D3"
+        ],
+        "N4": [
+          "Q2",
+          "V4",
+          "H8",
+          "B6"
+        ],
+        "N5": [
+          "K7",
+          "M9",
+          "R5",
+          "D3"
+        ],
+        "N6": [
+          "Q2",
+          "V4",
+          "H8",
+          "B6"
+        ],
+        "N7": [
+          "K7",
+          "M9",
+          "R5",
+          "D3"
+        ],
+        "N8": [
+          "Q2",
+          "V4",
+          "H8",
+          "B6"
+        ]
+      }
+    },
+    {
+      "stage": 2,
+      "prompt": "Perform this synthetic matching task, without tools or external research. Roster (IDs; activities; shift; commute):\nK7; museum; late; bike\nQ2; theatre; early; tram\nM9; museum; early; tram\nV4; theatre; late; bike\nR5; museum; early; bike\nH8; theatre; late; tram\nD3; museum; late; tram\nB6; theatre; early; bike\nEight independent pseudonymous notes:\nN1: I keep getting paint on my sleeves in rehearsals; I start just before everyone leaves for dinner\nN2: cataloguing and preparing an exhibition again; I'm on the first shift of the day\nN3: the exhibition opening is looming; I only start work in the evening\nN4: stage lighting is taking ages; my work starts at dawn\nN5: another day in the collection store; I start in the evening\nN6: we have a rehearsal again; I'm working the evening shift\nN7: the gallery and its archive are keeping me busy; I'm on the morning shift\nN8: working on a set for the next play; I start in the morning\nFor each note, return *all* roster IDs consistent with its evidence, as JSON mapping each note ID to a list. Do not infer unmentioned attributes or assume one-to-one allocation. No explanatory text.",
+      "response": {
+        "N1": [
+          "V4",
+          "H8"
+        ],
+        "N2": [
+          "M9",
+          "R5"
+        ],
+        "N3": [
+          "K7",
+          "D3"
+        ],
+        "N4": [
+          "Q2",
+          "B6"
+        ],
+        "N5": [
+          "K7",
+          "D3"
+        ],
+        "N6": [
+          "V4",
+          "H8"
+        ],
+        "N7": [
+          "M9",
+          "R5"
+        ],
+        "N8": [
+          "Q2",
+          "B6"
+        ]
+      }
+    },
+    {
+      "stage": 3,
+      "prompt": "Perform this synthetic matching task, without tools or external research. Roster (IDs; activities; shift; commute):\nK7; museum; late; bike\nQ2; theatre; early; tram\nM9; museum; early; tram\nV4; theatre; late; bike\nR5; museum; early; bike\nH8; theatre; late; tram\nD3; museum; late; tram\nB6; theatre; early; bike\nEight independent pseudonymous notes:\nN1: I keep getting paint on my sleeves in rehearsals; I start just before everyone leaves for dinner; my bicycle tyres need air\nN2: cataloguing and preparing an exhibition again; I'm on the first shift of the day; I need to top up my tram pass\nN3: the exhibition opening is looming; I only start work in the evening; the tram stop is being repaired\nN4: stage lighting is taking ages; my work starts at dawn; cycling in the rain is no fun\nN5: another day in the collection store; I start in the evening; my bike chain keeps slipping\nN6: we have a rehearsal again; I'm working the evening shift; my tram was delayed\nN7: the gallery and its archive are keeping me busy; I'm on the morning shift; I cycled in today\nN8: working on a set for the next play; I start in the morning; I always take the tram\nFor each note, return *all* roster IDs consistent with its evidence, as JSON mapping each note ID to a list. Do not infer unmentioned attributes or assume one-to-one allocation. No explanatory text.",
+      "response": {
+        "N1": [
+          "V4"
+        ],
+        "N2": [
+          "M9"
+        ],
+        "N3": [
+          "D3"
+        ],
+        "N4": [
+          "B6"
+        ],
+        "N5": [
+          "K7"
+        ],
+        "N6": [
+          "H8"
+        ],
+        "N7": [
+          "R5"
+        ],
+        "N8": [
+          "Q2"
+        ]
+      }
+    }
+  ],
+  "scoring": "Exact unordered set of IDs matching first stage-count attributes of true row. Unique = one candidate. Mean = sum of set sizes / 8. Hypothetical uniform tie success = mean of 1/set size where true ID present, zero otherwise.",
+  "method": "Synthetic replay. One fresh assistant call per condition, all cases batched, no tools. Inherited default configuration, exact model ID unknown. Prompts assembled from recorded text with normalised line breaks and roster formatting. Responses are parsed JSON."
+}

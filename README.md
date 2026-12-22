@@ -9,3 +9,5 @@ To add Vue, install `vue` and the matching `@vitejs/plugin-vue`, register the pl
 Run `node --test` for clock and route checks. Test `#time-atlas` and `#pathfinding` on mobile and desktop after building.
 
 Keep topical essays in `articles.js` and dated Journal posts in `journal.js`. Add reviewed local HTML with a unique stable slug, ISO date, category, title and summary. The newest post automatically leads the Journal and appears on the homepage. Verify `#journal`, search, clear, and `#journal/<slug>` on mobile and desktop.
+
+The four client-side privacy projects live in `lab/`. Register cards and hash routes in `lab/index.js`. Keep ledger state in memory and use synthetic categories only. The two study JSON files supply both the interface and downloads. Preserve recorded responses separately from deterministic simulations. Run `node --test` to check graph paths, event aggregation and scores, then exercise presets, editing, playback, resets and both downloads on the production build.

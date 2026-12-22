@@ -1,3 +1,4 @@
+import { lab, addCards, openLab } from "./lab/index.js";
 import { posts, journal } from "./journal.js";
 import { articles, entry, essay } from "./articles.js";
 import { formatMinutes, local, slots, solve } from "./engine.js";
@@ -41,9 +42,11 @@ function route() {
   clearInterval(timer);
   toggle(false);
   const key = location.hash.slice(1);
+  const project = lab.find(([slug]) => slug === key);
   const post = posts.find((item) => "journal/" + item.slug === key);
   const article = articles.find((item) => item.slug === key);
-  if (key === "time-atlas") atlas();
+  if (project) openLab(main, project);
+  else if (key === "time-atlas") atlas();
   else if (key === "pathfinding") playground();
   else if (key === "journal") journal(main);
   else if (post) main.replaceChildren(essay(post, "Journal", "journal"));
@@ -60,11 +63,12 @@ function route() {
     );
   else {
     main.replaceChildren($("#home").content.cloneNode(true));
+    addCards($(".cards"));
     const cards = [...document.querySelectorAll(".cards a")];
     const buttons = [...document.querySelectorAll(".filters button")];
     function filter(i) {
       buttons.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
-      cards.forEach((c, j) => (c.hidden = !!i && i !== j + 1));
+      cards.forEach(c => (c.hidden = !!i && i !== Number(c.dataset.kind)));
     }
     buttons.forEach((b, i) => (b.onclick = () => filter(i)));
     filter(key === "experiments" ? 2 : key === "tools" ? 1 : 0);
