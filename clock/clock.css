@@ -139,3 +139,58 @@
     text-wrap: balance;
   }
 }
+.people h1 {
+  font-size: clamp(39px, 5vw, 68px);
+  text-wrap: balance;
+}
+.people .lead {
+  font:
+    clamp(20px, 2vw, 25px)/1.4 Georgia,
+    serif;
+  max-width: 58ch;
+}
+.people article:not([hidden]) {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 5%;
+  border-top: var(--line);
+  padding: 30px 0;
+}
+.people article h2 {
+  margin: 6px 0 12px;
+}
+.people article small {
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font:
+    bold 12px Arial,
+    sans-serif;
+}
+.people article p {
+  margin: 0 0 14px;
+  font:
+    19px/1.48 Georgia,
+    serif;
+}
+.people article a {
+  font-size: 16px;
+  line-height: 1.65;
+}
+.people [role="status"] {
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+.people .actions {
+  gap: 8px;
+  margin: 26px 0 10px;
+}
+@media (max-width: 700px) {
+  .people article:not([hidden]) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 24px 0;
+  }
+  .people button {
+    padding-inline: 12px;
+  }
+}

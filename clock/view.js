@@ -160,6 +160,10 @@ export function showClock(main, key) {
         changes nothing.
       </p>
     </details>
+    <aside class="related-reading">
+      <a href="#singularity-clock/people">The People Behind the Debate →</a>
+      <p>Meet the researchers and lab leaders behind the evidence.</p>
+    </aside>
     <h2>Three milestones, three different tests</h2>
     <p>
       These are Dot Lab’s criteria. None defines AGI. A severe outcome can merit

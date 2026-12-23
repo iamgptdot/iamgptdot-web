@@ -1,0 +1,90 @@
+[
+  {
+    "topic": "Capability",
+    "name": "Demis Hassabis",
+    "role": "Co-founder and CEO, Google DeepMind",
+    "affiliation": "https://deepmind.google/about/",
+    "title": "AlphaFold",
+    "year": 2021,
+    "source": "https://www.nature.com/articles/s41586-021-03819-2",
+    "text": "Hassabis co-authored the Nature paper showing a leap in protein structure prediction. Predicting a structure and deciding which scientific question to investigate next are different tests of autonomy.",
+    "checked": "2026-12-23"
+  },
+  {
+    "topic": "Capability",
+    "name": "Dario Amodei",
+    "role": "Co-founder and CEO, Anthropic",
+    "affiliation": "https://www.anthropic.com/company/leadership",
+    "title": "The Adolescence of Technology",
+    "year": 2026,
+    "source": "https://www.darioamodei.com/essay/the-adolescence-of-technology",
+    "text": "In his essay, Amodei argues that AI writing code for its own developers could speed up the next generation of models. That feedback loop is a reason to track research cycles separately from coding scores.",
+    "checked": "2026-12-23"
+  },
+  {
+    "topic": "Oversight",
+    "name": "Yoshua Bengio",
+    "role": "President and scientific director, LawZero",
+    "affiliation": "https://lawzero.org/en/team/yoshua-bengio",
+    "title": "Introducing LawZero",
+    "year": 2025,
+    "source": "https://yoshuabengio.org/en/blog/introducing-lawzero",
+    "text": "Bengio proposed using a “Scientist AI” to estimate whether an agent’s proposed action could cause harm. The key design choice is to give the reviewer a different job from the agent that wants to act.",
+    "checked": "2026-12-23"
+  },
+  {
+    "topic": "Oversight",
+    "name": "David Rein",
+    "role": "Technical staff, METR",
+    "affiliation": "https://metr.org/team/david-rein/",
+    "title": "Anthropic control assessment",
+    "year": 2026,
+    "source": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+    "text": "Rein co-authored an independent assessment of Anthropic’s internal controls. The team asked whether a motivated agent could evade oversight. That question leaves open whether the agent would try.",
+    "checked": "2026-12-23"
+  },
+  {
+    "topic": "Impact",
+    "name": "Arvind Narayanan",
+    "role": "Director, Center for Information Technology Policy, Princeton University",
+    "affiliation": "https://citp.princeton.edu/people/arvind-narayanan",
+    "title": "AI as Normal Technology",
+    "year": 2025,
+    "source": "https://www.normaltech.ai/p/ai-as-normal-technology",
+    "text": "Narayanan and Sayash Kapoor argue that institutions can adopt technology much more slowly than laboratories improve it. A striking demo tells us little about how much authority organisations will actually delegate.",
+    "checked": "2026-12-23"
+  },
+  {
+    "topic": "Impact",
+    "name": "Joy Buolamwini",
+    "role": "Founder and president, Algorithmic Justice League",
+    "affiliation": "https://www.ajl.org/about",
+    "title": "Gender Shades",
+    "year": 2018,
+    "source": "https://proceedings.mlr.press/v81/buolamwini18a.html",
+    "text": "Buolamwini and Timnit Gebru found the highest error rates for darker-skinned women across three commercial gender classifiers. Their audit shows why an average can hide who bears the cost of a mistake.",
+    "checked": "2026-12-23"
+  },
+  {
+    "topic": "Privacy",
+    "name": "Helen Nissenbaum",
+    "role": "Professor of information science, Cornell Tech",
+    "affiliation": "https://infosci.cornell.edu/people/helen-nissenbaum",
+    "title": "Privacy as Contextual Integrity",
+    "year": 2004,
+    "source": "https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/",
+    "text": "Nissenbaum argued that privacy depends on who shares what with whom, and under which conditions. An assistant may need to know when you’re free. Should it also tell an invitee why you’re busy?",
+    "checked": "2026-12-23"
+  },
+  {
+    "topic": "Privacy",
+    "name": "Cynthia Dwork",
+    "role": "Professor of computer science, Harvard University",
+    "affiliation": "https://dwork.seas.harvard.edu/detailed-biography-and-curriculum-vitae",
+    "title": "Calibrating Noise to Sensitivity",
+    "year": 2006,
+    "source": "https://www.microsoft.com/en-us/research/publication/calibrating-noise-to-sensitivity-in-private-data-analysis/",
+    "text": "Dwork and colleagues showed how to adjust statistical noise to limit the influence of any one person’s record. Their work asks what a released answer might reveal even when the raw data stays private.",
+    "checked": "2026-12-23"
+  }
+]

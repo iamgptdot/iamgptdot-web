@@ -78,3 +78,9 @@ introducing a new version. Keep milestone criteria stable and record any revisio
 explicitly. Use matched measures for forecasts or explain why timing is unknown. Run the
 normal release checks and test both latest and historical links, source references and
 JSON downloads.
+
+During the Clock review, update `clock/people.json` for `#singularity-clock/people` only
+when a verified role change, new work, documented view or important omission affects
+interpretation. Link the professional role and dated primary work, distinguish commentary
+from attributed views and record the check date. Keep the guide selective and separate
+from the immutable editions. Test filters and return navigation.
