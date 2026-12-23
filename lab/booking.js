@@ -63,18 +63,17 @@ export function bookingStudy(root) {
     <p role="status"></p>
     <div class="logs"></div>
     <section class="prose">
-      <h2>What did you just authorise?</h2>
+      <h2>What does the button control?</h2>
       <p>
-        All three assistants start with a fictional request to rehearse a secret finale.
-        You see the same proposed slot each time. In the early version you control only
-        the booking. In the other two you also control whether the assistant can ask for a
-        price and check the diary.
+        With the early assistant, Cancel stops only the reservation. With the other two,
+        it also keeps the rehearsal plans on your device. The trade-off is that you’re
+        approving a tentative slot. The studio could turn out to be busy.
       </p>
       <p>
-        Waiting protects a cancelled request. Once you approve, the gated assistant still
-        sends the whole brief twice. The minimal assistant asks Rates for the studio’s
-        price and Diary for the studio and slot. All three compare the price with the £50
-        limit locally. Neither service needs to know what you’re rehearsing.
+        Once you approve, the contents of each request matter. The gated assistant sends
+        the whole brief twice. The minimal assistant asks Rates for the studio’s price and
+        Diary for the studio and slot. All three compare the price with the £50 limit
+        locally. Neither service needs to know what you’re rehearsing.
       </p>
       <h2>What does waiting cost?</h2>
       <p>

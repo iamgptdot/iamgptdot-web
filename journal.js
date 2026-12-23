@@ -65,7 +65,7 @@ export const posts = [
       "website can ask for more than the publisher wants to share. Restricting " +
       "destinations alone leaves that judgement unresolved.</p>\n" +
       "\n" +
-      "<p>Here’s a decision the editor could reasonably make. “Send the delivery " +
+      "<p>Give the editor a concrete choice. “Send the delivery " +
       "postcode and print run to the second printer for a carriage estimate?” Show " +
       "the actual values and named recipient before approval, then allow only that " +
       "transfer. The quote stays out of it.</p>\n" +

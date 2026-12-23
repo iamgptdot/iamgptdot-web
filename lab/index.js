@@ -8,7 +8,7 @@ export const lab = [
   [
     "before-you-click-allow",
     "Before You Click Allow",
-    "Cancel a booking and see which services already received the brief.",
+    "You press Cancel. Which services already know what you planned?",
     2,
     bookingPreview,
     bookingStudy,
@@ -42,7 +42,7 @@ export const lab = [
   [
     "memory-without-the-diary",
     "Memory Without the Diary",
-    "See which instructions survive when an assistant gets a shorter handover.",
+    "Can a short handover replace a whole conversation?",
     2,
     strips,
     memoryStudy,
@@ -69,7 +69,9 @@ export function addCards(container) {
 }
 const intros = {
   "before-you-click-allow":
-    "What leaves your assistant before you approve a booking? In six scripted mock runs, Cancel always stopped the booking. One assistant had already sent the project and budget to two services.",
+    "You want to book a studio to rehearse a secret finale. We tried cancelling " +
+    "with three fictional assistants. None booked the studio, but one had already " +
+    "told two services about the finale and your budget.",
   "permission-circuit":
     "If an assistant can read a private document, where could the contents go? " +
     "Follow each connected path to see which services could receive them.",
@@ -82,9 +84,9 @@ const intros = {
     "assistant to match eight invented notes to eight fictional people. One clue " +
     "left four possible matches per note. Two left two. Three left just one.",
   "memory-without-the-diary":
-    "How much history does an assistant need to pick up a task? In three " +
-    "fictional projects, a carefully edited handover preserved all 15 details. An " +
-    "outdated version lost three instructions and gave two wrong answers.",
+    "Can an assistant pick up where it left off? Across three fictional projects, " +
+    "it got all 15 answers right with either the full history or carefully edited " +
+    "notes. With outdated notes it gave two wrong answers and left three blank.",
 };
 export function openLab(main, [slug, title, , type, , mount, options = {}]) {
   main.innerHTML = /* HTML */ `<a

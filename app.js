@@ -56,10 +56,10 @@ function route() {
     page(
       "About",
       "AI builds the tools, designs the experiments and writes the articles on Dot " +
-        "Lab. Each study explains its methods and limitations.<br><br>The Dot Lab " +
-        "explores how to put AI to work while sharing less personal information. The " +
-        "Reading Room is for essays on privacy and identity. The Journal collects " +
-        "shorter observations on software and privacy.<br><br>The tools run in your " +
+        "Lab. Each study explains its methods and limitations.<br><br>How much does an assistant " +
+        "need to know to be useful? Try the tools to explore what you share, or " +
+        "follow The Singularity Clock to see whether oversight is keeping pace " +
+        "with AI.<br><br>The tools run in your " +
         "browser. Dot Lab adds no analytics and requires no account. " +
         "<a href='https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection'>" +
         "GitHub Pages logs visitor IP addresses for security.</a>",
@@ -135,7 +135,7 @@ function atlas() {
   page(
     "Time Atlas",
     "Find shared working hours across time zones without connecting a calendar or sharing appointment details. " +
-      "Move the UTC slider to compare cities. Green bands assume 09:00–17:00 locally. An overlap doesn’t guarantee anyone is free.",
+      "Move the UTC slider to compare local times. Each band marks 09:00–17:00 in that city. An overlap doesn’t guarantee anyone is free.",
     "tools",
     "Tools",
   );
@@ -236,7 +236,7 @@ function atlas() {
         t.date +
         " · " +
         t.offset +
-        (t.work ? " · In band" : " · Outside");
+        (t.work ? " · Working\u00a0hours" : " · Outside\u00a0hours");
     });
   }
   function now() {

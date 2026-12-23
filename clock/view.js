@@ -128,8 +128,8 @@ export function showClock(main, key) {
       </div>
     </div>
     <p class="prompt">
-      The hand tracks concern about human control. It measures the gap between what AI can
-      access and what people can reliably stop. It tells us nothing about time left.
+      The hand shows how concerned we are about human control over AI. It can move back
+      when safeguards catch up. A reading gives no estimate of time left.
     </p>
     ${reviewEvidence(note, date)}
     <h2>Five signals behind the reading</h2>

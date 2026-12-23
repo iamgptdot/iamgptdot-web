@@ -139,10 +139,10 @@ export function circuit(root) {
     <div class="prose">
       <h2>Why the provider still matters</h2>
       <p>
-        A hosted model sends the assistant’s input to its provider even when web access is
-        off. Compare asking the assistant to wait with a rule that actually blocks mail
-        and browsing until you approve. Neither setting controls what the model itself
-        receives.
+        Switch off browsing and the assistant can still send a document to the company
+        running its model. A prompt asking the assistant to wait leaves the same routes
+        open. An enforced approval gate blocks mail and browsing until you agree, but the
+        provider connection has its own switch.
       </p>
       <p>
         A route means information could travel that way. This diagram checks only the
@@ -260,9 +260,9 @@ export function ledger(root) {
     <div class="prose">
       <h2>Try a different history</h2>
       <p>
-        Add a fictional event or edit the timeline below. Try giving Atlas the same detail
-        twice, then remove one event. The detail stays in the table because Atlas still
-        has another copy.
+        Add a fictional event or edit the timeline below. Give Atlas the same category in
+        two events, then remove one. The category stays in the table as long as the other
+        event includes it.
       </p>
       <p>
         Use labels only. Changes disappear when you leave this page. Removing an event

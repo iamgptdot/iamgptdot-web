@@ -5,9 +5,10 @@ export function showPeople(main) {
     <a class="back" href="#singularity-clock">← The Singularity Clock</a>
     <h1>The People Behind the Debate</h1>
     <p class="lead">
-      Meet the people whose work helps us judge what AI can do and who controls it.
+      Who builds the systems, who tests them and who decides what counts as harm? These
+      are some of the people shaping how we answer those questions.
     </p>
-    <p>A selective guide with Dot Lab’s commentary. Inclusion implies no endorsement.</p>
+    <p>The commentary is ours. Inclusion doesn’t imply endorsement.</p>
     <div class="actions" role="group" aria-label="Filter by topic">
       ${topics.map((topic, i) => `<button aria-pressed="${i === 0}">${topic}</button>`).join("")}
     </div>

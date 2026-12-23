@@ -87,20 +87,15 @@ export function mosaicStudy(root) {
     <div class="prose">
       <h2>Why the last clue matters</h2>
       <p>
-        Four people cycle. Only one works the late shift at the theatre and cycles. That’s
-        why a bicycle matters in note N1. Try removing the shift in the simulation. A
-        second cyclist fits again.
-      </p>
-      <p>
-        Before sharing a detail, ask what the recipient already knows. The way two facts
-        combine can matter more than either fact alone.
+        Take note N1. Four people cycle, so a bicycle alone tells us little. But of the
+        two people who work the late shift at the theatre, only V4 cycles. Remove the
+        shift in the simulation and a second cyclist fits again.
       </p>
       <h2>What happened across all eight notes?</h2>
       <p>
         We ran three separate sessions. Each assistant saw all eight notes, with one clue
         per note in the first session, two in the second and three in the last. Each time
-        it returned exactly the right set of possible matches for every note. These were
-        three calls, each with eight notes.
+        it returned exactly the right set of possible matches for every note.
       </p>
       <details>
         <summary>See the results and how we scored them</summary>
@@ -206,8 +201,7 @@ export function memoryStudy(root) {
   ];
   root.innerHTML = /* HTML */ `<p class="prompt">
       <b>Compare Edited notes with Outdated notes.</b> Select a row to see what changed.
-      Expand the handover to read the input. We wrote both versions by hand to show what
-      can go wrong in a handover.
+      Open each handover and look for the file format requested for QUILL.
     </p>
     <h2>How many details came through?</h2>
     <p>
@@ -244,14 +238,15 @@ export function memoryStudy(root) {
     <div class="prose">
       <h2>What to keep when you cut</h2>
       <p>
-        Keep the corrections with the decisions they replace. A deadline that looks
-        certain but is a day out can be harder to spot than a missing date. Check
-        deadlines, formats and exclusions before relying on a summary.
+        For the QUILL comparison, the team had switched from a spreadsheet to a Markdown
+        table. The outdated handover still said XLSX. The assistant followed that
+        instruction perfectly and delivered the wrong answer.
       </p>
       <p>
-        The edited notes contained every answer the assistant needed. We deliberately
-        damaged the outdated version. This shows how errors can arise, without telling us
-        how often they happen or how well software would summarise a real conversation.
+        The request itself supplied the three project names. Our edited notes supplied the
+        other 12 answers. We wrote the stale version ourselves to see what happens when a
+        correction goes missing. This exercise tells us little about how often an
+        automatic summary would make that mistake.
       </p>
       <details>
         <summary>How we tested the four handovers</summary>

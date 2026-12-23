@@ -26,13 +26,14 @@ export const articles = [
         while the reasons people are busy stay with the calendar service.
       </p>
       <p>
-        That is the
+        The UK Information Commissioner’s
         <a
           href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/"
-          >principle of data minimisation described by the UK Information Commissioner</a
+          >guidance on data minimisation</a
         >
-        applied to a specific decision. How much information can we leave out and still
-        get the right answer?
+        asks organisations to limit personal data to what their purpose requires. For
+        scheduling, we can put that principle to the test. How much information can we
+        leave out and still get the right answer?
       </p>
 
       <h2>Same task, less data</h2>
@@ -261,17 +262,17 @@ export const articles = [
         fields it returns.
       </p>
       <p>
-        Processing everything locally can keep prompts on the device. An air gap also
-        rules out direct cloud inference. If you do use a remote model, ask what the
-        provider retains and who can access the computation.
+        Even a shortlist of meeting times can leave a trail. If you send it to a hosted
+        model, how long might the provider keep it?
         <a href="https://developers.openai.com/api/docs/guides/your-data"
           >OpenAI’s API data controls</a
         >
-        and
+        describe how retention varies by feature. There’s a separate question about who
+        can see the request while it’s being processed.
         <a href="https://security.apple.com/documentation/private-cloud-compute/"
           >Apple’s Private Cloud Compute design</a
         >
-        illustrate those separate questions.
+        describes one approach to restricting that access.
       </p>
 
       <h2>The smallest useful answer</h2>
