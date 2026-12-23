@@ -149,8 +149,13 @@ export function circuit(root) {
         connections you set here. It cannot audit a real service or show whether anything
         was sent.
       </p>
-      <a href="#journal/read-only">Read why read-only access still matters →</a>
-    </div>`;
+    </div>
+    <aside class="related-reading" aria-label="Related reading">
+      <a href="#journal/read-only">Read-only is not a privacy boundary</a>
+      <p>
+        See why comparing a private quote with public prices can put the quote at risk.
+      </p>
+    </aside>`;
   const preset = root.querySelector("select"),
     gate = root.querySelector("#gate"),
     boxes = [...root.querySelectorAll("input")];
