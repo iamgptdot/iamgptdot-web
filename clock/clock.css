@@ -242,8 +242,8 @@
   font-size: 16px;
 }
 .outside {
-  border-block: var(--line);
-  padding: 24px 0;
+  border-top: var(--line);
+  padding-top: 24px;
 }
 .tracker .outside p {
   margin: 14px 0;

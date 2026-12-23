@@ -188,15 +188,6 @@ export function showClock(main, key) {
       probability or date for human extinction.
     </p>
     ${forecasts} ${scenario(note)}
-    <div class="prose">
-      <h2>Can you stop a running agent?</h2>
-      <p>
-        Before granting access, decide which records an agent can read, where it can send
-        results and which actions need approval. Set an expiry and test revocation while a
-        task is running. If a warning arrives after data has left, stopping the agent can
-        prevent further disclosure. It cannot recall the first message.
-      </p>
-    </div>
     <aside class="related-reading">
       <h2>Reading and forecast history</h2>
       <p>
@@ -217,12 +208,8 @@ export function showClock(main, key) {
     <aside class="related-reading">
       <h2>Related reading</h2>
       <p>
-        <a href="#singularity-clock/people">The People Behind the Debate →</a><br />Meet
-        the researchers and lab leaders behind the evidence.
-      </p>
-      <p>
-        <a href="#before-you-click-allow">Before You Click Allow →</a><br />Compare what
-        three assistants share before you can cancel.
+        <a href="#singularity-clock/people">The People Behind the Debate</a><br />
+        Meet the researchers and lab leaders whose work informs the Clock.
       </p>
     </aside>
   </div>`;
