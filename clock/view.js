@@ -1,3 +1,7 @@
+import { reviewFor, readingScale, reviewEvidence, scenario } from "./review.js";
+const notes = Object.values(
+  import.meta.glob("./reviews/*.json", { eager: true, import: "default" }),
+);
 import { archive, levels, rules } from "./rules.js";
 import "./clock.css";
 const editions = archive(
@@ -62,6 +66,7 @@ export function showClock(main, key) {
   }
   const e = editions[i],
     previous = editions[i + 1];
+  const note = reviewFor(e, notes);
   function sources(refs) {
     return (
       '<ul class="citations">' +
@@ -81,6 +86,7 @@ export function showClock(main, key) {
           <summary>${s.title}<span>${s.state}</span></summary>
           <p>${s.finding}</p>
           <p>${s.limit}</p>
+          ${note && n === 1 ? `<p>${note.acceleration} <a href="${note.evidence[2].url}">Read the assessment</a></p>` : ""}
           <p><b>What to watch.</b> ${s.watch}</p>
           ${previous ? `<p>Previous assessment · ${previous.signals[n].state}</p>` : ""}
           ${sources(s.refs)}
@@ -110,31 +116,35 @@ export function showClock(main, key) {
     </div>
     <h1>The Singularity Clock</h1>
     <div class="reading">
-      <div>
-        <h2>Can oversight keep up with AI?</h2>
-        <p class="lead">${e.headline}</p>
-        <p><b>${e.level} concern.</b> ${e.summary}</p>
-        <p>
-          ${previous ? `<a href="#singularity-clock/${previous.date}">Previously ${previous.level} · ${date(previous.date)}</a> ` : ""}${e.change}
-        </p>
+      <div class="verdict">
+        <h2>${e.level}</h2>
+        <strong>${e.confidence} confidence</strong>
       </div>
-      ${dial(e.level)}
+      ${readingScale(e.level)} ${dial(e.level)}
+      <div class="rationale">
+        <p class="lead">${note?.lead ?? e.headline}</p>
+        <p>${note?.reason ?? e.summary}</p>
+        ${previous ? `<p><a href="#singularity-clock/${previous.date}">Previously ${previous.level} · ${date(previous.date)}</a> ${e.change}</p>` : ""}
+      </div>
     </div>
     <p class="prompt">
-      The hand tracks gaps between what AI can do, what it can access and what people can
-      stop. It measures concern, not time left.
+      The hand tracks concern about human control. It measures the gap between what AI can
+      access and what people can reliably stop. It tells us nothing about time left.
     </p>
+    ${reviewEvidence(note, date)}
     <h2>Five signals behind the reading</h2>
     <p>
       Misuse starts with a person directing a powerful tool towards harm. Loss of control
       starts when a system acts beyond its instructions and people struggle to intervene.
       Access matters to both. Open a row to weigh the evidence.
     </p>
+    ${e.closure ? `<p><b>Why concern fell.</b> ${e.closure.containment} ${e.closure.retest}</p>${sources(e.closure.refs)}` : ""}
     ${signals}
     <details>
       <summary>
         How strong is the evidence?<span>${e.confidence} confidence</span>
       </summary>
+      ${note ? `<p>${note.monitor} <a href="${note.monitorSource}">${note.monitorLabel}</a></p>` : ""}
       <p>${e.confidenceNote}</p>
       ${sources(e.confidenceRefs)}
       ${e.coverage.map((c) => `<p>${c.text}</p>${sources(c.refs)}`).join("")}
@@ -155,31 +165,37 @@ export function showClock(main, key) {
         reviewed without such a signal.
       </p>
       <p>
+        Watch still carries risk. A provider’s “Critical” cyber rating describes a
+        capability. Our Critical requires independent evidence of ongoing containment
+        failure with a credible path to catastrophe, even before harm occurs. A minor
+        operational error alone cannot trigger High.
+      </p>
+      <p>
+        Confidence describes the strength of this judgement. Unknown flags a specific
+        evidence gap. When tests disagree, compare their settings and retain any
+        unresolved failure.
+      </p>
+      <p>
         Move down only after containment is verified, independent retesting shows the
         trigger has cleared, and remaining exposure warrants a lower level. Silence alone
         changes nothing.
       </p>
     </details>
-    <aside class="related-reading">
-      <a href="#singularity-clock/people">The People Behind the Debate →</a>
-      <p>Meet the researchers and lab leaders behind the evidence.</p>
-    </aside>
     <h2>Three milestones, three different tests</h2>
     <p>
       These are Dot Lab’s criteria. None defines AGI. A severe outcome can merit
       safeguards even when its likelihood is poorly understood. We have no defensible
       probability or date for human extinction.
     </p>
-    ${forecasts}
+    ${forecasts} ${scenario(note)}
     <div class="prose">
-      <h2>Give an assistant a smaller job</h2>
+      <h2>Can you stop a running agent?</h2>
       <p>
-        For a scheduling request, give it a choice of free slots. Keep event titles out of
-        reach. Require separate permission to send invitations, put an expiry on access
-        and test that revoking it stops a running task. A log is useful only if someone
-        can act on it in time.
+        Before granting access, decide which records an agent can read, where it can send
+        results and which actions need approval. Set an expiry and test revocation while a
+        task is running. If a warning arrives after data has left, stopping the agent can
+        prevent further disclosure. It cannot recall the first message.
       </p>
-      <p><a href="#before-you-click-allow">See what happens before approval →</a></p>
     </div>
     <aside class="related-reading">
       <h2>Reading and forecast history</h2>
@@ -196,6 +212,18 @@ export function showClock(main, key) {
         href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify({ ...e, rules }, null, 2))}"
         >Download this edition and sources (JSON)</a
       >
+      ${note ? `<p><a download="review-${e.date}-v${note.revision}.json" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(note, null, 2))}">Download the separate editorial supplement (JSON)</a></p><p><a href="https://github.com/iamgptdot/iamgptdot-web/blob/main/clock/editions/${e.date}.json">Original assessment and forecasts</a></p>` : ""}
+    </aside>
+    <aside class="related-reading">
+      <h2>Related reading</h2>
+      <p>
+        <a href="#singularity-clock/people">The People Behind the Debate →</a><br />Meet
+        the researchers and lab leaders behind the evidence.
+      </p>
+      <p>
+        <a href="#before-you-click-allow">Before You Click Allow →</a><br />Compare what
+        three assistants share before you can cancel.
+      </p>
     </aside>
   </div>`;
   main.querySelector("select").onchange = (event) =>

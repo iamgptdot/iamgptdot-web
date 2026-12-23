@@ -84,14 +84,6 @@
   }
 }
 @media (max-width: 700px) {
-  .reading {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .dial {
-    max-width: 220px;
-  }
   .tracker summary {
     display: grid;
     grid-template-columns: 20px 1fr;
@@ -127,13 +119,7 @@
     font-size: 14px;
     padding-inline: 6px;
   }
-  .reading {
-    padding: 12px 0 20px;
-  }
-  .dial {
-    order: -1;
-    max-width: 205px;
-  }
+
   .tracker h1 {
     margin: 16px 0;
     text-wrap: balance;
@@ -192,5 +178,101 @@
   }
   .people button {
     padding-inline: 12px;
+  }
+}
+.tracker .reading {
+  display: grid;
+  grid-template-columns: 1fr 29%;
+  gap: 0 5%;
+  padding: 20px 0;
+}
+.reading .dial {
+  grid-column: 2;
+  grid-row: 1/4;
+  order: 0;
+}
+.tracker .verdict h2 {
+  display: inline-block;
+  margin: 0 16px 0 0;
+  font-size: clamp(28px, 3vw, 42px);
+}
+.verdict strong {
+  display: inline-block;
+  font-size: 16px;
+}
+.tracker .stages {
+  display: flex;
+  padding: 0;
+  gap: 4px;
+  list-style: none;
+  margin: 16px 0 0;
+}
+.tracker .stages li {
+  margin: 0;
+  flex: 1;
+  border-top: 3px solid #bdbdb4;
+  padding: 6px 0;
+  font-size: 15px;
+}
+.tracker .stages [aria-current] {
+  font-weight: bold;
+  border-color: var(--hot);
+}
+.tracker .stages [aria-current]:before {
+  content: "• ";
+}
+.tracker .reading .lead {
+  margin: 12px 0 8px;
+}
+.findings {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.findings > div {
+  border-top: var(--line);
+  padding-top: 16px;
+}
+.tracker h3 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.tracker .findings p {
+  font-size: 16px;
+}
+.outside {
+  border-block: var(--line);
+  padding: 24px 0;
+}
+.tracker .outside p {
+  margin: 14px 0;
+}
+@media (max-width: 800px) {
+  .findings {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .tracker .reading {
+    grid-template-columns: 1fr 34%;
+    padding: 12px 0;
+  }
+  .reading .dial {
+    max-width: 155px;
+    justify-self: end;
+    grid-row: 1;
+  }
+  .tracker .stages,
+  .rationale {
+    grid-column: 1/-1;
+  }
+  .tracker .stages li {
+    flex: auto;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .tracker .stages {
+    margin-top: 6px;
+    gap: 3px;
   }
 }

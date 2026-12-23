@@ -81,5 +81,22 @@ export function archive(rows) {
       links(c.refs);
     }
   }
-  return [...rows].sort((a, b) => b.date.localeCompare(a.date));
+  const sorted = [...rows].sort((a, b) => b.date.localeCompare(a.date));
+  for (const [i, current] of sorted.entries()) {
+    const prior = sorted[i + 1];
+    if (
+      !prior ||
+      levels.indexOf(prior.level) < 1 ||
+      levels.indexOf(current.level) >= levels.indexOf(prior.level)
+    )
+      continue;
+    const closure = current.closure;
+    prose(closure?.containment, closure?.retest);
+    requireValue(
+      Array.isArray(closure.refs) &&
+        closure.refs.length &&
+        closure.refs.every((n) => Number.isInteger(n) && current.sources[n]),
+    );
+  }
+  return sorted;
 }

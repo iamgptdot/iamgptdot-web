@@ -84,3 +84,14 @@ when a verified role change, new work, documented view or important omission aff
 interpretation. Link the professional role and dated primary work, distinguish commentary
 from attributed views and record the check date. Keep the guide selective and separate
 from the immutable editions. Test filters and return navigation.
+
+Lead with the level, confidence, strongest specific evidence and the boundary to the next
+level in `headline` and `summary`. A downgrade from Elevated or above requires `closure`
+with `containment`, independent `retest` and source `refs`. Keep unresolved triggers even
+when other tests improve. This release check enforces the existing v1 rule.
+
+For same-reading additions, append a separate dated, numbered JSON in `clock/reviews/`
+referencing the original edition date. Retain earlier files. Keep outside scenarios
+distinct from the three milestone forecasts. Check the matching supplement and original
+downloads, and put related reading last. Keep links beside claims when they substantiate
+them. Use the permanent masthead and a dated finding as the lead.

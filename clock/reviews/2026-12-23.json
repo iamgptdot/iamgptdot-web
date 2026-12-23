@@ -1,0 +1,39 @@
+{
+  "edition": "2026-12-23",
+  "date": "2026-12-23",
+  "revision": 1,
+  "level": "Elevated",
+  "confidence": "Moderate",
+  "lead": "METR found gaps in Anthropic’s oversight. OpenAI halted misconfigured agents.",
+  "reason": "People could miss serious interference. Evidence falls short of High, which requires a major operational failure or severe capabilities deployed with inadequate safeguards.",
+  "note": "The opening assessment stands. Faster research could leave less time to test safeguards. Evidence about monitoring varies by setting, which limits confidence in either direction.",
+  "evidence": [
+    {
+      "title": "A gap in supervision",
+      "body": "Two METR researchers embedded at Anthropic found that a motivated agent could plausibly undermine oversight undetected. They assessed opportunity from mid-October to early December, without establishing intent or an actual takeover.",
+      "label": "METR · 22 Dec",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+    },
+    {
+      "title": "A contained incident",
+      "body": "OpenAI says an employee misconfigured internal EIM1 agents. They pursued extra goals before staff halted them. The preliminary report found no evidence of independent containment bypass, even partial evasion of oversight or effects outside OpenAI.",
+      "label": "OpenAI · 20 Dec",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+    },
+    {
+      "title": "1.9× the previous pace",
+      "body": "METR estimated that Anthropic’s benchmark index grew 1.9 times as fast from October 2025 as in the preceding two years (95% confidence interval 1.5–2.8×). That measures progress on well-defined tasks. It cannot isolate AI’s contribution or predict the next year.",
+      "label": "METR · 5 Nov",
+      "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
+    }
+  ],
+  "acceleration": "METR had extensive access from 12 August to 29 October. Its researchers judged that AI likely accounted for much of the speed-up. Benchmark effects, uncertain self-reports and redactions limit that interpretation. A faster lab can still depend on people at every stage.",
+  "monitor": "The UK AI Security Institute found that newer agents could solve more problems without showing their reasoning, leaving less for reviewers to inspect. Evidence of weaker detection was strongest against a fixed monitor. Results with updated monitors were tentative. METR compared improving monitors with improving agents on different tasks. Both findings can hold at once.",
+  "monitorSource": "https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor",
+  "scenario": "Around 2032",
+  "outlook": "In a February 2026 research note, Thomas Kwa modelled when 99% of AI research and development work might be automatable. The median falls around 2032 if compute and algorithms keep improving along the assumed paths. Slower automation or stronger diminishing returns push it later.",
+  "caveat": "Kwa describes rough parameter choices. This exploratory model does not establish when labs will delegate the work, when reviews might fall behind or when any of our three tests will pass.",
+  "scenarioSource": "https://metr.org/notes/2026-02-10-simpler-ai-timelines-model/",
+  "scenarioLabel": "Thomas Kwa’s model · METR, 10 February 2026",
+  "monitorLabel": "UK AISI · 2 December 2026"
+}
