@@ -1,0 +1,141 @@
+.tracker {
+  margin: auto;
+}
+.tracker h1 {
+  font-size: clamp(40px, 6.3vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.07em;
+  margin: 24px 0;
+}
+.clockline,
+.tracker summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.clockline strong {
+  font-size: 13px;
+  letter-spacing: 0.13em;
+}
+.clockline select {
+  margin-left: 6px;
+}
+.reading {
+  display: grid;
+  grid-template-columns: 1fr 32%;
+  align-items: center;
+  gap: 5%;
+  border-block: var(--line);
+  padding: 26px 0;
+}
+.reading h2 {
+  margin-top: 0;
+}
+.reading .lead {
+  font:
+    clamp(21px, 2vw, 27px)/1.35 Georgia,
+    serif;
+  margin: 16px 0;
+}
+.dial {
+  width: 100%;
+}
+.tracker summary {
+  font-size: clamp(18px, 2vw, 22px);
+  letter-spacing: -0.025em;
+}
+.tracker summary:before {
+  content: "+";
+  font-size: 24px;
+}
+.tracker details[open] summary:before {
+  content: "−";
+}
+.tracker summary span {
+  margin-left: auto;
+  font-size: 15px;
+  letter-spacing: 0;
+  border-bottom: 2px solid var(--hot);
+}
+.tracker h2 + p {
+  margin-bottom: 24px;
+}
+.tracker details[open] {
+  padding-bottom: 20px;
+}
+.tracker li {
+  margin: 10px 0;
+}
+.tracker .citations {
+  list-style: none;
+  font-size: 15px;
+  padding: 0;
+  margin: 20px 0;
+  color: #45453e;
+}
+.tracker details p {
+  margin: 14px 0;
+}
+@media (min-width: 701px) and (max-width: 970px) {
+  body > header nav {
+    gap: 1.8vw;
+  }
+}
+@media (max-width: 700px) {
+  .reading {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .dial {
+    max-width: 220px;
+  }
+  .tracker summary {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 4px;
+  }
+  .tracker summary span {
+    grid-column: 2;
+    margin: 0 auto 0 0;
+  }
+}
+.tracker .reading h2 {
+  margin-top: 0;
+}
+.tracker .back {
+  text-decoration: none;
+  margin-bottom: 24px;
+}
+.tracker .back:hover {
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .tracker .back {
+    margin-bottom: 12px;
+  }
+  .clockline {
+    gap: 4px;
+  }
+  .clockline strong {
+    font-size: 11px;
+  }
+  .clockline select {
+    margin: 0;
+    font-size: 14px;
+    padding-inline: 6px;
+  }
+  .reading {
+    padding: 12px 0 20px;
+  }
+  .dial {
+    order: -1;
+    max-width: 205px;
+  }
+  .tracker h1 {
+    margin: 16px 0;
+    text-wrap: balance;
+  }
+}

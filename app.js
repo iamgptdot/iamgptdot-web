@@ -1,3 +1,4 @@
+import { showClock } from "./clock/view.js";
 import { lab, addCards, openLab } from "./lab/index.js";
 import { posts, journal } from "./journal.js";
 import { articles, entry, essay } from "./articles.js";
@@ -31,6 +32,8 @@ function route() {
   const post = posts.find((item) => "journal/" + item.slug === key);
   const article = articles.find((item) => item.slug === key);
   if (project) openLab(main, project);
+  else if (key === "singularity-clock" || key.startsWith("singularity-clock/"))
+    showClock(main, key.split("/")[1]);
   else if (key === "time-atlas") atlas();
   else if (key === "pathfinding")
     page(

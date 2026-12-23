@@ -60,3 +60,21 @@ Run `npm ci`, then `npm run format` before committing. Review the diff and run
 `/* HTML */` where whitespace is safe to format. Preserve exact text in searchable
 strings, inline markup and recorded data. Edit source files, not the optimised files in
 `dist/`.
+
+## The Singularity Clock
+
+For `#singularity-clock`, append one UK-dated `clock/editions/YYYY-MM-DD.json` per weekly
+review. Copy the last schema and refresh all five signals, sources, confidence, coverage
+and forecasts. Source references are zero-based within that file. The picker and dated
+links build automatically. Keep a dated entry when nothing changes and explain why in
+`change`. Record corrections there with the affected date and reason. Never rewrite
+previous forecasts.
+
+Check primary reports against independent evidence and counterevidence. Separate
+publication and observation dates, tests and incidents, access and actual harm. Mark
+missing evidence Unknown. Keep unresolved triggers until verified remediation. Review
+`clock/rules.js` for the highest applicable trigger. Preserve old rules and rendering when
+introducing a new version. Keep milestone criteria stable and record any revision
+explicitly. Use matched measures for forecasts or explain why timing is unknown. Run the
+normal release checks and test both latest and historical links, source references and
+JSON downloads.
