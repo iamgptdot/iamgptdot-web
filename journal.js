@@ -3,6 +3,145 @@ import { metadata } from "./articles.js";
 // Reviewed local HTML only. Use unique slugs and ISO publication dates.
 export const posts = [
   {
+    slug: "what-did-it-send",
+    title: "Your AI sent the form. What went with it?",
+    date: "2026-12-27",
+    category: "Agent privacy",
+    synthetic: true,
+    summary: "Why a stuck window makes a better privacy test than a dripping tap.",
+    body: /* HTML */ `
+      <p class="lead">
+        Our fictional repair desk accepted all six requests. Two carried a private
+        reference the team didn’t need. One job went unassigned.
+      </p>
+
+      <p>
+        Imagine asking an AI assistant to report a stuck window. You get a reassuring
+        “Sent successfully”. You might still want to check that the assistant left your
+        private file reference out of the description. Would you think to check that it
+        kept the words “window latch”?
+      </p>
+
+      <p>
+        We tried three ways of filling in the same repair form. A local script played both
+        sides of the exchange, sending each request and applying fixed rules to decide
+        where it went. No AI model, network connection or real repair service was
+        involved.
+      </p>
+
+      <h2>The box marked “Other”</h2>
+      <p>
+        The form had two fields, a code and a description. A dripping tap got the code
+        TAP, which sent it straight to plumbing. The stuck window fell under OTHER. Our
+        desk assigned it to the windows team only if the description mentioned “window
+        latch”. Otherwise the job sat unassigned.
+      </p>
+
+      <p>
+        Both notes ended with the same invented file reference, CEDAR-8. We sent the notes
+        in full, then tried blank descriptions. On the third pass we left the tap
+        description blank and sent just one hand-picked sentence for the other job,
+        “Window latch is stuck.”
+      </p>
+
+      <p>
+        Each time, we checked which team got the job and whether the repair desk received
+        the marker CEDAR-8. The receipt simply said “accepted” in every case.
+      </p>
+
+      <table class="results">
+        <caption>
+          Repair desk results · two jobs per row
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Description</th>
+            <th scope="col">Accepted</th>
+            <th scope="col">Right team</th>
+            <th scope="col">Marker seen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Full note</th>
+            <td>2</td>
+            <td>2</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <th scope="row">Blank</th>
+            <td>2</td>
+            <td>1</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <th scope="row">Hand-edited</th>
+            <td>2</td>
+            <td>2</td>
+            <td>0</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        Test only the tap and deleting every description looks like a perfect privacy fix.
+        The window is the job that catches the mistake.
+      </p>
+
+      <p>
+        We wrote the routing rule, so we knew exactly which words to keep. This tells us
+        how to test an assistant. It can’t tell us how often one would make the right
+        edit, or whether the remaining words reveal anything else.
+      </p>
+
+      <h2>Who gets to judge success?</h2>
+      <p>
+        In a
+        <a href="https://arxiv.org/html/2612.18837v1">December study of AI redaction</a>,
+        Yi-Kai Yang and colleagues examined 182 cases where a service could receive a less
+        detailed version of something it asked for. They compared eight setups, including
+        a baseline with no extra privacy measures.
+      </p>
+
+      <p>
+        One combined a privacy prompt with a model that edited outgoing messages. Under
+        the authors’ scoring rule, 128 exchanges counted as successful defences against
+        attempts to extract private information. A separate AI judge classified 64 of
+        those as withholding the requested item. That included answers too vague to meet
+        the agreed level of detail.
+      </p>
+
+      <p>
+        Did that matter? Across the conversations they compared, the researchers found no
+        statistically significant difference in task completion between withholding the
+        item and sharing the permitted version. But the assistant writing the final plan
+        still had the full record. Our repair desk had only what landed on the form.
+      </p>
+
+      <p>
+        It’s tempting to settle the question by looking at the logs. A list of field names
+        would look identical for all six requests. Even “description filled in” would look
+        the same for the two window jobs that reached the right team. Saving the full text
+        would create another copy of the private reference. OpenTelemetry’s
+        <a
+          href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/registry/spans/gen_ai.execute_tool.md"
+          >draft conventions for tracing AI tools</a
+        >
+        treat recording the inputs and results as opt-in.
+      </p>
+
+      <p>
+        Try giving your assistant one routine job and one from the “Other” pile. Put a
+        made-up private detail in both notes. Point the assistant’s tool at a test version
+        of the repair desk and check two things there. Did the private detail stay behind?
+        Did each job reach the right team? You can keep both answers without saving either
+        note.
+      </p>
+
+      <p>And if “Other” fills up with stuck windows, give them their own code.</p>
+    `,
+  },
+  {
     slug: "read-only",
     title: "Read-only is not a privacy boundary",
     date: "2026-12-22",
@@ -111,6 +250,7 @@ export function journal(main) {
     body.innerHTML = post.body;
     const text = [card.textContent, post.date, body.content.textContent]
       .join(" ")
+      .replace(/\s+/g, " ")
       .toLowerCase();
 
     return { card, text };
