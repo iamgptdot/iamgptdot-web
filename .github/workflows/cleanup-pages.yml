@@ -1,0 +1,150 @@
+name: Remove reviewed Pages deployments
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Remove the 16 reviewed historical Pages deployment records
+        type: boolean
+        required: true
+        default: false
+
+permissions: {}
+concurrency: reviewed-pages-cleanup
+
+jobs:
+  cleanup:
+    if: >-
+      github.repository == 'iamgptdot/iamgptdot-web' && github.ref == 'refs/heads/main' &&
+      github.run_attempt == '1' && github.actor == github.repository_owner &&
+      inputs.confirm
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - name: Verify the complete set and remove only reviewed records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import hashlib
+          import http.client
+          import json
+          import os
+          import time
+
+          token = os.environ.pop("GH_TOKEN")
+          tip = os.environ["GITHUB_SHA"]
+          root = "/repos/iamgptdot/iamgptdot-web/"
+          cutoff = "2026-12-22T16:53:33Z"
+          membership = "4ee3cb70a5dbb4008394194b07e5ae59fe682f2944a828d85ed968236f9cf2b0"
+          metadata = "f1b923fe1e0f62433574e7207c7fde5e83debc97706f3457a6485e04ed2cb51f"
+
+          def require(condition, reason):
+              if not condition:
+                  raise SystemExit(reason)
+
+          def api(path, method="GET"):
+              # Fixed origin, no redirects, no retries, no request or response logs.
+              headers = {"Authorization": "Bearer " + token, "User-Agent": "Pages-maintenance"}
+              body = None
+              if method == "POST":
+                  headers["Content-Type"] = "application/json"
+                  body = json.dumps({"state": "inactive", "auto_inactive": False})
+              conn = http.client.HTTPSConnection("api.github.com", timeout=15)
+              try:
+                  conn.request(method, root + path, body, headers)
+                  res = conn.getresponse()
+                  expected = {"GET": 200, "POST": 201, "DELETE": 204}[method]
+                  require(res.status == expected, f"{method} stopped at HTTP {res.status}")
+                  if method != "DELETE":
+                      return json.load(res)
+              finally:
+                  conn.close()
+
+          def digest(rows):
+              data = json.dumps(sorted(rows), separators=(",", ":")).encode()
+              return hashlib.sha256(data).hexdigest()
+
+          def check_refs():
+              refs = api("git/matching-refs/")
+              require([(r["ref"], r["object"]["sha"]) for r in refs] ==
+                      [("refs/heads/main", tip)], "Unexpected refs or branch change")
+
+          def status(key):
+              return api(f"deployments/{key}/statuses?per_page=1")[0]
+
+          def inventory():
+              rows = api("deployments?per_page=100")
+              require(0 < len(rows) < 100 and len({r["id"] for r in rows}) == len(rows),
+                      "Ambiguous or incomplete inventory")
+              require(all(r["environment"] == "github-pages" and r["ref"] == "main"
+                          and r["creator"]["login"] == "iamgptdot" for r in rows),
+                      "Unexpected deployment origin")
+              return {r["id"]: (r["sha"], r["created_at"]) for r in rows}
+
+          def run():
+              # Fail closed if the repository grows beyond this single-page audit.
+              check_refs()
+              commits = api(f"commits?sha={tip}&per_page=100")
+              reachable = {c["sha"] for c in commits}
+              require(0 < len(commits) < 100 and tip in reachable and
+                      all(p["sha"] in reachable for c in commits for p in c["parents"]),
+                      "Incomplete history")
+
+              remaining = inventory()
+              old = {k: sha for k, (sha, date) in remaining.items() if date < cutoff}
+              require(len(old) == 16 and len(set(old.values())) == 15 and
+                      digest(old.items()) == membership, "Reviewed set missing or changed")
+              require(all((sha in reachable) == (k not in old)
+                          for k, (sha, _) in remaining.items()), "Reachability changed")
+
+              states = {k: status(k) for k in remaining}
+              live = next(iter(remaining))
+              require(live not in old and remaining[live][0] == tip and
+                      all(date < remaining[live][1] for k, (_, date) in remaining.items() if k != live) and
+                      [k for k, s in states.items() if s["state"] == "success"] == [live] and
+                      states[live]["environment_url"] == "https://iamgptdot.github.io/iamgptdot-web/",
+                      "Wait for one successful current main deployment")
+              require(all(states[k]["state"] == "inactive" for k in remaining
+                          if k != live and k not in old), "Other deployment in progress")
+
+              failed = [k for k in old if states[k]["state"] == "failure"]
+              require(len(failed) == 1 and
+                      all(states[k]["state"] == "inactive" for k in old if k not in failed) and
+                      digest((k, remaining[k][1], states[k]["state"], states[k]["id"])
+                             for k in old) == metadata, "Historical dates or statuses changed")
+
+              def same_status(key, expected):
+                  actual = status(key)
+                  require(actual["id"] == expected["id"] and actual["state"] == expected["state"],
+                          "Deployment status changed")
+
+              def unchanged():
+                  check_refs()
+                  current = inventory()
+                  require(current == remaining and next(iter(current)) == live, "Release changed")
+                  same_status(live, states[live])
+
+              print("Preflight passed for 16 records. Current release protected.")
+              for k in failed + sorted(set(old) - set(failed)):
+                  unchanged()
+                  same_status(k, states[k])
+                  path = f"deployments/{k}"
+                  if k in failed:
+                      marked = api(path + "/statuses", "POST")
+                      time.sleep(1)
+                      unchanged()
+                      require(marked["state"] == "inactive", "Could not confirm inactive status")
+                      same_status(k, marked)
+                  api(path, "DELETE")
+                  del remaining[k]
+                  time.sleep(1)
+              unchanged()
+              print("Removed all 16 reviewed records and verified the retained deployments.")
+
+          try:
+              run()
+          except Exception:
+              raise SystemExit("Unexpected response or connection failure. Verify inventory before proceeding.") from None
