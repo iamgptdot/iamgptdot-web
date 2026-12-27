@@ -58,11 +58,15 @@ connection is genuine. Otherwise omit the piece.
 
 ## Formatting
 
-Run `npm ci`, then `npm run format` before committing. Review the diff and run
-`npm run format:check` to match the Pages build. Mark HTML template literals with
-`/* HTML */` where whitespace is safe to format. Preserve exact text in searchable
-strings, inline markup and recorded data. Edit source files, not the optimised files in
-`dist/`.
+After `npm ci`, run `npm run lint:fix` then `npm run format`. ESLint enforces blank lines
+around JavaScript sections such as functions, exports and multiline blocks. Keep related
+statements together. Separate distinct tasks inside long functions by hand. Prettier
+handles wrapping and indentation. Mark HTML templates with `/* HTML */` only where
+whitespace is safe to format.
+
+Review the diff for changes to inline text, searchable strings and recorded data. Pages
+runs `npm run format:check`, `npm run lint` and `node --test` before building. Edit the
+sources, leaving the optimised files in `dist/` to Vite.
 
 ## The Singularity Clock
 

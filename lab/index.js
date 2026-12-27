@@ -49,6 +49,7 @@ export const lab = [
     { synthetic: true },
   ],
 ];
+
 export function addCards(container) {
   container.insertAdjacentHTML(
     "afterbegin",
@@ -67,6 +68,7 @@ export function addCards(container) {
       .join(""),
   );
 }
+
 const intros = {
   "before-you-click-allow":
     "You want to book a studio to rehearse a secret finale. We tried cancelling " +
@@ -88,6 +90,7 @@ const intros = {
     "it got all 15 answers right with either the full history or carefully edited " +
     "notes. With outdated notes it gave two wrong answers and left three blank.",
 };
+
 export function openLab(main, [slug, title, , type, , mount, options = {}]) {
   main.innerHTML = /* HTML */ `<a
       class="back"
@@ -100,5 +103,6 @@ export function openLab(main, [slug, title, , type, , mount, options = {}]) {
       <p>${intros[slug]}</p>
     </header>
     <section class="lab" data-lab="${slug}" aria-label="${title}"></section>`;
+
   mount(main.querySelector(".lab"));
 }

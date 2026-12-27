@@ -1,6 +1,8 @@
 import people from "./people.json";
+
 export function showPeople(main) {
   const topics = ["All", ...new Set(people.map((p) => p.topic))];
+
   main.innerHTML = /* HTML */ ` <section class="tracker lab people">
     <a class="back" href="#singularity-clock">← The Singularity Clock</a>
     <h1>The People Behind the Debate</h1>
@@ -33,14 +35,19 @@ export function showPeople(main) {
       <a href="#singularity-clock">Return to the Clock and its evidence →</a>
     </aside>
   </section>`;
+
   const buttons = main.querySelectorAll("button");
+
   function filter(button) {
     let count = 0;
+
     for (const row of main.querySelectorAll("article")) {
       row.hidden = button !== buttons[0] && row.dataset.topic !== button.textContent;
       if (!row.hidden) count++;
     }
+
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+
     const checked = people
       .filter((p) => button === buttons[0] || p.topic === button.textContent)
       .map((p) => p.checked)
@@ -55,6 +62,7 @@ export function showPeople(main) {
         timeZone: "UTC",
       });
   }
+
   buttons.forEach((button) => (button.onclick = () => filter(button)));
   filter(buttons[0]);
 }

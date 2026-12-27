@@ -308,6 +308,7 @@ export function studyLabel(synthetic) {
 export function metadata(item) {
   const template = document.createElement("template");
   template.innerHTML = item.body;
+
   const minutes = Math.ceil(
     template.content.textContent.trim().split(/\s+/).length / 220,
   );
@@ -315,6 +316,7 @@ export function metadata(item) {
     dateStyle: "long",
     timeZone: "UTC",
   });
+
   return /* HTML */ `<strong
     ><time datetime="${item.date}">${date}</time> · ${minutes} min read</strong
   >`;
@@ -331,6 +333,7 @@ export function entry(item) {
       <p>${item.summary}</p>
       ${metadata(item)}
     </div>`;
+
   return a;
 }
 
@@ -342,5 +345,6 @@ export function essay(item, section = "The Reading Room", route = "reading-room"
     <h1>${item.title}</h1>
     ${studyLabel(item.synthetic)}${metadata(item)} ${item.body}
     <a class="back" href="#${route}">← Back to ${section}</a>`;
+
   return article;
 }

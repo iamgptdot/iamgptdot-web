@@ -2,7 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { archive, classify } from "./rules.js";
+
 const folder = new URL("./editions/", import.meta.url);
+
 const rows = readdirSync(folder)
   .filter((f) => f.endsWith(".json"))
   .map((f) => {
@@ -10,6 +12,7 @@ const rows = readdirSync(folder)
     assert.equal(f, e.date + ".json");
     return e;
   });
+
 test("published editions are valid and ordered newest first", () => {
   const dates = archive(rows).map((e) => e.date);
   assert.deepEqual(
@@ -19,10 +22,12 @@ test("published editions are valid and ordered newest first", () => {
       .sort()
       .reverse(),
   );
+
   const next = { ...rows[0], date: "2099-01-01" };
   assert.equal(archive([rows[0], next])[0], next);
   assert.throws(() => archive([...rows, rows[0]]));
 });
+
 test("invalid source, missing signal, unsupported level or dangling reference fails", () => {
   for (const change of [
     (e) => (e.sources[0].url = "http://example.org"),
@@ -37,9 +42,11 @@ test("invalid source, missing signal, unsupported level or dangling reference fa
     assert.throws(() => archive([e]));
   }
 });
+
 test("unknowns prevent reassurance while serious triggers take priority", () => {
   const states = ["Signal", "Covered", "Covered", "Signal", "Covered"];
   assert.equal(classify(states), "Watch");
+
   for (const [flag, level] of [
     ["Unknown", "Unrated"],
     ["Gap", "Elevated"],
@@ -54,7 +61,9 @@ test("unknowns prevent reassurance while serious triggers take priority", () => 
 
 import { createHash } from "node:crypto";
 import { reviewFor } from "./review.js";
+
 const opening = rows.find((e) => e.date === "2026-12-23");
+
 test("opening edition and its forecasts stay byte-identical", () => {
   const bytes = readFileSync(new URL("2026-12-23.json", folder));
   assert.equal(
@@ -62,6 +71,7 @@ test("opening edition and its forecasts stay byte-identical", () => {
     "8a0d5760e0782b87c1e6f96c348e79d06cf1ea963a1ce38766459753d437b4db",
   );
 });
+
 test("dated supplements cannot silently amend the reading or leak across editions", () => {
   const note = JSON.parse(
     readFileSync(new URL("./reviews/2026-12-23.json", import.meta.url)),
@@ -70,6 +80,7 @@ test("dated supplements cannot silently amend the reading or leak across edition
   assert.equal(reviewFor({ ...opening, date: "2026-12-27" }, [note]), null);
   assert.throws(() => reviewFor(opening, [{ ...note, level: "High" }]));
   assert.equal(note.evidence.length, 3);
+
   for (const url of [
     note.scenarioSource,
     note.monitorSource,
@@ -77,6 +88,7 @@ test("dated supplements cannot silently amend the reading or leak across edition
   ])
     assert.equal(new URL(url).protocol, "https:");
 });
+
 test("hypothetical oversight decisions stay distinct from capability ratings", () => {
   const cases = [
     ["strong benchmark, controls independently checked", "Signal", "Covered", "Watch"],
@@ -101,6 +113,7 @@ test("hypothetical oversight decisions stay distinct from capability ratings", (
       "Critical",
     ],
   ];
+
   for (const [label, capability, control, expected] of cases)
     assert.equal(
       classify(["Covered", "Covered", control, capability, "Covered"]),
@@ -108,6 +121,7 @@ test("hypothetical oversight decisions stay distinct from capability ratings", (
       label,
     );
 });
+
 test("downgrades require a documented closure and independent retest", () => {
   const lower = structuredClone(opening);
   lower.date = "2027-01-01";
@@ -115,6 +129,7 @@ test("downgrades require a documented closure and independent retest", () => {
   for (const signal of lower.signals)
     if (signal.state === "Gap") signal.state = "Covered";
   assert.throws(() => archive([opening, lower]));
+
   lower.closure = {
     containment: "Access revoked",
     retest: "Separate evaluator verified revocation",

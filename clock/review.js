@@ -1,4 +1,5 @@
 import { levels } from "./rules.js";
+
 export function reviewFor(edition, notes) {
   const note = notes
     .filter((n) => n.edition === edition.date)
@@ -8,11 +9,16 @@ export function reviewFor(edition, notes) {
     throw Error("Changed assessment requires a new edition");
   return note;
 }
+
 export function readingScale(level) {
-  return `<ol class="stages" aria-label="Concern levels">${levels.map((l) => `<li ${l === level ? 'aria-current="step"' : ""}>${l}</li>`).join("")}</ol>`;
+  return `<ol class="stages" aria-label="Concern levels">${levels
+    .map((l) => `<li ${l === level ? 'aria-current="step"' : ""}>${l}</li>`)
+    .join("")}</ol>`;
 }
+
 export function reviewEvidence(note, date) {
   if (!note) return "";
+
   return /* HTML */ `<section class="review">
     <h2>Why the hand stayed put</h2>
     <p>
@@ -34,8 +40,10 @@ export function reviewEvidence(note, date) {
     <p class="prompt">${note.note}</p>
   </section>`;
 }
+
 export function scenario(note) {
   if (!note) return "";
+
   return /* HTML */ `<aside class="outside">
     <h3>${note.scenario} · One outside scenario</h3>
     <p>${note.outlook}</p>

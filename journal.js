@@ -76,6 +76,7 @@ export const posts = [
 ].sort((a, b) => b.date.localeCompare(a.date));
 
 let query = "";
+
 export function journal(main) {
   main.innerHTML = /* HTML */ `<a class="back" href="#home">← The Dot Lab</a>
     <h1>Journal</h1>
@@ -92,9 +93,11 @@ export function journal(main) {
     </search>
     <p role="status"></p>
     <div class="posts"></div>`;
+
   const input = main.querySelector("input");
   const clear = main.querySelector("button");
   const results = main.querySelector(".posts");
+
   const cards = posts.map((post, index) => {
     const card = document.createElement("a");
     card.className = "entry note";
@@ -103,17 +106,21 @@ export function journal(main) {
       `<div><small>${index === 0 ? "Latest · " : ""}${post.category}</small>\n` +
       `      <h2>${post.title}</h2><p>${post.summary}</p>${metadata(post)}</div>` +
       '<span aria-hidden="true">↗</span>';
+
     const body = document.createElement("template");
     body.innerHTML = post.body;
     const text = [card.textContent, post.date, body.content.textContent]
       .join(" ")
       .toLowerCase();
+
     return { card, text };
   });
+
   function filter() {
     query = input.value;
     const term = query.trim().toLowerCase();
     const matches = cards.filter(({ text }) => text.includes(term));
+
     clear.disabled = !query;
     main.querySelector('[role="status"]').textContent = !matches.length
       ? "No posts found. Try another phrase or clear the search."
@@ -122,12 +129,15 @@ export function journal(main) {
         : "Newest first";
     results.replaceChildren(...matches.map(({ card }) => card));
   }
+
   input.value = query;
   input.oninput = filter;
+
   clear.onclick = () => {
     input.value = "";
     input.focus();
     filter();
   };
+
   filter();
 }

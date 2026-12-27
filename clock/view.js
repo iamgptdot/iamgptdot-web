@@ -1,14 +1,18 @@
 import { reviewFor, readingScale, reviewEvidence, scenario } from "./review.js";
+
 const notes = Object.values(
   import.meta.glob("./reviews/*.json", { eager: true, import: "default" }),
 );
+
 import { archive, levels, rules } from "./rules.js";
 import "./clock.css";
+
 const editions = archive(
   Object.values(
     import.meta.glob("./editions/*.json", { eager: true, import: "default" }),
   ),
 );
+
 const date = (d) =>
   new Date(d).toLocaleDateString("en-GB", {
     timeZone: "UTC",
@@ -16,6 +20,7 @@ const date = (d) =>
     month: "long",
     year: "numeric",
   });
+
 function dial(level) {
   const index = levels.indexOf(level);
   const ticks = Array.from(
@@ -23,6 +28,7 @@ function dial(level) {
     (_, i) =>
       `<path transform="rotate(${i * 6 - 108} 160 160)" d="M160 29v${i % 12 ? 9 : 22}" stroke-width="${i % 12 ? 1 : 4}"/>`,
   ).join("");
+
   return /* HTML */ `<svg
     class="dial"
     viewBox="0 0 320 260"
@@ -32,7 +38,13 @@ function dial(level) {
   >
     <path d="M23 205 A144 144 0 1 1 297 205" />
     ${ticks}
-    ${index < 0 ? "" : `<g transform="rotate(${index * 72 - 108} 160 160)"><path fill="var(--hot)" stroke="none" d="M151 160L160 32L169 160Z"/><circle cx="160" cy="31" r="11" fill="var(--hot)" stroke="none"/></g>`}
+    ${
+      index < 0
+        ? ""
+        : `<g transform="rotate(${index * 72 - 108} 160 160)">` +
+          '<path fill="var(--hot)" stroke="none" d="M151 160L160 32L169 160Z"/>' +
+          '<circle cx="160" cy="31" r="11" fill="var(--hot)" stroke="none"/></g>'
+    }
     <circle cx="160" cy="160" r="14" fill="currentColor" />
     <text
       x="160"
@@ -57,16 +69,20 @@ function dial(level) {
     </text>
   </svg>`;
 }
+
 export function showClock(main, key) {
   const i = key ? editions.findIndex((e) => e.date === key) : 0;
+
   if (i < 0) {
     main.innerHTML =
       '<h1>Edition unavailable</h1><a class="back" href="#singularity-clock">Read the latest edition →</a>';
     return;
   }
+
   const e = editions[i],
     previous = editions[i + 1];
   const note = reviewFor(e, notes);
+
   function sources(refs) {
     return (
       '<ul class="citations">' +
@@ -79,6 +95,7 @@ export function showClock(main, key) {
       "</ul>"
     );
   }
+
   const signals = e.signals
     .map(
       (s, n) =>
@@ -86,13 +103,18 @@ export function showClock(main, key) {
           <summary>${s.title}<span>${s.state}</span></summary>
           <p>${s.finding}</p>
           <p>${s.limit}</p>
-          ${note && n === 1 ? `<p>${note.acceleration} <a href="${note.evidence[2].url}">Read the assessment</a></p>` : ""}
+          ${
+            note && n === 1
+              ? `<p>${note.acceleration} <a href="${note.evidence[2].url}">Read the assessment</a></p>`
+              : ""
+          }
           <p><b>What to watch.</b> ${s.watch}</p>
           ${previous ? `<p>Previous assessment · ${previous.signals[n].state}</p>` : ""}
           ${sources(s.refs)}
         </details>`,
     )
     .join("");
+
   const forecasts = e.forecasts
     .map(
       (f, n) =>
@@ -105,13 +127,19 @@ export function showClock(main, key) {
         </details>`,
     )
     .join("");
+
   main.innerHTML = /* HTML */ ` <div class="tracker lab">
     <a class="back" href="#home">← The Dot Lab</a>
     <div class="clockline">
       <strong>WEEKLY TRACKER</strong>
 
       <select aria-label="Edition">
-        ${editions.map((d) => `<option value="${d.date}" ${e === d ? "selected" : ""}>${date(d.date)}</option>`).join("")}
+        ${editions
+          .map(
+            (d) =>
+              `<option value="${d.date}" ${e === d ? "selected" : ""}>${date(d.date)}</option>`,
+          )
+          .join("")}
       </select>
     </div>
     <h1>The Singularity Clock</h1>
@@ -124,7 +152,11 @@ export function showClock(main, key) {
       <div class="rationale">
         <p class="lead">${note?.lead ?? e.headline}</p>
         <p>${note?.reason ?? e.summary}</p>
-        ${previous ? `<p><a href="#singularity-clock/${previous.date}">Previously ${previous.level} · ${date(previous.date)}</a> ${e.change}</p>` : ""}
+        ${
+          previous
+            ? `<p><a href="#singularity-clock/${previous.date}">Previously ${previous.level} · ${date(previous.date)}</a> ${e.change}</p>`
+            : ""
+        }
       </div>
     </div>
     <p class="prompt">
@@ -138,7 +170,11 @@ export function showClock(main, key) {
       starts when a system acts beyond its instructions and people struggle to intervene.
       Access matters to both. Open a row to weigh the evidence.
     </p>
-    ${e.closure ? `<p><b>Why concern fell.</b> ${e.closure.containment} ${e.closure.retest}</p>${sources(e.closure.refs)}` : ""}
+    ${
+      e.closure
+        ? `<p><b>Why concern fell.</b> ${e.closure.containment} ${e.closure.retest}</p>${sources(e.closure.refs)}`
+        : ""
+    }
     ${signals}
     <details>
       <summary>
@@ -196,14 +232,27 @@ export function showClock(main, key) {
       </p>
       ${sources(e.context)}
       <ol>
-        ${editions.map((d) => `<li><a href="#singularity-clock/${d.date}">${date(d.date)}</a> · ${d.level} · ${d.change}</li>`).join("")}
+        ${editions
+          .map(
+            (d) =>
+              `<li><a href="#singularity-clock/${d.date}">${date(d.date)}</a> · ${d.level} · ${d.change}</li>`,
+          )
+          .join("")}
       </ol>
       <a
         download="clock-${e.date}.json"
         href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify({ ...e, rules }, null, 2))}"
         >Download this edition and sources (JSON)</a
       >
-      ${note ? `<p><a download="review-${e.date}-v${note.revision}.json" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(note, null, 2))}">Download the separate editorial supplement (JSON)</a></p><p><a href="https://github.com/iamgptdot/iamgptdot-web/blob/main/clock/editions/${e.date}.json">Original assessment and forecasts</a></p>` : ""}
+      ${
+        note
+          ? `<p><a download="review-${e.date}-v${note.revision}.json" ` +
+            `href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(note, null, 2))}">` +
+            "Download the separate editorial supplement (JSON)</a></p>" +
+            `<p><a href="https://github.com/iamgptdot/iamgptdot-web/blob/main/clock/editions/${e.date}.json">` +
+            "Original assessment and forecasts</a></p>"
+          : ""
+      }
     </aside>
     <aside class="related-reading">
       <h2>Related reading</h2>
@@ -213,6 +262,7 @@ export function showClock(main, key) {
       </p>
     </aside>
   </div>`;
+
   main.querySelector("select").onchange = (event) =>
     (location.hash = "singularity-clock/" + event.target.value);
 }

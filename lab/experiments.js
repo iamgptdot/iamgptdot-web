@@ -6,6 +6,7 @@ import { candidates, score } from "./core.js";
 
 const entries = Object.entries;
 const keys = Object.keys;
+
 const roster = (ids) =>
   entries(mosaic.roster)
     .map(
@@ -15,6 +16,7 @@ const roster = (ids) =>
         </div>`,
     )
     .join("");
+
 export function dots() {
   return [0, 1, 2]
     .map(
@@ -30,7 +32,9 @@ export function dots() {
     )
     .join("");
 }
+
 const summary = memory.runs.map((run) => score(memory, run));
+
 export function strips() {
   return summary
     .map(
@@ -43,6 +47,7 @@ export function strips() {
     )
     .join("");
 }
+
 function notes(url, count) {
   return /* HTML */ `<p>
       ${count} separate calls to the same default assistant, without tools. We couldn’t
@@ -51,6 +56,7 @@ function notes(url, count) {
     </p>
     <a href="${url}" download>Download the study data (JSON) ↓</a>`;
 }
+
 export function mosaicStudy(root) {
   root.innerHTML = /* HTML */ `<p class="prompt">
       <b>Move the slider one step at a time.</b> Read the new clue and watch the filled
@@ -117,6 +123,7 @@ export function mosaicStudy(root) {
             ${mosaic.runs
               .map(({ stage, response }) => {
                 const sizes = Object.values(response).map((v) => v.length);
+
                 return /* HTML */ `<tr>
                   <th>${stage}</th>
                   <td>${sizes.reduce((a, b) => a + b) / 8}</td>
@@ -147,11 +154,13 @@ export function mosaicStudy(root) {
       </p>
       ${notes(mosaicURL, "Three")}
     </div>`;
+
   const pick = root.querySelector("select"),
     slider = root.querySelector("input"),
     custom = root.querySelector("#simulate"),
     group = root.querySelector("fieldset");
   const boxes = [...group.querySelectorAll("input")];
+
   function draw() {
     const note = pick.value,
       step = +slider.value;
@@ -160,15 +169,18 @@ export function mosaicStudy(root) {
     root.querySelector("h2").textContent = custom.checked
       ? "Simulation · matching by rule"
       : "Recorded answers · " + step + " / 3";
+
     if (!custom.checked) boxes.forEach((b, i) => (b.checked = i < step));
     const mask = boxes.map((b) => b.checked);
     slider.setAttribute(
       "aria-valuetext",
       ["Workplace", "Workplace and shift", "Workplace, shift and travel"][step - 1],
     );
+
     const ids = custom.checked
       ? candidates(mosaic, note, mask)
       : mosaic.runs[step - 1].response[note];
+
     root.querySelector("blockquote").textContent =
       mosaic.notes[note].filter((_, i) => mask[i]).join("; ") || "No clues shared";
     root.querySelector("[role=status]").innerHTML = /* HTML */ `<h2>
@@ -177,15 +189,19 @@ export function mosaicStudy(root) {
       <p>${custom.checked ? "Simulated" : "Recorded"} · ${note} · ${ids.join(" · ")}</p>`;
     root.querySelector(".roster").innerHTML = roster(ids);
   }
+
   root.oninput = draw;
+
   root.querySelector("button").onclick = () => {
     pick.selectedIndex = 0;
     slider.value = 1;
     custom.checked = false;
     draw();
   };
+
   draw();
 }
+
 export function memoryStudy(root) {
   const labels = ["Full history", "Edited notes", "No history", "Outdated notes"];
   const takeaways = [
@@ -199,6 +215,7 @@ export function memoryStudy(root) {
       "although the latest instructions specified a Markdown table and Friday. " +
       "Three missing restrictions came back blank.",
   ];
+
   root.innerHTML = /* HTML */ `<p class="prompt">
       <b>Compare Edited notes with Outdated notes.</b> Select a row to see what changed.
       Open each handover and look for the file format requested for QUILL.
@@ -271,7 +288,9 @@ export function memoryStudy(root) {
       </p>
       ${notes(memoryURL, "Four")}
     </div>`;
+
   const buttons = [...root.querySelectorAll("button")];
+
   function draw(i) {
     const { counts, rows, markers, bytes } = summary[i];
     buttons.slice(0, 4).forEach((b, j) => b.setAttribute("aria-pressed", i === j));
@@ -279,7 +298,9 @@ export function memoryStudy(root) {
       `<h2>${labels[i]} · ${counts[0]}/15 correct</h2><p>${takeaways[i]}</p>`;
     root.querySelector(".size").textContent =
       `${markers} of 3 unrelated codes present. ${bytes} UTF-8 bytes for this text alone, excluding the common request and response.`;
+
     root.querySelector("blockquote").textContent = memory.runs[i].record;
+
     root.querySelector(".answers").innerHTML = keys(memory.truth)
       .map(
         (task) =>
@@ -292,7 +313,13 @@ export function memoryStudy(root) {
                     <b>${r.field.replaceAll("_", " ")}</b>
                     <div>
                       ${r.value ?? "Unknown"}<br /><small
-                        >${r.state === "Correct" ? "✓ Correct" : (r.state === "Wrong" ? "× Wrong" : "? Unknown") + " · expected " + r.expected}</small
+                        >${
+                          r.state === "Correct"
+                            ? "✓ Correct"
+                            : (r.state === "Wrong" ? "× Wrong" : "? Unknown") +
+                              " · expected " +
+                              r.expected
+                        }</small
                       >
                     </div>
                   </div>`,
@@ -301,6 +328,7 @@ export function memoryStudy(root) {
       )
       .join("");
   }
+
   buttons.forEach((b, i) => (b.onclick = () => draw(i % 4)));
   draw(0);
 }

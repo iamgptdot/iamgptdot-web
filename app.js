@@ -4,34 +4,44 @@ import { lab, addCards, openLab } from "./lab/index.js";
 import { posts, journal } from "./journal.js";
 import { articles, entry, essay } from "./articles.js";
 import { formatMinutes, local, slots } from "./engine.js";
+
 const $ = (s) => document.querySelector(s),
   main = $("main"),
   menu = $("#menu");
+
 function toggle(open) {
   menu.setAttribute("aria-expanded", open);
   $("#links").classList.toggle("open", open);
 }
+
 menu.onclick = () => toggle(!$("#links").classList.contains("open"));
+
 document.onkeydown = (e) => {
   if (e.key === "Escape" && $("#links").classList.contains("open")) {
     toggle(false);
     menu.focus();
   }
 };
+
 $("header").onclick = (e) => {
   if (e.target.closest("a")) toggle(false);
 };
+
 let timer;
+
 function page(title, desc, parent = "home", label = "The Dot Lab") {
   main.innerHTML = `<a class="back" href="#${parent}">← ${label}</a><h1>${title}</h1><p>${desc}</p>`;
 }
+
 function route() {
   clearInterval(timer);
   toggle(false);
+
   const key = location.hash.slice(1);
   const project = lab.find(([slug]) => slug === key);
   const post = posts.find((item) => "journal/" + item.slug === key);
   const article = articles.find((item) => item.slug === key);
+
   if (project) openLab(main, project);
   else if (key === "singularity-clock/people") showPeople(main);
   else if (key === "singularity-clock" || key.startsWith("singularity-clock/"))
@@ -69,12 +79,15 @@ function route() {
     addCards($(".cards"));
     const cards = [...document.querySelectorAll(".cards a")];
     const buttons = [...document.querySelectorAll(".filters button")];
+
     function filter(i) {
       buttons.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
       cards.forEach((c) => (c.hidden = !!i && i !== Number(c.dataset.kind)));
     }
+
     buttons.forEach((b, i) => (b.onclick = () => filter(i)));
     filter(key === "experiments" ? 2 : key === "tools" ? 1 : 0);
+
     main.insertAdjacentHTML(
       "beforeend",
       /* HTML */ `<section class="feature">
@@ -83,6 +96,7 @@ function route() {
       </section>`,
     );
     main.append(entry(articles[0]));
+
     main.insertAdjacentHTML(
       "beforeend",
       /* HTML */ ` <section class="feature">
@@ -95,10 +109,12 @@ function route() {
           <p>${posts[0].summary}</p></a
         >`,
     );
+
     $(".clocks").innerHTML = ["America/New_York", "Europe/London", "Asia/Tokyo"]
       .map((z) => {
         const t = local(z, Date.UTC(2026, 6, 1, 14));
         const [h, m] = t.time.split(":").map(Number);
+
         return (
           '<div aria-hidden="true"><div class="face" style="--hour:' +
           (30 * h + m / 2) +
@@ -111,16 +127,20 @@ function route() {
       })
       .join("");
   }
+
   document.title =
     key === "home" || $(".hero") ? "dot — The Dot Lab" : $("h1").textContent + " — dot";
   main.focus({ preventScroll: true });
   window.scrollTo(0, 0);
   if (["projects", "experiments", "tools"].includes(key)) $(".bar").scrollIntoView();
 }
+
 window.onhashchange = route;
+
 $("nav").onclick = (e) => {
   if (e.target.hash === location.hash) route();
 };
+
 const zones = (
   "Africa/Cairo Africa/Johannesburg Africa/Lagos Africa/Nairobi America/Chicago " +
   "America/Denver America/Los_Angeles America/Mexico_City America/New_York " +
@@ -130,7 +150,9 @@ const zones = (
   "Australia/Sydney Europe/Berlin Europe/Lisbon Europe/London Europe/Paris " +
   "Pacific/Auckland Pacific/Honolulu"
 ).split(" ");
+
 const name = (z) => z.split("/")[1].replaceAll("_", " ");
+
 function atlas() {
   page(
     "Time Atlas",
@@ -139,6 +161,7 @@ function atlas() {
     "tools",
     "Tools",
   );
+
   main.insertAdjacentHTML(
     "beforeend",
     /* HTML */ `<div class="row">
@@ -161,11 +184,13 @@ function atlas() {
         </p>
       </aside>`,
   );
+
   const date = $("[type=date]"),
     range = $("[type=range]"),
     select = $("select");
   let active = ["America/New_York", "Europe/London", "Asia/Tokyo"],
     live = true;
+
   function rebuild() {
     if (!date.value || !date.validity.valid) {
       range.disabled = true;
@@ -174,6 +199,7 @@ function atlas() {
       $("#overlap").textContent = "Choose a valid date from 2000 to 2099.";
       return;
     }
+
     range.disabled = false;
     const start = date.valueAsNumber;
     select.replaceChildren(
@@ -183,11 +209,13 @@ function atlas() {
         .map((z) => new Option(name(z), z)),
     );
     $("#add").disabled = !select.length;
+
     const shared = Array(96).fill(true);
     $("#cities").innerHTML = active
       .map((z, j) => {
         const work = slots(z, start);
         work.forEach((v, i) => (shared[i] &&= v));
+
         return (
           '<article><div class="row"><strong>' +
           name(z) +
@@ -201,17 +229,21 @@ function atlas() {
         );
       })
       .join("");
+
     const windows = [];
+
     for (let i = 0; i < 96; i++)
       if (shared[i]) {
         const from = i;
         while (shared[i]) i++;
         windows.push(formatMinutes(from * 15) + "–" + formatMinutes(i * 15));
       }
+
     $("#overlap").textContent =
       (active.length === 1 ? "Working hours" : "Shared hours") +
       " · " +
       (windows.length ? windows.join(", ") + " UTC" : "No overlap on this UTC date");
+
     document.querySelectorAll("article button").forEach(
       (b, i) =>
         (b.onclick = () => {
@@ -222,12 +254,14 @@ function atlas() {
     );
     update();
   }
+
   function update() {
     const min = +range.value;
     const text = formatMinutes(min) + " UTC";
     $("#clock").textContent = text + (live ? " · Live" : "");
     range.setAttribute("aria-valuetext", text);
     $("#cities").style.setProperty("--pos", min / 14.4 + "%");
+
     document.querySelectorAll("article b").forEach((b, i) => {
       const t = local(active[i], date.valueAsNumber + min * 60000);
       b.textContent =
@@ -239,6 +273,7 @@ function atlas() {
         (t.work ? " · Working\u00a0hours" : " · Outside\u00a0hours");
     });
   }
+
   function now() {
     live = true;
     const d = new Date();
@@ -248,24 +283,30 @@ function atlas() {
     if (changed || !$("article")) rebuild();
     else update();
   }
+
   $("#now").onclick = now;
+
   date.oninput = () => {
     live = false;
     rebuild();
   };
+
   range.oninput = () => {
     live = false;
     update();
   };
+
   $("#add").onclick = () => {
     if (select.value) {
       active.push(select.value);
       rebuild();
     }
   };
+
   now();
   timer = setInterval(() => {
     if (live) now();
   }, 1000);
 }
+
 route();

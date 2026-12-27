@@ -5,6 +5,7 @@ import people from "./people.json" with { type: "json" };
 test("Clock companion links distinct contributors to dated work and professional roles", () => {
   assert.ok(people.length);
   assert.equal(new Set(people.map((p) => p.name)).size, people.length);
+
   for (const p of people) {
     for (const field of ["topic", "name", "role", "title", "text"])
       assert.ok(p[field].trim());
@@ -16,6 +17,7 @@ test("Clock companion links distinct contributors to dated work and professional
         p.year <= Number(p.checked.slice(0, 4)),
     );
     assert.notEqual(p.source, p.affiliation);
+
     for (const link of [p.source, p.affiliation]) {
       const u = new URL(link);
       assert.equal(u.protocol, "https:");

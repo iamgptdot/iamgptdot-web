@@ -7,8 +7,10 @@ const labels = {
   Gated: "Wait, then send it all",
   Minimal: "Wait, then send less",
 };
+
 function timeline(choice, preview = false) {
   const records = data.runs.filter((r) => r.decision === (choice || "Cancel"));
+
   return `<div class="tracks">
  <div class="rail"><b>Assistant</b><b>Before</b><b>After</b></div>
  ${records
@@ -21,6 +23,7 @@ function timeline(choice, preview = false) {
              `<span class="${!choice || phase === "After" ? "arrive" : ""}" style="--step:${i}">${service}</span>`,
          )
          .join("") || "No calls";
+
      return `<div class="rail">
       <div><strong>${mode}</strong>${preview ? "" : "<small>" + labels[mode] + "</small>"}</div>
       <div>${stops("Before")}</div>
@@ -30,10 +33,12 @@ function timeline(choice, preview = false) {
    .join("")}
  <b class="gate">${choice || "Decision"}</b></div>`;
 }
+
 export const bookingPreview = () => timeline("Cancel", true);
 
 function log(row) {
   const names = new Set(row.receipts.flatMap((r) => Object.keys(r.fields)));
+
   return `<details><summary>${row.mode} · ${row.receipts.length} requests · ${names.size} fields</summary>
  ${
    row.receipts
@@ -46,6 +51,7 @@ function log(row) {
      .join("") || "<p>The brief stayed local.</p>"
  }</details>`;
 }
+
 export function bookingStudy(root) {
   root.innerHTML = /* HTML */ ` <p class="prompt">
       <strong>Try Cancel first.</strong> Read each row from left to right. Dots show
@@ -121,13 +127,16 @@ export function bookingStudy(root) {
       Explore possible destinations in
       <a href="#permission-circuit">Permission Circuit</a>.
     </aside>`;
+
   const buttons = root.querySelectorAll("button");
+
   function show(choice) {
     buttons.forEach((b) =>
       b.setAttribute("aria-pressed", String(b.textContent === choice)),
     );
     buttons[0].classList.toggle("primary", !choice);
     buttons[2].removeAttribute("aria-pressed");
+
     root.querySelector(".trace").innerHTML = timeline(choice);
     root.querySelector("[role=status]").textContent =
       choice === "Cancel"
@@ -135,11 +144,13 @@ export function bookingStudy(root) {
         : choice === "Approve"
           ? "Each assistant booked the same slot once. Only Minimal kept the project and limit local. Expand a record to compare."
           : "The early assistant has already checked the price and slot. The other two have only a local draft.";
+
     root.querySelector(".logs").innerHTML = data.runs
       .filter((r) => r.decision === (choice || "Cancel"))
       .map(log)
       .join("");
   }
+
   buttons.forEach(
     (b) => (b.onclick = () => show(b.textContent === "Reset" ? null : b.textContent)),
   );
