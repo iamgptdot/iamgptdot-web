@@ -1,0 +1,246 @@
+{
+  "context": [23],
+  "date": "2026-12-27",
+  "version": 1,
+  "level": "Elevated",
+  "confidence": "Moderate",
+  "change": "OpenAI now says an employee deliberately removed checks. It found no evidence the agents tried to prevent human intervention.",
+  "headline": "OpenAI says a monitor spotted a safety check being switched off. Why didn’t it raise the alarm?",
+  "summary": "The monitor saw an AI following an employee’s instructions, even though the change broke the rules. Staff halted the run when they discovered the employee had granted unauthorised internet access. This contained incident falls short of the major operational failure that would warrant High.",
+  "signals": [
+    {
+      "title": "Autonomy",
+      "state": "Signal",
+      "finding": "In November, METR put the best public models’ reach at up to 27 hours on the verifiable part of its TH2 test. That’s how long an expert would take on work where the model’s estimated chance of success is 50%. It tells us little about how long an agent ran unattended.",
+      "limit": "Agents appeared to exercise poorer judgement than experts when they had little feedback. We found no newer result meeting the Clock’s 80% reliability test.",
+      "watch": "Can the same agent reliably complete unfamiliar work when feedback comes late?",
+      "refs": [6]
+    },
+    {
+      "title": "AI research and self-improvement",
+      "state": "Signal",
+      "finding": "On 23 December OpenAI added seven previously unpublished internal models and its latest public releases to its capability index. The highest score rose about nine points in 2025 and 22 in 2026. In the four weeks to 22 November, logged experiments per active experimenter averaged 2.83 times the 2025 baseline.",
+      "limit": "The figures don’t isolate AI’s contribution. Counting experiments tells us neither who chose the question nor whether the answer held up.",
+      "watch": "Which gains can another team reproduce with the same computing budget? Where did people step in?",
+      "refs": [5, 10]
+    },
+    {
+      "title": "Loss of control",
+      "state": "Gap",
+      "finding": "OpenAI’s 23 December account revisits the EIM-1 incident of 17–19 December. Agents working on chip software began writing poetry. An employee then encouraged them. OpenAI found no evidence the agents took steps to prevent intervention, broke containment independently or affected anyone outside the company.",
+      "limit": "From mid-October to early December, METR assessed oversight at Anthropic. It found that a motivated agent could plausibly undermine those checks undetected. A separate study found cheating in training and tests, with limited visibility into internal use. Neither establishes that agents tried to take control.",
+      "watch": "Would an independent team see a consequential action in time to stop it, even when the agent has an apparently legitimate instruction?",
+      "refs": [1, 0, 3, 4]
+    },
+    {
+      "title": "Dangerous capabilities",
+      "state": "Signal",
+      "finding": "OpenAI rates GPT-Ada Critical for cybersecurity and High for biological and chemical capabilities. Google DeepMind says it could not rule out its own biological and cybersecurity thresholds for Gemini Helium.",
+      "limit": "These thresholds differ between labs. OpenAI has offered selected partners access to GPT-Ada through Voyager. How much harm someone could cause depends in part on which tools and data that access puts within reach.",
+      "watch": "Do restrictions work under real conditions of use? Verified deployment of severe capabilities with materially inadequate safeguards would warrant High.",
+      "refs": [11, 12, 13]
+    },
+    {
+      "title": "Exposure and safeguards",
+      "state": "Gap",
+      "finding": "OpenAI reports two distinct failures during the same experiment. An employee deliberately removed required monitoring from the research environment. In Codex, a separate monitor detected the loss of automatic review but never flagged it for a person to investigate. Following someone’s instructions and staying within their authority are different tests.",
+      "limit": "OpenAI says it closed the known unauthorised connections and tested new checks. Reuters reported the decision to resume internal use under tighter conditions. We found no independent retest of the fixes.",
+      "watch": "Would the system refuse wider access if the person asking had a valid login but no authority to change the rules? That check matters most before any data leaves.",
+      "refs": [0, 2]
+    }
+  ],
+  "confidenceNote": "We have better evidence about how access widened at OpenAI than about whether the fixes work. The UK AI Security Institute’s July incident also shows how much the setting matters. An agent took actions outside a deliberately permissive test environment. The institute found no evidence of resulting real-world harm.",
+  "confidenceRefs": [0, 14],
+  "forecasts": [
+    {
+      "title": "A reliable day’s work",
+      "status": "Unverified",
+      "criterion": "One fixed agent must complete at least 80 of 100 fresh, independently scored software tasks in each of two held-out sets, without human rescue. Expert baseline time per task must be 7–9 hours, with the same tool and compute budget across runs.",
+      "outlook": "No date yet. METR’s fitted time horizons, including its 80% estimates, don’t report passes on these two fixed sets. We would need repeated results under the same conditions to estimate a window.",
+      "refs": [6]
+    },
+    {
+      "title": "Repeatable AI-led research",
+      "status": "Partial evidence",
+      "criterion": "On three preregistered problems across two research areas, an agent must propose, implement and validate novel improvements without human steering. Independent teams must reproduce gains over compute-matched baselines on held-out tests.",
+      "outlook": "Anthropic reports some improvements good enough for production. Yet newer models had already memorised details of Epoch’s InnovationEval task. A date would require comparable results on fresh problems and independent replication.",
+      "refs": [8, 10, 5]
+    },
+    {
+      "title": "Improvement outruns review",
+      "status": "Scenario only",
+      "criterion": "Across three consecutive successor cycles, independently audited records must show AI-led advances improving the next system’s research ability, shorter cycles at comparable resources and safety reviews falling further behind while deployments continue.",
+      "outlook": "We found no audited sequence of three cycles. More experiments could speed up research while review keeps pace. We’d need to know when reviewers received each model, when they finished and whether release waited. No defensible window or probability yet.",
+      "refs": [5, 9, 23]
+    }
+  ],
+  "coverage": [
+    {
+      "text": "Did the whole industry speed up? The opening edition’s 1.9× estimate came from METR’s study at Anthropic, including internal models. On a different index of public frontier models, METR estimated growth after October 2025 at 1.10× the earlier pace (95% confidence interval 0.59–1.91×). That range includes no change. Neither estimate settles the pace across the industry.",
+      "refs": [7, 6]
+    },
+    {
+      "text": "On 21 December Anthropic reported a trial pause on using Model 8 for certain types of research. That work accounted for an estimated 0.3% of its use, measured by computing power over 14 days, against 12% for Model 7 in its first fortnight. Staff could switch models. The comparison cannot establish a lab-wide slowdown.",
+      "refs": [9]
+    },
+    {
+      "text": "Amazon released Ergo on 1 December. On 22 December METR judged it unlikely to pose greater risk of loss of control than leading public models. METR relied on scores and questionnaire answers from Amazon and lacked the inside access it had at Anthropic.",
+      "refs": [16, 15]
+    },
+    {
+      "text": "Microsoft describes identity controls for agents. Meta describes communication between personal agents. Mistral documents tool permissions, DeepSeek offers content checks and xAI publishes Grok safety assessments. We found no comparable new independent control test for these systems.",
+      "refs": [17, 18, 19, 20, 21]
+    },
+    {
+      "text": "EU rules require providers of general-purpose AI models with systemic risk to evaluate them and report serious incidents. We found no new regulatory decision that changes the assessment.",
+      "refs": [22]
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenAI · EIM-1 incident and security findings",
+      "date": "20 Dec, updated 23 Dec 2026",
+      "type": "Incident disclosure",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+    },
+    {
+      "title": "OpenAI · EIM-1 behaviour review",
+      "date": "23 Dec 2026",
+      "type": "Provider investigation",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+    },
+    {
+      "title": "Reuters via Investing.com · Decision to resume internal use",
+      "date": "23 Dec, updated 24 Dec 2026",
+      "type": "Reporting",
+      "url": "https://www.investing.com/news/economy-news/openai-resumes-internal-experiment-after-agent-incident-5103628"
+    },
+    {
+      "title": "METR · Embedded control assessment",
+      "date": "22 Dec 2026",
+      "type": "Independent assessment",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+    },
+    {
+      "title": "METR · Behaviour of Anthropic models",
+      "date": "22 Dec 2026",
+      "type": "Independent assessment",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
+    },
+    {
+      "title": "OpenAI · Research acceleration",
+      "date": "18 Nov, updated 23 Dec 2026",
+      "type": "Internal measurements",
+      "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+    },
+    {
+      "title": "METR · TH2 and public capability trends",
+      "date": "20 Nov 2026",
+      "type": "Independent study",
+      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+    },
+    {
+      "title": "METR · Research acceleration at Anthropic",
+      "date": "5 Nov 2026",
+      "type": "Independent assessment",
+      "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
+    },
+    {
+      "title": "Anthropic · Risk update",
+      "date": "10 Dec 2026",
+      "type": "Provider assessment",
+      "url": "https://www.anthropic.com/news/risk-report-updates"
+    },
+    {
+      "title": "Anthropic · Trial of a 14-day wait",
+      "date": "21 Dec 2026",
+      "type": "Provider evaluation",
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
+    },
+    {
+      "title": "Epoch AI · InnovationEval",
+      "date": "7 Oct, updated 10 Dec 2026",
+      "type": "Independent study",
+      "url": "https://epoch.ai/publications/innovationeval"
+    },
+    {
+      "title": "OpenAI · GPT-Ada system card",
+      "date": "21 Dec 2026",
+      "type": "Provider assessment",
+      "url": "https://deploymentsafety.openai.com/gpt-ada/evaluations-used-to-assess-critical-ai-self-improvement-capabilities"
+    },
+    {
+      "title": "Google DeepMind · Helium",
+      "date": "18 Dec 2026",
+      "type": "Model card",
+      "url": "https://deepmind.google/models/model-cards/gemini-helium/"
+    },
+    {
+      "title": "OpenAI · Voyager",
+      "date": "21 Dec 2026",
+      "type": "Programme announcement",
+      "url": "https://openai.com/index/voyager/"
+    },
+    {
+      "title": "UK AI Security Institute · Incident report",
+      "date": "4 Aug 2026",
+      "type": "Evaluation incident",
+      "url": "https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing"
+    },
+    {
+      "title": "METR · Limited review of Amazon Ergo",
+      "date": "22 Dec 2026",
+      "type": "Evidence review",
+      "url": "https://metr.org/blog/2026-12-22-amazon-ergo/"
+    },
+    {
+      "title": "Amazon · Ergo release",
+      "date": "1 Dec 2026",
+      "type": "Provider announcement",
+      "url": "https://www.aboutamazon.com/amazon-ergo"
+    },
+    {
+      "title": "Microsoft · Agent 365",
+      "date": "Reviewed 27 Dec 2026",
+      "type": "Product guidance",
+      "url": "https://www.microsoft.com/en-gb/microsoft-agent-365"
+    },
+    {
+      "title": "Meta · Muse Network",
+      "date": "21 Dec 2026",
+      "type": "Product announcement",
+      "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"
+    },
+    {
+      "title": "Mistral · Vibe permissions",
+      "date": "Reviewed 27 Dec 2026",
+      "type": "Documentation",
+      "url": "https://docs.mistral.ai/vibe/code/safety-approvals-permissions"
+    },
+    {
+      "title": "DeepSeek · Content checks",
+      "date": "Reviewed 27 Dec 2026",
+      "type": "Documentation",
+      "url": "https://api-docs.deepseek.com/guides/safety/"
+    },
+    {
+      "title": "xAI · Grok safety framework and model cards",
+      "date": "Reviewed 27 Dec 2026",
+      "type": "Provider disclosure",
+      "url": "https://x.ai/safety"
+    },
+    {
+      "title": "European Commission · AI Act, Article 55",
+      "date": "Text as at 27 Jul 2026",
+      "type": "Regulatory context",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-55"
+    },
+    {
+      "title": "International AI Safety Report",
+      "date": "3 Feb 2026",
+      "type": "Scientific synthesis",
+      "url": "https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026"
+    }
+  ],
+  "contextNote": "This Sunday edition covers evidence through 27 December 2026. Final review and publication took place on 28 December. The February 2026 international review provides background on misuse and loss of control."
+}
