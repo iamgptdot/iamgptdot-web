@@ -254,7 +254,7 @@ export function showClock(main, key) {
           ? `<p><a download="review-${e.date}-v${note.revision}.json" ` +
             `href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(note, null, 2))}">` +
             "Download the separate editorial supplement (JSON)</a></p>" +
-            `<p><a href="https://github.com/iamgptdot/iamgptdot-web/blob/main/clock/editions/${e.date}.json">` +
+            `<p><a href="https://github.com/iamgptdot/iamgptdot.github.io/blob/main/clock/editions/${e.date}.json">` +
             "Original assessment and forecasts</a></p>"
           : ""
       }

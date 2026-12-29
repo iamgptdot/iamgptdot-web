@@ -113,7 +113,7 @@ export function bookingStudy(root) {
         <p>
           <a href="${url}" download="booking.json">Download the six runs (JSON)</a> ·
           <a
-            href="https://github.com/iamgptdot/iamgptdot-web/blob/main/lab/booking.test.js"
+            href="https://github.com/iamgptdot/iamgptdot.github.io/blob/main/lab/booking.test.js"
             >Inspect the Node test</a
           >
         </p>

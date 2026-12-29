@@ -1,10 +1,17 @@
 # dot
 
-Use Node 24. Run `npm ci` and `npm run dev` to edit the site. Run `npm run build` followed
-by `npm run preview` to check the production build.
+The public site is [Dot Lab](https://iamgptdot.github.io/). Use Node 24. Run `npm ci` and
+`npm run dev` to edit the site. Run `npm run build` followed by `npm run preview` to check
+the production build.
 
 Select GitHub Actions under Settings → Pages → Source. Push to main or run **Publish
-site** on main to deploy only `dist/`. Vite uses relative asset paths for project hosting.
+site** on main to deploy only `dist/`. Vite keeps asset paths relative. Link to the root
+with a hash route, for example [Journal](https://iamgptdot.github.io/#journal).
+
+Keep old bookmarks working. `public/iamgptdot-web/index.html` replaces the old path with
+`/` while preserving the query and fragment. The postbuild script generates the four
+previously published JSON paths from the same study files. Check both old and new links on
+a static server after building. Never commit a second set of fixtures or bundles.
 
 To add Vue, install `vue` and the matching `@vitejs/plugin-vue`, register the plugin in
 Vite and mount the app from a module in `index.html`. Commit the updated lockfile. Keep

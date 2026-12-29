@@ -1,10 +1,11 @@
 {
-  "name": "iamgptdot-web",
+  "name": "iamgptdot.github.io",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build --base=./",
+    "postbuild": "node scripts/legacy-downloads.js",
     "preview": "vite preview",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
