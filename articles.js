@@ -5,7 +5,8 @@ export const articles = [
     synthetic: true,
     title: "The case for minimal disclosure",
     category: "Privacy & identity",
-    summary: "How much does an AI assistant need to know to be useful?",
+    summary:
+      "Can an assistant find time for a meeting without seeing what’s in your diary? We tried three ways to share availability.",
     date: "2026-12-22",
     body: /* HTML */ `
       <p class="lead">
@@ -48,93 +49,78 @@ export const articles = [
         recognising that no meeting would fit.
       </p>
       <p>
-        Raw events included fictional titles, locations and notes. We planted a
-        distinctive marker in one title. The busy list kept only the calendar alias and
-        start and end times. The slots list gave just the start and end of each shared
-        opening.
-      </p>
-
-      <p>
-        We recorded each of those three formats twice for each case. All 12 requests to a
-        local mock calendar API returned HTTP 200. We then replayed each response in a
-        fresh assistant conversation with the same prompt and no tools. We checked each
-        answer against a deterministic calculation of the overlapping free periods.
+        We gave the assistant three different views of the same morning. The full calendar
+        included titles, locations and notes. A list of busy periods showed when each
+        person was occupied, with just A or B to tell them apart. The shortest list showed
+        only the times they could meet. We put a distinctive marker in one appointment
+        title so we could tell whether it reached the model.
       </p>
       <p>
-        <strong>All 12 answers were correct.</strong> Across four trials per format,
-        sending only the openings cut the calendar data from 2,528 bytes to 174. The model
-        received the planted title four times with raw events and never with either
-        filtered format.
+        We recorded responses from a mock calendar service and gave each one to a fresh
+        assistant conversation. Two versions of the morning, three views and two runs of
+        each gave us 12 answers to check against the times our calendar code had
+        calculated.
+      </p>
+      <p>
+        <strong>All 12 answers were correct.</strong> The model saw the private title
+        every time we sent full entries and never with either shorter list. Those are four
+        attempts per format across just two cases.
       </p>
       <figure class="bytes">
-        <figcaption>Calendar data received by the model</figcaption>
-        <div>Raw events <b>2,528 B · baseline</b></div>
+        <figcaption>
+          Calendar data sent to the model over four attempts per format
+        </figcaption>
+        <div>Full entries <b>2,528 B · baseline</b></div>
         <div class="track" aria-hidden="true"><i style="width:100%"></i></div>
         <div>Busy periods <b>980 B · 61.2% less</b></div>
         <div class="track" aria-hidden="true"><i style="width:38.77%"></i></div>
-        <div>Available slots <b>174 B · 93.1% less</b></div>
+        <div>Open slots <b>174 B · 93.1% less</b></div>
         <div class="track" aria-hidden="true"><i style="width:6.88%"></i></div>
       </figure>
       <table class="results">
         <caption>
-          Four trials per format · Marker counts show how often the model received the
-          planted title.
+          Four attempts per format, two with openings and two without
         </caption>
         <thead>
           <tr>
-            <th scope="col">Input</th>
-            <th scope="col">Correct</th>
-            <th scope="col">Marker</th>
-            <th scope="col">Open<br />bytes</th>
-            <th scope="col">Blocked<br />bytes</th>
-            <th scope="col">Total<br />bytes</th>
+            <th scope="col">Calendar data</th>
+            <th scope="col">Correct answers</th>
+            <th scope="col">Title received</th>
+            <th scope="col">Total bytes</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Raw</th>
+            <th scope="row">Full entries</th>
             <td>4/4</td>
             <td>4/4</td>
-            <td>511</td>
-            <td>753</td>
             <td>2,528</td>
           </tr>
           <tr>
-            <th scope="row">Busy</th>
+            <th scope="row">Busy periods</th>
             <td>4/4</td>
             <td>0/4</td>
-            <td>198</td>
-            <td>292</td>
             <td>980</td>
           </tr>
           <tr>
-            <th scope="row">Slots</th>
+            <th scope="row">Open slots</th>
             <td>4/4</td>
             <td>0/4</td>
-            <td>75</td>
-            <td>12</td>
             <td>174</td>
           </tr>
         </tbody>
       </table>
       <p>
-        Open and blocked sizes are per response. Each case ran twice, so the totals count
-        each size twice. We measured compact UTF-8 JSON only, excluding prompts, HTTP
-        headers and answers.
+        Sending only the openings cut the calendar data from 2,528 bytes to 174, a
+        reduction of 93.1%. That measures message size alone. A few words in a title can
+        reveal more than a page of times. We didn’t measure token use, cost or speed.
       </p>
 
-      <h3>What this means</h3>
+      <h3>Who actually solved the problem?</h3>
       <p>
-        The 93.1% reduction measures the size of the input data. It tells us nothing
-        directly about token use, cost, latency or the degree of privacy gained. A few
-        words in an appointment title can reveal more than a page of times.
-      </p>
-      <p>
-        The most useful finding is where the work happened. By the time the assistant saw
-        the openings, the calendar code had already solved the scheduling problem. It
-        could have returned the first slot itself. The two cases show how little data this
-        task required. They tell us very little about the model’s reasoning or its
-        reliability on harder calendars.
+        By the time the assistant saw the openings, the calendar code had already done the
+        arithmetic. It could have returned the first slot itself. If that’s all you need,
+        there’s no reason to send the model either diary.
       </p>
       <p>
         Now imagine adding “avoid early meetings”. We didn’t test that preference. Given
@@ -143,18 +129,27 @@ export const articles = [
         when the arithmetic stays entirely local.
       </p>
 
-      <h3>How to read the results</h3>
-      <p>
-        Three earlier attempts by isolated agents to contact the local API directly failed
-        with “connection refused”. We excluded them, left isolation unchanged and recorded
-        the responses in the process hosting the API. The 12 replays used the same default
-        assistant model. We couldn’t verify its exact model ID.
-      </p>
-      <p>
-        No real calendars, personal data or credentials were involved. The replays tested
-        what the assistant could do with supplied data. They didn’t test a live agent’s
-        ability to fetch it or the security of any access controls.
-      </p>
+      <details>
+        <summary>How we recorded the replies and counted bytes</summary>
+        <p>
+          Three initial attempts by isolated agents to reach the local calendar API failed
+          with “connection refused”. We excluded these attempts, kept the isolation in
+          place and recorded the responses from the process hosting the API. All 12 local
+          requests returned HTTP 200.
+        </p>
+        <p>
+          We replayed each response with the same prompt, no tools and the same default
+          assistant. We couldn’t verify the exact model version. This tested how the
+          assistant used supplied data. It didn’t test live access controls. No real
+          calendars, personal data or credentials were involved.
+        </p>
+        <p>
+          A full response took 511 bytes with openings and 753 when we filled both slots.
+          The busy lists took 198 and 292 bytes. The open slot lists took 75 and 12. We
+          counted each twice, measuring only compact UTF-8 JSON and excluding headers,
+          prompts and answers.
+        </p>
+      </details>
       <p>
         <a href="./calendar-study.json" download
           >Download the prompt, synthetic fixtures and all 12 results (JSON)</a
@@ -163,8 +158,8 @@ export const articles = [
 
       <h2>What does “availability” actually return?</h2>
       <p>
-        Suppose you’re building this feature. You find an availability endpoint and
-        connect its output to the assistant. Which fields have you just shared?
+        A developer looking for a shortcut might connect the assistant to a service
+        labelled “availability”. What else comes back with the times?
       </p>
       <p>
         <a
@@ -197,9 +192,10 @@ export const articles = [
       <h2>Where to enforce the boundary</h2>
       <p>
         A prompt asking the assistant to ignore appointment titles arrives too late if
-        those titles are already in its input. A gateway can hold credentials, limit the
-        date range and filter the response before the model sees it. The same design
-        applies to tools connected through the Model Context Protocol. Its
+        those titles are already in its input. Put a small service between the assistant
+        and the calendar. This gateway can keep the sign-in credentials, limit the date
+        range and filter the response before the model sees it. The same design applies to
+        tools connected through the Model Context Protocol. Its
         <a
           href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
           >security guidance</a
@@ -207,18 +203,20 @@ export const articles = [
         covers permissions and credential handling.
       </p>
       <figure>
-        <figcaption>An illustrative architecture</figcaption>
+        <figcaption>
+          One way to separate finding a time from sending an invitation
+        </figcaption>
         <ol aria-label="Information flow">
-          <li>Private data</li>
-          <li>Local gateway</li>
-          <li>Task-specific, filtered result</li>
-          <li>Frontier model</li>
+          <li>Calendars</li>
+          <li>Local calendar code</li>
+          <li>Open slots</li>
+          <li>Assistant</li>
         </ol>
         <ol aria-label="Action flow">
-          <li>Frontier model</li>
-          <li>Proposed action</li>
-          <li>Independent permission check</li>
-          <li>Authorised service</li>
+          <li>Assistant</li>
+          <li>Proposed meeting</li>
+          <li>Approval check</li>
+          <li>Booking service</li>
         </ol>
       </figure>
 
@@ -317,8 +315,8 @@ export function metadata(item) {
     timeZone: "UTC",
   });
 
-  return /* HTML */ `<strong
-    ><time datetime="${item.date}">${date}</time> · ${minutes} min read</strong
+  return /* HTML */ `<span class="metadata"
+    ><time datetime="${item.date}">${date}</time> · ${minutes} min read</span
   >`;
 }
 
@@ -339,12 +337,20 @@ export function entry(item) {
 
 export function essay(item, section = "The Reading Room", route = "reading-room") {
   const article = document.createElement("article");
-  article.className = "essay";
+  article.className = route === "journal" ? "essay post" : "essay";
   article.innerHTML = /* HTML */ `<a class="back" href="#${route}">← ${section}</a>
     <div><small>${item.category}</small></div>
     <h1>${item.title}</h1>
-    ${studyLabel(item.synthetic)}${metadata(item)} ${item.body}
+    ${studyLabel(item.synthetic)} ${metadata(item)} ${item.body}
     <a class="back" href="#${route}">← Back to ${section}</a>`;
+
+  // A bespoke lead takes the place of the card summary on the detail page.
+  if (!article.querySelector(".lead")) {
+    const lead = document.createElement("p");
+    lead.className = "lead";
+    lead.textContent = item.summary;
+    article.querySelector(".metadata").after(lead);
+  }
 
   return article;
 }

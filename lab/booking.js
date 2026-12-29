@@ -12,7 +12,7 @@ function timeline(choice, preview = false) {
   const records = data.runs.filter((r) => r.decision === (choice || "Cancel"));
 
   return `<div class="tracks">
- <div class="rail"><b>Assistant</b><b>Before</b><b>After</b></div>
+ <div class="rail"><b>Design</b><b>Before</b><b>After</b></div>
  ${records
    .map(({ mode, receipts }) => {
      const stops = (phase) =>
@@ -54,8 +54,9 @@ function log(row) {
 
 export function bookingStudy(root) {
   root.innerHTML = /* HTML */ ` <p class="prompt">
-      <strong>Try Cancel first.</strong> Read each row from left to right. Dots show
-      requests received by mock services. The orange line marks your decision.
+      <strong>Try Cancel first.</strong> Look to the left of the decision line. Rates
+      checks the price and Diary checks the slot. Open a record below to see what each
+      service received.
     </p>
     <div class="ticket">
       <div>
@@ -71,23 +72,24 @@ export function bookingStudy(root) {
     <section class="prose">
       <h2>What does the button control?</h2>
       <p>
-        With the early assistant, Cancel stops only the reservation. With the other two,
-        it also keeps the rehearsal plans on your device. The trade-off is that you’re
-        approving a tentative slot. The studio could turn out to be busy.
+        Early checks the price and the slot before you decide. Cancel can still stop the
+        reservation, but it can’t take those enquiries back. Gated and Minimal wait for
+        permission to make either enquiry. That means you’re approving a tentative plan.
+        The studio could turn out to be busy.
       </p>
       <p>
-        Once you approve, the contents of each request matter. The gated assistant sends
-        the whole brief twice. The minimal assistant asks Rates for the studio’s price and
-        Diary for the studio and slot. All three compare the price with the £50 limit
-        locally. Neither service needs to know what you’re rehearsing.
+        Approve the plan and the difference between the two becomes clear. Gated sends the
+        whole brief to both services. Minimal sends just the studio name to Rates and the
+        name and time to Diary. All three designs compare the £40 price with the £50 limit
+        locally. Neither service needs your budget or the name of the show.
       </p>
       <h2>What does waiting cost?</h2>
       <p>
-        Imagine each request takes 200 ms. With the two checks already complete, approval
-        leaves just the booking call (200 ms). Waiting adds two sequential checks (600 ms
-        total), or one round trip if the checks run together (400 ms total). These are
-        illustrative delays. Early checks take time too, can go stale and may be wasted if
-        you cancel.
+        For illustration, suppose each request takes 200 ms. With the two checks already
+        complete, approval leaves just the booking call (200 ms). Waiting adds two
+        sequential checks (600 ms total), or one round trip if the checks run together
+        (400 ms total). We didn’t time real services. Early checks take time too, can go
+        stale and may be wasted if you cancel.
       </p>
       <p>
         A useful approval screen would name the recipients and fields before the first
@@ -104,9 +106,9 @@ export function bookingStudy(root) {
           case, excluding network metadata.
         </p>
         <p>
-          The browser replays the records. No live model, real booking system or provider
-          was tested. Receipt shows what reached a service in this fixture. It tells us
-          nothing about how long a provider keeps data. The animation conveys order only.
+          Your browser replays those records without sending any requests. The animation
+          shows order only. A receipt tells us what arrived, not how long a provider might
+          keep it.
         </p>
         <p>
           <a href="${url}" download="booking.json">Download the six runs (JSON)</a> ·
@@ -140,10 +142,10 @@ export function bookingStudy(root) {
     root.querySelector(".trace").innerHTML = timeline(choice);
     root.querySelector("[role=status]").textContent =
       choice === "Cancel"
-        ? "No bookings. Rates and Diary already received the early assistant’s full brief. Open a record below, then try Approve."
+        ? "No bookings in any of the three runs. Only Early sent the brief to Rates and Diary. Try Approve to compare the same three designs."
         : choice === "Approve"
-          ? "Each assistant booked the same slot once. Only Minimal kept the project and limit local. Expand a record to compare."
-          : "The early assistant has already checked the price and slot. The other two have only a local draft.";
+          ? "All three booked the same slot once. Only Minimal kept the project and budget private. Compare the fields in each record."
+          : "Early has already contacted two services. The other designs have only a draft on this device.";
 
     root.querySelector(".logs").innerHTML = data.runs
       .filter((r) => r.decision === (choice || "Cancel"))

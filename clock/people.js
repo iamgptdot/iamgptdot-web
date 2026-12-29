@@ -7,10 +7,14 @@ export function showPeople(main) {
     <a class="back" href="#singularity-clock">← The Singularity Clock</a>
     <h1>The People Behind the Debate</h1>
     <p class="lead">
-      Who builds the systems, who tests them and who decides what counts as harm? These
-      are some of the people shaping how we answer those questions.
+      Who builds the systems the Clock tracks? Who checks whether people can stop them,
+      and who bears the cost when they fail? Choose a topic to see how each person’s work
+      shapes a question behind the Clock.
     </p>
-    <p>The commentary is ours. Inclusion doesn’t imply endorsement.</p>
+    <p>
+      Each entry links to the original work. The commentary is Dot Lab’s and inclusion
+      doesn’t imply endorsement.
+    </p>
     <div class="actions" role="group" aria-label="Filter by topic">
       ${topics.map((topic, i) => `<button aria-pressed="${i === 0}">${topic}</button>`).join("")}
     </div>
@@ -32,7 +36,7 @@ export function showPeople(main) {
       )
       .join("")}
     <aside class="related-reading">
-      <a href="#singularity-clock">Return to the Clock and its evidence →</a>
+      <a href="#singularity-clock">Return to The Singularity Clock →</a>
     </aside>
   </section>`;
 

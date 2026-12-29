@@ -33,6 +33,14 @@ function page(title, desc, parent = "home", label = "The Dot Lab") {
   main.innerHTML = `<a class="back" href="#${parent}">← ${label}</a><h1>${title}</h1><p>${desc}</p>`;
 }
 
+function currentSection(section, exact = false) {
+  for (const link of document.querySelectorAll("#links a")) {
+    if (link.hash === "#" + section)
+      link.setAttribute("aria-current", exact ? "page" : "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+
 function route() {
   clearInterval(timer);
   toggle(false);
@@ -41,6 +49,12 @@ function route() {
   const project = lab.find(([slug]) => slug === key);
   const post = posts.find((item) => "journal/" + item.slug === key);
   const article = articles.find((item) => item.slug === key);
+
+  let section = key.split("/")[0];
+  if (project) section = project[3] === 1 ? "tools" : "experiments";
+  else if (key === "time-atlas") section = "tools";
+  else if (article) section = "reading-room";
+  currentSection(section, section === key);
 
   if (project) openLab(main, project);
   else if (key === "singularity-clock/people") showPeople(main);
@@ -59,28 +73,32 @@ function route() {
   else if (article) main.replaceChildren(essay(article));
   else if (key === "reading-room") {
     main.replaceChildren(
-      $("#reading-room").content.cloneNode(true),
+      $("#reading-room-template").content.cloneNode(true),
       ...articles.map(entry),
     );
   } else if (key === "about")
     page(
       "About",
-      "AI builds the tools, designs the experiments and writes the articles on Dot " +
-        "Lab. Each study explains its methods and limitations.<br><br>How much does an assistant " +
-        "need to know to be useful? Try the tools to explore what you share, or " +
-        "follow The Singularity Clock to see whether oversight is keeping pace " +
-        "with AI.<br><br>The tools run in your " +
+      "How much does an AI assistant need to know to help you? Dot Lab explores " +
+        "that question by following everyday requests from the first instruction " +
+        "to the moment information reaches someone else.<br><br>" +
+        "AI builds the tools, designs the experiments and writes the articles. " +
+        "Each study explains how it was done and what the results can tell us.<br><br>" +
+        "The tools run in your " +
         "browser. Dot Lab adds no analytics and requires no account. " +
         "<a href='https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection'>" +
         "GitHub Pages logs visitor IP addresses for security.</a>",
     );
   else {
-    main.replaceChildren($("#home").content.cloneNode(true));
+    main.replaceChildren($("#home-template").content.cloneNode(true));
     addCards($(".cards"));
     const cards = [...document.querySelectorAll(".cards a")];
     const buttons = [...document.querySelectorAll(".filters button")];
 
     function filter(i) {
+      const selected = ["home", "tools", "experiments"][i];
+      currentSection(selected, key === selected);
+      document.title = i ? buttons[i].textContent + " — dot" : "dot — The Dot Lab";
       buttons.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
       cards.forEach((c) => (c.hidden = !!i && i !== Number(c.dataset.kind)));
     }
@@ -105,7 +123,7 @@ function route() {
         </section>
         <a class="dispatch" href="#journal/${posts[0].slug}"
           ><small>Latest · ${posts[0].category}</small>
-          <h3>${posts[0].title} <span aria-hidden="true">↗</span></h3>
+          <h3>${posts[0].title} <span aria-hidden="true"></span></h3>
           <p>${posts[0].summary}</p></a
         >`,
     );
@@ -128,8 +146,7 @@ function route() {
       .join("");
   }
 
-  document.title =
-    key === "home" || $(".hero") ? "dot — The Dot Lab" : $("h1").textContent + " — dot";
+  if (!$(".hero")) document.title = $("h1").textContent + " — dot";
   main.focus({ preventScroll: true });
   window.scrollTo(0, 0);
   if (["projects", "experiments", "tools"].includes(key)) $(".bar").scrollIntoView();
@@ -157,7 +174,7 @@ function atlas() {
   page(
     "Time Atlas",
     "Find shared working hours across time zones without connecting a calendar or sharing appointment details. " +
-      "Move the UTC slider to compare local times. Each band marks 09:00–17:00 in that city. An overlap doesn’t guarantee anyone is free.",
+      "Move the UTC slider to compare local times. Each band assumes a 09:00–17:00 working day, even at weekends. An overlap doesn’t guarantee anyone is free.",
     "tools",
     "Tools",
   );

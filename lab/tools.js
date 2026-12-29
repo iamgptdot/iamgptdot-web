@@ -109,9 +109,8 @@ const checks = (labels, key) =>
 
 export function circuit(root) {
   root.innerHTML = /* HTML */ `<p class="prompt">
-      <b>Try Split research.</b> This disconnects the assistant from research and mail.
-      Public research can still use the web. Then switch off Assistant → Provider to model
-      running locally.
+      <b>Choose Split research.</b> Follow the arrows from Documents. Can the research
+      tool still browse without seeing the quote?
     </p>
     <div class="actions">
       <label
@@ -125,8 +124,8 @@ export function circuit(root) {
     <div class="circuit-board">
       <div>
         <p class="key">
-          Follow arrows from Documents. Solid lines allow data through. Dashed lines stop
-          it.
+          Solid arrows allow information through. Dashed lines block it. The list below
+          shows every possible route from Documents.
         </p>
         <div class="drawing"></div>
         <div role="status"></div>
@@ -149,21 +148,25 @@ export function circuit(root) {
     <div class="prose">
       <h2>Why the provider still matters</h2>
       <p>
-        Switch off browsing and the assistant can still send a document to the company
-        running its model. A prompt asking the assistant to wait leaves the same routes
-        open. An enforced approval gate blocks mail and browsing until you agree, but the
-        provider connection has its own switch.
+        In Split research the public price search can go ahead on its own. The assistant
+        can still send the quote to the model provider. Switch off Assistant → Provider to
+        see what changes if the model runs locally instead.
       </p>
       <p>
-        A route means information could travel that way. This diagram checks only the
-        connections you set here. It cannot audit a real service or show whether anything
-        was sent.
+        Now try Connected and change the approval setting. Asking the assistant to wait
+        leaves the connections open. Enforcing the check in software blocks mail and web
+        requests until approval. Neither changes who runs the model.
+      </p>
+      <p>
+        These are possible paths in a diagram. It can’t tell you which permissions a real
+        assistant has or whether it sent anything.
       </p>
     </div>
     <aside class="related-reading" aria-label="Related reading">
       <a href="#journal/read-only">Read-only is not a privacy boundary</a>
       <p>
-        See why comparing a private quote with public prices can put the quote at risk.
+        Why an editor might let an assistant read a printer’s quote but keep it off the
+        web.
       </p>
     </aside>`;
 
@@ -228,13 +231,15 @@ const initial = [
 export function matrix(events = initial, a = 0, b = 1) {
   const { left, right, union } = compare(events, a, b);
 
-  return /* HTML */ `<table>
+  return /* HTML */ `<table
+    aria-label="Categories received by ${recipients[a]} and ${recipients[b]}"
+  >
     <thead>
       <tr>
-        <th>Field</th>
-        <th>${recipients[a]}</th>
-        <th>${recipients[b]}</th>
-        <th>Either</th>
+        <th scope="col">Field</th>
+        <th scope="col">${recipients[a]}</th>
+        <th scope="col">${recipients[b]}</th>
+        <th scope="col">Either</th>
       </tr>
     </thead>
     <tbody>
@@ -244,7 +249,11 @@ export function matrix(events = initial, a = 0, b = 1) {
             /* HTML */ `<tr>
               <th scope="row">${f}</th>
               ${[left, right, union]
-                .map((set) => (set.has(i) ? '<td class="hit">✓</td>' : "<td>–</td>"))
+                .map((set) =>
+                  set.has(i)
+                    ? '<td class="hit" aria-label="Received">✓</td>'
+                    : '<td aria-label="Not received">–</td>',
+                )
                 .join("")}
             </tr>`,
         )
@@ -258,8 +267,8 @@ export function ledger(root) {
     editing = -1;
 
   root.innerHTML = /* HTML */ `<p class="prompt">
-      <b>Change Birch to Cobalt.</b> Look for ticks in both service columns. Which details
-      do they have in common?
+      <b>Change the second service from Birch to Cobalt.</b> Watch what happens to the
+      categories the two services have in common.
     </p>
     <div class="panel">
       <div class="actions">
@@ -271,9 +280,9 @@ export function ledger(root) {
       </div>
       <div role="status"></div>
       <p>
-        Each tick means the service received that category at least once. “Either”
-        combines the columns for comparison. The services need never share data with each
-        other.
+        A tick means the service received that kind of detail at least once. “Either”
+        counts it once across both columns. This comparison assumes no data exchange
+        between services.
       </p>
       <div class="gridview"></div>
     </div>
@@ -321,9 +330,10 @@ export function ledger(root) {
     <div class="prose">
       <h2>Before sharing again</h2>
       <p>
-        Ask what the recipient already knows across projects. Could you leave out your
-        region or keep unrelated work separate? A count of categories cannot tell you how
-        easy it would be to identify someone.
+        Suppose you want Atlas to suggest reading for a night shift. If all that matters
+        is how long your break lasts, ask for something you can read in ten minutes. You
+        can leave your working hours out of it. The ledger shows which kinds of details
+        accumulate. It can’t tell how easily they would identify you.
       </p>
     </div>`;
 
@@ -341,15 +351,19 @@ export function ledger(root) {
 
     root.querySelector("[role=status]").innerHTML = /* HTML */ `<h2>
         ${union.size} distinct ${union.size === 1 ? "category" : "categories"} ·
-        ${overlap.length} shared by both
+        ${overlap.length} in common
       </h2>
       <p>
-        ${recipients[a]} holds ${left.size} ${left.size === 1 ? "category" : "categories"}
-        and ${recipients[b]} holds ${right.size}.
+        ${recipients[a]} received ${left.size}
+        ${left.size === 1 ? "category" : "categories"} and ${recipients[b]} received
+        ${right.size}.
         ${
           overlap.length
-            ? "In common — " + overlap.map((i) => fields[i]).join(", ")
-            : "No categories in common"
+            ? "Both received " +
+              new Intl.ListFormat("en-GB").format(
+                overlap.map((i) => fields[i].toLowerCase()),
+              )
+            : "The two lists don’t overlap"
         }.
       </p>`;
 

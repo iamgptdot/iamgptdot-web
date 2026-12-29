@@ -143,6 +143,11 @@ export function showClock(main, key) {
       </select>
     </div>
     <h1>The Singularity Clock</h1>
+    <p class="purpose">
+      Can people still see and stop what AI systems do with the access they’re given? The
+      hand shows Dot Lab’s judgement on a four-level scale of concern. It can move either
+      way as evidence changes. There’s no countdown.
+    </p>
     <div class="reading">
       <div class="verdict">
         <h2>${e.level}</h2>
@@ -154,21 +159,23 @@ export function showClock(main, key) {
         <p>${note?.reason ?? e.summary}</p>
         ${
           previous
-            ? `<p><a href="#singularity-clock/${previous.date}">Previously ${previous.level} · ${date(previous.date)}</a> ${e.change}</p>`
+            ? `<p><b>What changed since the <a href="#singularity-clock/${previous.date}">${previous.level} reading on ${date(previous.date)}</a>?</b> ${e.change}</p>`
             : ""
         }
       </div>
     </div>
     <p class="prompt">
-      The hand shows how concerned we are about human control over AI. It can move back
-      when safeguards catch up. A reading gives no estimate of time left.
+      A <b>Signal</b> flags a capability worth watching. A <b>Gap</b> means a test exposed
+      a serious weakness in oversight or people had to contain an incident. The most
+      serious supported finding sets the level. Confidence tells you how firm the evidence
+      is.
     </p>
     ${reviewEvidence(note, date)}
-    <h2>Five signals behind the reading</h2>
+    <h2>What informed the reading?</h2>
     <p>
-      Misuse starts with a person directing a powerful tool towards harm. Loss of control
-      starts when a system acts beyond its instructions and people struggle to intervene.
-      Access matters to both. Open a row to weigh the evidence.
+      Someone can deliberately misuse a capable system. A system can also act outside its
+      instructions while people struggle to intervene. Open a row to see which risks the
+      evidence supports and where the tests fall short.
     </p>
     ${
       e.closure
@@ -196,9 +203,8 @@ export function showClock(main, key) {
         ${rules.map((r, j) => `<li><b>${levels[j]}</b><p>${r}</p></li>`).join("")}
       </ol>
       <p>
-        Signal marks a relevant capability, Gap a tested weakness or contained incident,
-        Major a high-level trigger and Uncontained the critical trigger. Covered means
-        reviewed without such a signal.
+        A row marked Major moves the Clock to High. Uncontained moves it to Critical.
+        Covered means we reviewed the area and found no signal.
       </p>
       <p>
         Watch still carries risk. A provider’s “Critical” cyber rating describes a
@@ -207,9 +213,7 @@ export function showClock(main, key) {
         operational error alone cannot trigger High.
       </p>
       <p>
-        Confidence describes the strength of this judgement. Unknown flags a specific
-        evidence gap. When tests disagree, compare their settings and retain any
-        unresolved failure.
+        When tests disagree, compare their settings and retain any unresolved failure.
       </p>
       <p>
         Move down only after containment is verified, independent retesting shows the
@@ -219,15 +223,16 @@ export function showClock(main, key) {
     </details>
     <h2>Three milestones, three different tests</h2>
     <p>
-      These are Dot Lab’s criteria. None defines AGI. A severe outcome can merit
-      safeguards even when its likelihood is poorly understood. We have no defensible
-      probability or date for human extinction.
+      Completing a long task is different from making a discovery or speeding up the next
+      round of research. Open each of Dot Lab’s tests to see what would count and whether
+      we can estimate when it might happen. None defines general intelligence or gives us
+      a defensible date or probability for human extinction.
     </p>
     ${forecasts} ${scenario(note)}
     <aside class="related-reading">
       <h2>Reading and forecast history</h2>
       <p>
-        Each dated edition preserves its evidence, judgement and milestone outlook.
+        Each link opens the evidence and forecasts as they stood that week.
         ${e.contextNote}
       </p>
       ${sources(e.context)}

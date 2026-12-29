@@ -41,6 +41,10 @@ connection is genuine. Otherwise omit the piece.
   gutters. Use bold sans headings, readable prose and one clear first action. Keep results
   close to their controls. Use spacing or a fine rule to separate related reading and
   secondary navigation from results. Explain the takeaway before optional detail.
+- Read the opening without background notes. Establish who needs what, why an assistant
+  has the information, who might receive it and what could go wrong. Introduce a metric
+  after its purpose. Keep the key limitation next to the finding, with further method in a
+  labelled disclosure when it helps. Preserve natural differences between formats.
 - Use the destination’s published title for editorial links. Link inline only when it
   directly supports the point. Put other useful references in a separate related-reading
   block at the end. Remove duplicates and check each link against the destination heading.
@@ -48,13 +52,16 @@ connection is genuine. Otherwise omit the piece.
   Reuse the card, introduction and mount pattern in `lab/index.js`. Link back to the right
   filter. Keep topic-led Reading Room essays distinct from dated Journal commentary.
 - Use the shared `metadata` and `essay` renderers for articles. Show category, date and
-  reading time. Set `synthetic: true` on a study’s article or lab options to place
-  `studyLabel` directly below its title. Describe hypothetical examples and simulations in
-  context. Keep site-wide authorship on About only.
+  reading time. A `.lead` replaces the summary on detail pages. Reserve `.metadata` for
+  dates and reading time, and `strong` for emphasis. Give results tables scoped headers,
+  denominators and a useful caption. Set `synthetic: true` on a study’s article or lab
+  options to place `studyLabel` directly below its title. Describe hypothetical examples
+  and simulations in context. Keep site-wide authorship on About only.
 - Before release, critique the copy, sources, first action and interpretation. View the
   built homepage, relevant section and detail at desktop and phone widths. Try keyboard
   and touch, check focus, contrast, non-colour cues, overflow, changed states, downloads,
-  back links and reload. Revise and recheck, including existing routes.
+  back links and reload. Check reflow at 320 CSS pixels and with increased text spacing.
+  Revise specific weak spots and recheck, including existing routes.
 
 ## Formatting
 

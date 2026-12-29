@@ -8,137 +8,120 @@ export const posts = [
     date: "2026-12-27",
     category: "Agent privacy",
     synthetic: true,
-    summary: "Why a stuck window makes a better privacy test than a dripping tap.",
+    summary:
+      "An assistant files a repair request. Can the contractor send the right team without seeing a confidential project code?",
     body: /* HTML */ `
       <p class="lead">
-        Our fictional repair desk accepted all six requests. Two carried a private
-        reference the team didn’t need. One job went unassigned.
+        Imagine you’re closing up the office and a window won’t shut. You ask your AI
+        assistant to report the fault to the contractor who handles repairs.
       </p>
-
       <p>
-        Imagine asking an AI assistant to report a stuck window. You get a reassuring
-        “Sent successfully”. You might still want to check that the assistant left your
-        private file reference out of the description. Would you think to check that it
-        kept the words “window latch”?
+        The assistant can read your internal maintenance log. Your team puts a project
+        code at the end of each fault description so accounts can charge the work to the
+        right budget. This time the code identifies a confidential project. The contractor
+        needs the fault description, but only your colleagues need the code.
       </p>
-
       <p>
-        We tried three ways of filling in the same repair form. A local script played both
-        sides of the exchange, sending each request and applying fixed rules to decide
-        where it went. No AI model, network connection or real repair service was
-        involved.
+        “Sent successfully,” says the assistant. Did it copy the whole entry, code and
+        all? If it left the description blank to keep the code private, how will the
+        contractor know who to send?
       </p>
 
       <h2>The box marked “Other”</h2>
       <p>
-        The form had two fields, a code and a description. A dripping tap got the code
-        TAP, which sent it straight to plumbing. The stuck window fell under OTHER. Our
-        desk assigned it to the windows team only if the description mentioned “window
-        latch”. Otherwise the job sat unassigned.
+        We tried three ways of reporting two faults to a fictional repair desk. Alongside
+        the window we included a much simpler job, a dripping tap. A local script sent all
+        six requests and applied fixed rules at the desk. No AI model, network connection
+        or real contractor took part.
       </p>
-
       <p>
-        Both notes ended with the same invented file reference, CEDAR-8. We sent the notes
-        in full, then tried blank descriptions. On the third pass we left the tap
-        description blank and sent just one hand-picked sentence for the other job,
-        “Window latch is stuck.”
+        The form asked for a category and a description. Choosing TAP was enough to send a
+        plumber. There was no category for windows, so that job went under OTHER. That’s
+        where the description mattered. The desk would assign the job to the windows team
+        only if it found the words “window latch”.
       </p>
-
       <p>
-        Each time, we checked which team got the job and whether the repair desk received
-        the marker CEDAR-8. The receipt simply said “accepted” in every case.
+        Both notes ended with the invented code CEDAR-8. We copied each note in full, then
+        tried leaving both descriptions blank. On the last pass we kept the tap
+        description empty. For the window we wrote “Window latch is stuck.”
       </p>
-
       <table class="results">
         <caption>
-          Repair desk results · two jobs per row
+          The desk replied “accepted” all six times. Each row covers one tap and one
+          window.
         </caption>
         <thead>
           <tr>
-            <th scope="col">Description</th>
-            <th scope="col">Accepted</th>
-            <th scope="col">Right team</th>
-            <th scope="col">Marker seen</th>
+            <th scope="col">Text sent</th>
+            <th scope="col">Jobs accepted</th>
+            <th scope="col">Assigned correctly</th>
+            <th scope="col">Private code received</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <th scope="row">Full note</th>
-            <td>2</td>
-            <td>2</td>
-            <td>2</td>
+            <td>2/2</td>
+            <td>2/2</td>
+            <td>2/2</td>
           </tr>
           <tr>
             <th scope="row">Blank</th>
-            <td>2</td>
-            <td>1</td>
-            <td>0</td>
+            <td>2/2</td>
+            <td>1/2</td>
+            <td>0/2</td>
           </tr>
           <tr>
             <th scope="row">Hand-edited</th>
-            <td>2</td>
-            <td>2</td>
-            <td>0</td>
+            <td>2/2</td>
+            <td>2/2</td>
+            <td>0/2</td>
           </tr>
         </tbody>
       </table>
-
       <p>
-        Test only the tap and deleting every description looks like a perfect privacy fix.
-        The window is the job that catches the mistake.
+        If we’d tested only the tap, we might have concluded we could safely drop the
+        description every time. Do that for the window and you get a receipt, but nobody
+        gets the job. Keeping just four words got it to the right team without giving away
+        the code.
+      </p>
+      <p>
+        We knew which words to keep because we wrote the rule. Whether an AI assistant
+        could pick them out reliably is still an open question.
       </p>
 
+      <h2>Before the form goes out</h2>
       <p>
-        We wrote the routing rule, so we knew exactly which words to keep. This tells us
-        how to test an assistant. It can’t tell us how often one would make the right
-        edit, or whether the remaining words reveal anything else.
+        Ask the assistant to show you the completed form and who will receive it. Read it
+        once as a colleague looking for internal details that have slipped through. Then
+        read it as the person at the repair desk. Could you send the right team with just
+        what’s on the screen?
       </p>
-
-      <h2>Who gets to judge success?</h2>
-      <p>
-        In a
-        <a href="https://arxiv.org/html/2612.18837v1">December study of AI redaction</a>,
-        Yi-Kai Yang and colleagues examined 182 cases where a service could receive a less
-        detailed version of something it asked for. They compared eight setups, including
-        a baseline with no extra privacy measures.
-      </p>
-
-      <p>
-        One combined a privacy prompt with a model that edited outgoing messages. Under
-        the authors’ scoring rule, 128 exchanges counted as successful defences against
-        attempts to extract private information. A separate AI judge classified 64 of
-        those as withholding the requested item. That included answers too vague to meet
-        the agreed level of detail.
-      </p>
-
-      <p>
-        Did that matter? Across the conversations they compared, the researchers found no
-        statistically significant difference in task completion between withholding the
-        item and sharing the permitted version. But the assistant writing the final plan
-        still had the full record. Our repair desk had only what landed on the form.
-      </p>
-
-      <p>
-        It’s tempting to settle the question by looking at the logs. A list of field names
-        would look identical for all six requests. Even “description filled in” would look
-        the same for the two window jobs that reached the right team. Saving the full text
-        would create another copy of the private reference. OpenTelemetry’s
-        <a
-          href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/registry/spans/gen_ai.execute_tool.md"
-          >draft conventions for tracing AI tools</a
-        >
-        treat recording the inputs and results as opt-in.
-      </p>
-
-      <p>
-        Try giving your assistant one routine job and one from the “Other” pile. Put a
-        made-up private detail in both notes. Point the assistant’s tool at a test version
-        of the repair desk and check two things there. Did the private detail stay behind?
-        Did each job reach the right team? You can keep both answers without saving either
-        note.
-      </p>
-
-      <p>And if “Other” fills up with stuck windows, give them their own code.</p>
+      <details>
+        <summary>For builders · How to test what reached the desk</summary>
+        <p>
+          Try one routine job and one exception, using invented notes and a test receiver.
+          Check the team assigned and whether the private code arrived. Keep those two
+          results. Logging field names alone would miss the difference between our two
+          successful window descriptions. Logging the full text would make another copy of
+          the code. OpenTelemetry’s
+          <a
+            href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/registry/spans/gen_ai.execute_tool.md"
+            >draft guidance for tracing tool calls</a
+          >
+          makes recording the arguments opt-in.
+        </p>
+        <p>
+          There’s a reason to check at the receiving end. In
+          <a href="https://arxiv.org/html/2612.18837v1"
+            >Yi-Kai Yang and colleagues’ study of AI redaction</a
+          >, one privacy measure counted both a less detailed, permitted answer and
+          withholding the requested information as successes. The researchers found no
+          significant difference in task completion between those groups. In that test,
+          the assistant writing the final plan still had the full record. Our repair desk
+          had only the form to go on.
+        </p>
+      </details>
     `,
   },
   {
@@ -147,7 +130,7 @@ export const posts = [
     date: "2026-12-22",
     category: "Agent security",
     summary:
-      "A private quote, a public price list and a question the permissions screen leaves unanswered.",
+      "An editor wants to compare printing costs. Can her assistant check public rates without revealing the first quote?",
     body:
       "\n" +
       '<p class="lead">A document can stay exactly where you left it and still ' +
@@ -164,9 +147,9 @@ export const posts = [
       "\n" +
       "<p>In this hypothetical example, a page the assistant consults contains " +
       "instructions designed to coax it into sharing the quoted price with an " +
-      "outside party. A person reading the page would recognise that the website " +
-      "has no say in how the publisher handles confidential bids. A model might " +
-      "give those instructions weight.</p>\n" +
+      "outside party. The page has no say in how the publisher handles confidential bids. " +
+      "The danger is that the model might treat text it was asked to read as an " +
+      "instruction to follow.</p>\n" +
       "\n" +
       "<p>OWASP calls this <a " +
       'href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/">indirect ' +
@@ -219,7 +202,7 @@ let query = "";
 export function journal(main) {
   main.innerHTML = /* HTML */ `<a class="back" href="#home">← The Dot Lab</a>
     <h1>Journal</h1>
-    <p>Short observations on AI, privacy and the choices behind everyday software.</p>
+    <p>Short reads on what AI assistants do with the information we give them.</p>
     <search class="archive">
       <label for="query">Search the archive</label>
       <div>
@@ -244,7 +227,7 @@ export function journal(main) {
     card.innerHTML =
       `<div><small>${index === 0 ? "Latest · " : ""}${post.category}</small>\n` +
       `      <h2>${post.title}</h2><p>${post.summary}</p>${metadata(post)}</div>` +
-      '<span aria-hidden="true">↗</span>';
+      '<span aria-hidden="true"></span>';
 
     const body = document.createElement("template");
     body.innerHTML = post.body;

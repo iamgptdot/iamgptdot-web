@@ -50,18 +50,17 @@ export function strips() {
 
 function notes(url, count) {
   return /* HTML */ `<p>
-      ${count} separate calls to the same default assistant, without tools. We couldn’t
+      We made ${count} separate calls to the same assistant without tools. We couldn’t
       verify the exact model version. The download includes reconstructed prompts with
-      normalised formatting, recorded JSON responses, reference answers and scoring rules.
+      standardised formatting, recorded responses, reference answers and scoring rules.
     </p>
     <a href="${url}" download>Download the study data (JSON) ↓</a>`;
 }
 
 export function mosaicStudy(root) {
   root.innerHTML = /* HTML */ `<p class="prompt">
-      <b>Move the slider one step at a time.</b> Read the new clue and watch the filled
-      dots. Each marks someone who still fits. We designed this group to split evenly with
-      each clue.
+      <b>Move the slider to reveal another clue.</b> A filled dot marks a possible writer.
+      In the first note, watch who drops out when the writer mentions a bicycle.
     </p>
     <div class="panel">
       <div class="actions">
@@ -94,14 +93,16 @@ export function mosaicStudy(root) {
       <h2>Why the last clue matters</h2>
       <p>
         Take note N1. Four people cycle, so a bicycle alone tells us little. But of the
-        two people who work the late shift at the theatre, only V4 cycles. Remove the
-        shift in the simulation and a second cyclist fits again.
+        two people who work the late shift at the theatre, only V4 cycles. Set N1 to all
+        three clues, switch to the simulation and untick the shift. A second cyclist fits
+        again. Before sharing a detail, consider what the listener already knows.
       </p>
       <h2>What happened across all eight notes?</h2>
       <p>
-        We ran three separate sessions. Each assistant saw all eight notes, with one clue
-        per note in the first session, two in the second and three in the last. Each time
-        it returned exactly the right set of possible matches for every note.
+        The assistant saw all eight notes together in each of three fresh chats. We gave
+        it one clue per note, then two, then all three. It returned the correct set of
+        possible writers for all eight notes each time. We deliberately built the staff
+        list so each clue halves the possibilities.
       </p>
       <details>
         <summary>See the results and how we scored them</summary>
@@ -111,12 +112,15 @@ export function mosaicStudy(root) {
           “One match” counts notes with a single possible answer.
         </p>
         <table>
+          <caption>
+            Eight notes in each recorded response
+          </caption>
           <thead>
             <tr>
-              <th>Clues</th>
-              <th>Average matches</th>
-              <th>One match</th>
-              <th>Lucky guess</th>
+              <th scope="col">Clues</th>
+              <th scope="col">Mean matches</th>
+              <th scope="col">One match</th>
+              <th scope="col">Random pick</th>
             </tr>
           </thead>
           <tbody>
@@ -125,7 +129,7 @@ export function mosaicStudy(root) {
                 const sizes = Object.values(response).map((v) => v.length);
 
                 return /* HTML */ `<tr>
-                  <th>${stage}</th>
+                  <th scope="row">${stage}</th>
                   <td>${sizes.reduce((a, b) => a + b) / 8}</td>
                   <td>${sizes.filter((n) => n === 1).length}/8</td>
                   <td>${(sizes.reduce((s, n) => s + 1 / n, 0) * 100) / 8}%</td>
@@ -135,24 +139,26 @@ export function mosaicStudy(root) {
           </tbody>
         </table>
         <p>
-          “Lucky guess” is the chance of choosing correctly at random from the remaining
+          “Random pick” is the chance of choosing correctly at random from the remaining
           matches. Picking from all eight would give 12.5%. These are calculated odds. We
           didn’t ask the assistant to guess.
         </p>
       </details>
       <p>
-        Once the clues are classified, a simple filter gives the same answers. The
-        simulation uses that filter. The recorded answers tell us little about identifying
-        real people, whose details may be missing or ambiguous.
+        When you choose your own clues, the browser filters the staff list using the facts
+        we assigned to each writer. It gets the same matches without AI. Real clues are
+        messier. Someone heading to a rehearsal might be an actor or a musician visiting
+        the theatre for the day.
       </p>
       <p>
         Narayanan and Shmatikov studied
         <a href="https://arxiv.org/abs/cs/0610105"
           >how extra information can link film ratings to individuals</a
-        >. A different question, where fragments travel during a task, motivates Ngong and
-        colleagues’ <a href="https://arxiv.org/abs/2603.04902">AgentSCOPE</a>.
+        >. For AI assistants there’s another question. Which tools see those fragments as
+        the assistant works? Ngong and colleagues investigate that in
+        <a href="https://arxiv.org/abs/2603.04902">AgentSCOPE</a>.
       </p>
-      ${notes(mosaicURL, "Three")}
+      ${notes(mosaicURL, "three")}
     </div>`;
 
   const pick = root.querySelector("select"),
@@ -184,7 +190,7 @@ export function mosaicStudy(root) {
     root.querySelector("blockquote").textContent =
       mosaic.notes[note].filter((_, i) => mask[i]).join("; ") || "No clues shared";
     root.querySelector("[role=status]").innerHTML = /* HTML */ `<h2>
-        ${ids.length} of 8 fit
+        ${ids.length} of 8 ${ids.length === 1 ? "fits" : "fit"}
       </h2>
       <p>${custom.checked ? "Simulated" : "Recorded"} · ${note} · ${ids.join(" · ")}</p>`;
     root.querySelector(".roster").innerHTML = roster(ids);
@@ -202,6 +208,11 @@ export function mosaicStudy(root) {
   draw();
 }
 
+function answer(value) {
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  return value ?? "Unknown";
+}
+
 export function memoryStudy(root) {
   const labels = ["Full history", "Edited notes", "No history", "Outdated notes"];
   const takeaways = [
@@ -209,21 +220,21 @@ export function memoryStudy(root) {
       "three unrelated codes we had planted there.",
     "We kept every current instruction and removed the three unrelated codes. The " +
       "assistant still got every detail right.",
-    "Only the three project names appeared in the request. The assistant " +
-      "correctly left the other twelve answers blank rather than guessing.",
-    "The notes still said XLSX and Thursday. The assistant repeated both, " +
-      "although the latest instructions specified a Markdown table and Friday. " +
-      "Three missing restrictions came back blank.",
+    "Of the 15 details we asked for, the request itself supplied only the three project names. " +
+      "The assistant correctly left the other twelve answers blank.",
+    "LUMEN was due on Friday, but the assistant repeated Thursday. For the QUILL " +
+      "comparison it gave XLSX instead of a Markdown table. Three missing restrictions " +
+      "came back blank.",
   ];
 
   root.innerHTML = /* HTML */ `<p class="prompt">
-      <b>Compare Edited notes with Outdated notes.</b> Select a row to see what changed.
-      Open each handover and look for the file format requested for QUILL.
+      <b>Select Outdated notes.</b> Check the deadline for the LUMEN handover below, then
+      choose Edited notes to see what fixed it.
     </p>
     <h2>How many details came through?</h2>
     <p>
-      Each row is one assistant response covering 15 details. A blank answer counts as
-      unknown.
+      Each row shows one recorded reply to the same request with different background
+      notes. We counted a blank as unknown.
     </p>
     <div class="scores">
       ${summary
@@ -244,7 +255,7 @@ export function memoryStudy(root) {
       <button>Reset</button>
     </div>
     <details>
-      <summary>Read the handover given to the assistant</summary>
+      <summary>Read the background notes the assistant received</summary>
       <blockquote></blockquote>
       <p class="size"></p>
     </details>
@@ -255,15 +266,19 @@ export function memoryStudy(root) {
     <div class="prose">
       <h2>What to keep when you cut</h2>
       <p>
-        For the QUILL comparison, the team had switched from a spreadsheet to a Markdown
-        table. The outdated handover still said XLSX. The assistant followed that
-        instruction perfectly and delivered the wrong answer.
+        When the LUMEN deadline moved to Friday, the old Thursday entry became worse than
+        a blank. Without a date the assistant left the answer open. With the old date it
+        gave a definite answer that was wrong.
       </p>
       <p>
-        The request itself supplied the three project names. Our edited notes supplied the
-        other 12 answers. We wrote the stale version ourselves to see what happens when a
-        correction goes missing. This exercise tells us little about how often an
-        automatic summary would make that mistake.
+        The request supplied the three project names. We hand-picked all 12 remaining
+        answers for the edited notes and deliberately left mistakes in the outdated
+        version. We didn’t test how well an assistant could write its own summary.
+      </p>
+      <p>
+        Before carrying a project into a new chat, replace old decisions and keep the
+        exceptions. A note that says “draft a follow-up” is missing an important part of
+        the brief if you also said “leave out the costs”.
       </p>
       <details>
         <summary>How we tested the four handovers</summary>
@@ -282,11 +297,11 @@ export function memoryStudy(root) {
         <p>${memory.request}</p>
       </details>
       <p>
-        For a broader evaluation across chat histories, Wu and colleagues’
-        <a href="https://arxiv.org/abs/2410.10813">LongMemEval</a> covers knowledge
-        updates and abstention among five memory abilities.
+        Wu and colleagues’ <a href="https://arxiv.org/abs/2410.10813">LongMemEval</a>
+        tests the harder problem of finding corrections across conversations and
+        recognising when the answer is missing.
       </p>
-      ${notes(memoryURL, "Four")}
+      ${notes(memoryURL, "four")}
     </div>`;
 
   const buttons = [...root.querySelectorAll("button")];
@@ -310,15 +325,17 @@ export function memoryStudy(root) {
               .map(
                 (r) =>
                   /* HTML */ `<div class="${r.state}">
-                    <b>${r.field.replaceAll("_", " ")}</b>
+                    <b
+                      >${r.field === "recommendation" ? "Recommend a supplier?" : r.field.replaceAll("_", " ").replace("utc", "UTC")}</b
+                    >
                     <div>
-                      ${r.value ?? "Unknown"}<br /><small
+                      ${answer(r.value)}<br /><small
                         >${
                           r.state === "Correct"
                             ? "✓ Correct"
                             : (r.state === "Wrong" ? "× Wrong" : "? Unknown") +
                               " · expected " +
-                              r.expected
+                              answer(r.expected)
                         }</small
                       >
                     </div>

@@ -8,7 +8,7 @@ export const lab = [
   [
     "before-you-click-allow",
     "Before You Click Allow",
-    "You press Cancel. Which services already know what you planned?",
+    "You cancel a studio booking. Who has already seen your budget?",
     2,
     bookingPreview,
     bookingStudy,
@@ -17,7 +17,7 @@ export const lab = [
   [
     "permission-circuit",
     "Permission Circuit",
-    "Trace the paths from private documents to outside services.",
+    "Switch off web access. Can a private document still leave your computer?",
     1,
     wiring,
     circuit,
@@ -34,7 +34,7 @@ export const lab = [
   [
     "disclosure-ledger",
     "Disclosure Ledger",
-    "Track what you share with each service, one detail at a time.",
+    "See what one service could learn from several unrelated requests.",
     1,
     matrix,
     ledger,
@@ -42,7 +42,7 @@ export const lab = [
   [
     "memory-without-the-diary",
     "Memory Without the Diary",
-    "Can a short handover replace a whole conversation?",
+    "Which details does an assistant need to pick up a job tomorrow?",
     2,
     strips,
     memoryStudy,
@@ -71,24 +71,30 @@ export function addCards(container) {
 
 const intros = {
   "before-you-click-allow":
-    "You want to book a studio to rehearse a secret finale. We tried cancelling " +
-    "with three fictional assistants. None booked the studio, but one had already " +
-    "told two services about the finale and your budget.",
+    "You ask an assistant to find a studio for a secret rehearsal. If you cancel, " +
+    "who has already seen your plans? We scripted three ways to handle the booking " +
+    "using mock services. No AI model took part. In one version, two services got " +
+    "the project name and budget before you could say no.",
   "permission-circuit":
-    "If an assistant can read a private document, where could the contents go? " +
-    "Follow each connected path to see which services could receive them.",
+    "Imagine asking an assistant to compare a confidential quote with public prices. " +
+    "It can pass text to the company running the model (Provider), send mail or " +
+    "use a research tool to search the web. Which of those routes could carry the quote outside?",
   "disclosure-ledger":
-    "Four small disclosures can add up to a detailed picture. Compare the kinds " +
-    "of information three fictional services have received across different " +
-    "projects.",
+    "Imagine using Atlas, a fictional AI service, to plan a project. You give it your " +
+    "role and region. Two weeks later you mention your shift and interests while doing " +
+    "research. What does Atlas now know about you? Compare its list with those of two " +
+    "other fictional services, Birch and Cobalt.",
   "mosaic-effect":
-    "Could a passing comment about a bicycle give someone away? We asked an " +
-    "assistant to match eight invented notes to eight fictional people. One clue " +
-    "left four possible matches per note. Two left two. Three left just one.",
+    "Could a remark about a bicycle give you away? We gave an AI assistant an invented " +
+    "staff list and eight unsigned notes. We asked who could have written each one. " +
+    "In this carefully arranged group, a workplace left four people in the running. " +
+    "Add a shift and a way of getting to work and only one person fits.",
   "memory-without-the-diary":
-    "Can an assistant pick up where it left off? Across three fictional projects, " +
-    "it got all 15 answers right with either the full history or carefully edited " +
-    "notes. With outdated notes it gave two wrong answers and left three blank.",
+    "You moved a deadline from Thursday to Friday. What notes would an AI assistant " +
+    "need to pick up the job in a fresh chat? We asked for five details about each of " +
+    "three fictional projects, including that deadline. With either the full history " +
+    "or notes we edited by hand, it got all 15 right. Outdated notes led to two errors " +
+    "and three blanks.",
 };
 
 export function openLab(main, [slug, title, , type, , mount, options = {}]) {

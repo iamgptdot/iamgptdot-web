@@ -7,6 +7,10 @@
   letter-spacing: -0.07em;
   margin: 24px 0;
 }
+.tracker .purpose {
+  margin: 0 0 22px;
+  max-width: 76ch;
+}
 .clockline,
 .tracker summary {
   display: flex;
