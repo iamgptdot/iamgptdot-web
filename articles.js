@@ -56,10 +56,10 @@ export const articles = [
         title so we could tell whether it reached the model.
       </p>
       <p>
-        We recorded responses from a mock calendar service and gave each one to a fresh
-        assistant conversation. Two versions of the morning, three views and two runs of
-        each gave us 12 answers to check against the times our calendar code had
-        calculated.
+        We recorded the replies from a mock calendar service. In each fresh conversation
+        the assistant read a recorded reply without contacting the service itself. Two
+        versions of the morning, three views and two runs of each gave us 12 answers to
+        check against the times our calendar code had calculated.
       </p>
       <p>
         <strong>All 12 answers were correct.</strong> The model saw the private title

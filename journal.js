@@ -9,22 +9,24 @@ export const posts = [
     category: "Agent privacy",
     synthetic: true,
     summary:
-      "An assistant files a repair request. Can the contractor send the right team without seeing a confidential project code?",
+      "An assistant files a repair request. Can the contractor assign the right team without seeing a confidential project code?",
     body: /* HTML */ `
       <p class="lead">
-        Imagine you’re closing up the office and a window won’t shut. You ask your AI
-        assistant to report the fault to the contractor who handles repairs.
+        Imagine you’re closing up the office and a window won’t shut. You record the fault
+        in your internal maintenance log and ask your AI assistant to report it to the
+        contractor who handles repairs.
       </p>
       <p>
-        The assistant can read your internal maintenance log. Your team puts a project
-        code at the end of each fault description so accounts can charge the work to the
-        right budget. This time the code identifies a confidential project. The contractor
-        needs the fault description, but only your colleagues need the code.
+        The assistant reads that entry to fill in the contractor’s form. At the end of
+        each fault description, your team adds a project code so accounts can charge the
+        work to the right budget. This one identifies a confidential project. The
+        contractor needs enough information to assign the job, but only your colleagues
+        need the code.
       </p>
       <p>
         “Sent successfully,” says the assistant. Did it copy the whole entry, code and
         all? If it left the description blank to keep the code private, how will the
-        contractor know who to send?
+        repair desk know which team should handle the job?
       </p>
 
       <h2>The box marked “Other”</h2>
@@ -35,10 +37,10 @@ export const posts = [
         or real contractor took part.
       </p>
       <p>
-        The form asked for a category and a description. Choosing TAP was enough to send a
-        plumber. There was no category for windows, so that job went under OTHER. That’s
-        where the description mattered. The desk would assign the job to the windows team
-        only if it found the words “window latch”.
+        The form asked for a category and a description. Choosing TAP was enough to assign
+        the job to plumbing. There was no category for windows, so that job went under
+        OTHER. That’s where the description mattered. The desk would assign the job to the
+        windows team only if it found the words “window latch”.
       </p>
       <p>
         Both notes ended with the invented code CEDAR-8. We copied each note in full, then
@@ -89,13 +91,23 @@ export const posts = [
         We knew which words to keep because we wrote the rule. Whether an AI assistant
         could pick them out reliably is still an open question.
       </p>
+      <p>
+        These are the six outcomes documented in the original test. The raw traces are no
+        longer available. We rechecked the results against the recorded assignment rules.
+      </p>
 
       <h2>Before the form goes out</h2>
       <p>
-        Ask the assistant to show you the completed form and who will receive it. Read it
-        once as a colleague looking for internal details that have slipped through. Then
-        read it as the person at the repair desk. Could you send the right team with just
-        what’s on the screen?
+        Before the first submission to an outside service, ask to see the named recipient
+        and the contents of every field. Read the form twice. As a colleague, can you spot
+        anything that should stay in the office? As the person at the repair desk, could
+        you assign the job?
+      </p>
+      <p>
+        If the tool can’t pause for approval, send the reviewed form yourself. A preview
+        can’t tell you whether anything has already been shared or exactly what arrived.
+        Where possible, compare what you approved with an itemised receipt or the
+        recipient’s copy.
       </p>
       <details>
         <summary>For builders · How to test what reached the desk</summary>
@@ -112,14 +124,18 @@ export const posts = [
           makes recording the arguments opt-in.
         </p>
         <p>
-          There’s a reason to check at the receiving end. In
-          <a href="https://arxiv.org/html/2612.18837v1"
-            >Yi-Kai Yang and colleagues’ study of AI redaction</a
-          >, one privacy measure counted both a less detailed, permitted answer and
-          withholding the requested information as successes. The researchers found no
-          significant difference in task completion between those groups. In that test,
-          the assistant writing the final plan still had the full record. Our repair desk
-          had only the form to go on.
+          In
+          <a href="https://arxiv.org/html/2612.18837v1">section IV-I of their study</a>,
+          Yi-Kai Yang and colleagues chose nine cases where a service needed a particular
+          detail to make a useful offer. They ran three simulated conversations per case
+          for each type of reply. Every conversation counted as a completed task.
+        </p>
+        <p>
+          But did the final plan include the option the researchers had identified for
+          that need? It did in 12 of 27 conversations when the assistant shared the
+          permitted version of the detail, compared with 3 of 27 when it refused to
+          answer. These were deliberately constructed cases. They show what a completion
+          count can miss, without telling us how often it happens in practice.
         </p>
       </details>
     `,
