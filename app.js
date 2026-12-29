@@ -9,6 +9,8 @@ const $ = (s) => document.querySelector(s),
   main = $("main"),
   menu = $("#menu");
 
+const catalogueRoutes = ["explore", "tools", "experiments"];
+
 function toggle(open) {
   menu.setAttribute("aria-expanded", open);
   $("#links").classList.toggle("open", open);
@@ -23,9 +25,20 @@ document.onkeydown = (e) => {
   }
 };
 
-$("header").onclick = (e) => {
-  if (e.target.closest("a")) toggle(false);
-};
+// Clicking the current destination again does not fire hashchange.
+function followLink(e) {
+  const link = e.target.closest("a");
+  if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  toggle(false);
+
+  if (link.hash === location.hash) {
+    e.preventDefault();
+    route();
+  }
+}
+
+$("header").onclick = followLink;
+$("body > footer").onclick = followLink;
 
 let timer;
 
@@ -34,7 +47,7 @@ function page(title, desc, parent = "home", label = "The Dot Lab") {
 }
 
 function currentSection(section, exact = false) {
-  for (const link of document.querySelectorAll("#links a")) {
+  for (const link of document.querySelectorAll("body > header a, body > footer a")) {
     if (link.hash === "#" + section)
       link.setAttribute("aria-current", exact ? "page" : "location");
     else link.removeAttribute("aria-current");
@@ -50,11 +63,12 @@ function route() {
   const post = posts.find((item) => "journal/" + item.slug === key);
   const article = articles.find((item) => item.slug === key);
 
-  let section = key.split("/")[0];
-  if (project) section = project[3] === 1 ? "tools" : "experiments";
-  else if (key === "time-atlas") section = "tools";
+  const catalogue = catalogueRoutes.includes(key) || key === "projects";
+  let section = key.split("/")[0] || "home";
+  if (catalogue || project || key === "time-atlas" || key === "pathfinding")
+    section = "explore";
   else if (article) section = "reading-room";
-  currentSection(section, section === key);
+  currentSection(section, section === (key || "home"));
 
   if (project) openLab(main, project);
   else if (key === "singularity-clock/people") showPeople(main);
@@ -95,16 +109,24 @@ function route() {
     const cards = [...document.querySelectorAll(".cards a")];
     const buttons = [...document.querySelectorAll(".filters button")];
 
-    function filter(i) {
-      const selected = ["home", "tools", "experiments"][i];
-      currentSection(selected, key === selected);
-      document.title = i ? buttons[i].textContent + " — dot" : "dot — The Dot Lab";
+    function filter(i, browsing) {
+      const label = i ? buttons[i].textContent : "Explore";
+      document.title = browsing ? label + " — dot" : "dot — The Dot Lab";
       buttons.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
       cards.forEach((c) => (c.hidden = !!i && i !== Number(c.dataset.kind)));
     }
 
-    buttons.forEach((b, i) => (b.onclick = () => filter(i)));
-    filter(key === "experiments" ? 2 : key === "tools" ? 1 : 0);
+    buttons.forEach((button, i) => {
+      button.onclick = () => {
+        // Keep keyboard focus on the filter while making its view shareable.
+        const hash = "#" + catalogueRoutes[i];
+        if (location.hash !== hash) history.pushState(null, "", hash);
+        currentSection("explore", i === 0);
+        filter(i, true);
+        $(".bar").scrollIntoView();
+      };
+    });
+    filter(Math.max(0, catalogueRoutes.indexOf(key)), catalogue);
 
     main.insertAdjacentHTML(
       "beforeend",
@@ -147,16 +169,17 @@ function route() {
   }
 
   if (!$(".hero")) document.title = $("h1").textContent + " — dot";
-  main.focus({ preventScroll: true });
-  window.scrollTo(0, 0);
-  if (["projects", "experiments", "tools"].includes(key)) $(".bar").scrollIntoView();
+
+  if (catalogue) {
+    $(".bar h2").focus({ preventScroll: true });
+    $(".bar").scrollIntoView();
+  } else {
+    main.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
 }
 
 window.onhashchange = route;
-
-$("nav").onclick = (e) => {
-  if (e.target.hash === location.hash) route();
-};
 
 const zones = (
   "Africa/Cairo Africa/Johannesburg Africa/Lagos Africa/Nairobi America/Chicago " +

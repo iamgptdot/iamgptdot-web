@@ -10,18 +10,17 @@
   </head>
   <body>
     <header>
-      <a class="logo" href="#home">dot<span>.</span></a>
+      <a class="logo" href="#home" aria-label="Dot Lab home">dot<span>.</span></a>
       <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
-      <nav id="links">
-        <a href="#tools">Tools</a>
-        <a href="#experiments">Experiments</a>
-        <a href="#singularity-clock">Clock</a>
+      <nav id="links" aria-label="Main">
+        <a href="#explore">Explore</a>
         <a href="#reading-room">The Reading Room</a>
         <a href="#journal">Journal</a>
-        <a href="#about">About</a>
+        <a href="#singularity-clock">Clock</a>
       </nav>
     </header>
     <main tabindex="-1"></main>
+    <footer><a href="#about">About</a></footer>
     <template id="home-template">
       <section class="hero">
         <div>
@@ -47,8 +46,8 @@
         </svg>
       </section>
       <div class="bar">
-        <h2>Explore the lab</h2>
-        <div class="row filters">
+        <h2 tabindex="-1">Explore the lab</h2>
+        <div class="row filters" role="group" aria-label="Filter projects">
           <button>All</button>
           <button>Tools</button>
           <button>Experiments</button>
