@@ -1,0 +1,226 @@
+.preview.document-x-ray {
+  background: #20221e;
+}
+.document-x-ray svg {
+  display: block;
+  width: 100%;
+}
+.xray {
+  max-width: 880px;
+}
+.xr-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  border-top: var(--line);
+  padding: 15px 0;
+}
+.xr-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+  min-width: 0;
+  margin-right: auto;
+}
+.xr-file:before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 21px;
+  border: 2px solid;
+  background: linear-gradient(0deg, transparent 40%, var(--hot) 40% 55%, transparent 55%);
+}
+.xr-open {
+  border-bottom: 1px solid #bdbcb2;
+}
+.lab .xr-open {
+  border-top: 1px solid #bdbcb2;
+}
+.xr-open input[type="file"] {
+  white-space: normal;
+  overflow: hidden;
+  padding: 8px;
+  font: inherit;
+  border-radius: 6px;
+}
+.xr-open label {
+  margin-top: 18px;
+}
+.lab .xr-status,
+.lab .xr-selected {
+  font-size: 16px;
+  margin: 14px 0;
+  color: #47473f;
+}
+.xr-sheet {
+  background: #fffef8;
+  border: var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.lab .xr-sheet fieldset {
+  margin: 0;
+  padding: 0 clamp(15px, 3vw, 30px) 20px;
+}
+.xr-sheet legend {
+  padding-top: 22px;
+  font-size: clamp(23px, 2.1vw, 30px);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+.xr-lines {
+  max-height: 22rem;
+  overflow: auto;
+  margin-top: 15px;
+}
+.lab .xr-lines label {
+  align-items: baseline;
+  font:
+    clamp(18px, 1.5vw, 22px)/1.45 Georgia,
+    serif;
+  padding: 12px 9px;
+  border-top: 1px solid #c6c5bb;
+}
+.xr-lines input {
+  transform: translateY(2px);
+}
+.xr-lines label:has(:checked) {
+  background: #ffe2d4;
+}
+.xr-lines label:has(:focus-visible) {
+  outline: 3px solid #203eb7;
+  outline-offset: -3px;
+}
+.xr-lines span,
+.xr-traces dd {
+  white-space: pre-wrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.xr-skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.xr-traces {
+  border-top: var(--line);
+  background: #eae9df;
+  padding: 22px clamp(15px, 3vw, 30px);
+}
+.lab .xr-traces h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+}
+.xr-traces dl {
+  margin: 0;
+  max-height: 32rem;
+  overflow: auto;
+}
+.xr-traces dl div {
+  display: grid;
+  grid-template-columns: minmax(145px, 24%) 1fr;
+  gap: 4px 16px;
+  padding: 8px 0;
+  border-top: 1px solid #c2c1b6;
+}
+.xr-traces dt {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.xr-traces dd {
+  margin: 0;
+  grid-column: 2;
+  font:
+    18px/1.35 Georgia,
+    serif;
+}
+.lab .xr-why {
+  margin: 18px 0 0;
+  max-width: 68ch;
+}
+.xr-selection textarea {
+  display: block;
+  resize: vertical;
+  width: 100%;
+  margin-top: 14px;
+  border: var(--line);
+  border-radius: 8px;
+  padding: 15px;
+  color: var(--ink);
+  background: #fffef8;
+  font:
+    20px/1.45 Georgia,
+    serif;
+}
+.lab .xr-selection label {
+  font-weight: 700;
+}
+.xr-method {
+  margin-top: 32px;
+}
+.lab .xr-method p {
+  font:
+    18px/1.55 Georgia,
+    serif;
+  max-width: 67ch;
+  margin: 14px 0;
+}
+@media (max-width: 650px) {
+  .xr-file {
+    width: 100%;
+  }
+  .xr-traces dl div {
+    display: block;
+  }
+  .xr-traces dd {
+    margin-top: 4px;
+  }
+  .xr-lines input {
+    transform: translateY(3px);
+  }
+}
+.xr-selection {
+  scroll-margin-top: 20px;
+}
+.lab .xr-jump {
+  display: block;
+  margin: -10px clamp(15px, 3vw, 30px) 12px auto;
+  border: none;
+  border-radius: 0;
+  text-decoration: underline 2px var(--hot);
+  text-underline-offset: 4px;
+  font-weight: bold;
+  padding: 7px 0;
+}
+.lab .xr-jump[hidden] {
+  display: none;
+}
+.xr-inserted dd,
+.xr-deleted dd {
+  font-weight: bold;
+}
+.xr-inserted dd {
+  text-decoration: underline 2px #a2381b;
+  text-underline-offset: 3px;
+}
+.xr-deleted dd {
+  text-decoration: line-through 2px #a2381b;
+}
+.xr-why {
+  border-left: 3px solid var(--hot);
+  padding-left: 14px;
+}
+.xr-traces dl:focus-visible {
+  outline-offset: 0;
+}
+.lab .xr-selection button:disabled {
+  background: #e9e8df;
+  color: #53534c;
+  opacity: 1;
+  border-color: #bbb9b1;
+}

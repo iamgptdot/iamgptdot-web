@@ -3,8 +3,17 @@ import { studyLabel } from "../articles.js";
 import { wiring, matrix, circuit, ledger } from "./tools.js";
 import { dots, strips, mosaicStudy, memoryStudy } from "./experiments.js";
 import "./lab.css";
+import { documentPreview, xray } from "./xray/view.js";
 
 export const lab = [
+  [
+    "document-x-ray",
+    "Document X-Ray",
+    "See what else a Word file holds. Pick just the words you want to give an AI.",
+    1,
+    documentPreview,
+    xray,
+  ],
   [
     "before-you-click-allow",
     "Before You Click Allow",
@@ -70,6 +79,10 @@ export function addCards(container) {
 }
 
 const intros = {
+  "document-x-ray":
+    "A shop manager wants an AI to draft a notice about Saturday’s new opening time. " +
+    "The Word file still contains the old time and a comment about staffing. " +
+    "What would you give the assistant?",
   "before-you-click-allow":
     "You ask an assistant to find a studio for a secret rehearsal. If you cancel, " +
     "who has already seen your plans? We scripted three ways to handle the booking " +
@@ -110,5 +123,5 @@ export function openLab(main, [slug, title, , type, , mount, options = {}]) {
     </header>
     <section class="lab" data-lab="${slug}" aria-label="${title}"></section>`;
 
-  mount(main.querySelector(".lab"));
+  return mount(main.querySelector(".lab"));
 }

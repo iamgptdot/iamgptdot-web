@@ -1,6 +1,9 @@
 .tracker {
   margin: auto;
 }
+.tracker.lab:not(.people) {
+  max-width: none;
+}
 .tracker h1 {
   font-size: clamp(40px, 6.3vw, 84px);
   line-height: 1;
@@ -186,11 +189,13 @@
 }
 .tracker .reading {
   display: grid;
-  grid-template-columns: 1fr 29%;
+  grid-template-columns: min(66%, 660px) 1fr;
   gap: 0 5%;
   padding: 20px 0;
 }
 .reading .dial {
+  max-width: 290px;
+  justify-self: center;
   grid-column: 2;
   grid-row: 1/4;
   order: 0;

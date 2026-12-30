@@ -37,6 +37,17 @@ cases against a fresh loopback API and compare receipts with `lab/booking.json`.
 `CAPTURE_BOOKING=1 node --test lab/booking.test.js` only to intentionally regenerate the
 fixture.
 
+For [Document X-Ray](https://iamgptdot.github.io/#document-x-ray), keep the sample and
+file picker on the same local worker path. `lab/xray/sample.js` builds the downloadable
+fictional DOCX. Run `node --test lab/xray/xray.test.js` for parser and limit checks.
+Reopen the sample offline, check that only the chosen text is copied on request and that
+clearing, replacing or rejecting a file leaves no earlier selection. Trace requests after
+load with synthetic files only. Never follow document links or insert file content as
+HTML. The fixed ZIP32 and UTF-8 XML subset is not a Word renderer. The bundled XML parser
+uses `saxes` and `xmlchars` (see `public/xray-licenses.txt`). To check the comparison, run
+Pandoc 3.1.11.1 on the sample with `-t plain` and each of `--track-changes=accept` and
+`--track-changes=all`.
+
 ## Design and editorial conventions
 
 At idea selection and again at final critique, ask of every tool, experiment, essay and

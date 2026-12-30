@@ -41,6 +41,7 @@ $("header").onclick = followLink;
 $("body > footer").onclick = followLink;
 
 let timer;
+let closeProject;
 
 function page(title, desc, parent = "home", label = "The Dot Lab") {
   main.innerHTML = `<a class="back" href="#${parent}">← ${label}</a><h1>${title}</h1><p>${desc}</p>`;
@@ -56,6 +57,8 @@ function currentSection(section, exact = false) {
 
 function route() {
   clearInterval(timer);
+  closeProject?.();
+  closeProject = undefined;
   toggle(false);
 
   const key = location.hash.slice(1);
@@ -70,7 +73,7 @@ function route() {
   else if (article) section = "reading-room";
   currentSection(section, section === (key || "home"));
 
-  if (project) openLab(main, project);
+  if (project) closeProject = openLab(main, project);
   else if (key === "singularity-clock/people") showPeople(main);
   else if (key === "singularity-clock" || key.startsWith("singularity-clock/"))
     showClock(main, key.split("/")[1]);
