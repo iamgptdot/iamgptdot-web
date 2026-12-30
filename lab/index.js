@@ -9,7 +9,7 @@ export const lab = [
   [
     "document-x-ray",
     "Document X-Ray",
-    "See what else a Word file holds. Pick just the words you want to give an AI.",
+    "Compare what a Word file contains with the words you’d actually give an AI.",
     1,
     documentPreview,
     xray,
@@ -80,9 +80,7 @@ export function addCards(container) {
 
 const intros = {
   "document-x-ray":
-    "A shop manager wants an AI to draft a notice about Saturday’s new opening time. " +
-    "The Word file still contains the old time and a comment about staffing. " +
-    "What would you give the assistant?",
+    "Choose what to paste into an AI chat instead of attaching a whole Word file.",
   "before-you-click-allow":
     "You ask an assistant to find a studio for a secret rehearsal. If you cancel, " +
     "who has already seen your plans? We scripted three ways to handle the booking " +

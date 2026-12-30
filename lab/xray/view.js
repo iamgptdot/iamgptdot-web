@@ -1,5 +1,6 @@
 import Reader from "./worker.js?worker&inline";
 import { makeDocx, sampleName } from "./sample.js";
+import { compareValue, handoff, selectRows } from "./handoff.js";
 import "./xray.css";
 
 export function documentPreview() {
@@ -33,22 +34,20 @@ const categories = {
   metadata: "File properties",
 };
 
-const tool = /* HTML */ ` <p class="prompt xr-example">
-    <b>Try the fictional shop file.</b> Tick just the opening hours, then review the
-    selected plain text. Nothing goes to an AI here.
+const tool = /* HTML */ `<div class="xray">
+  <p class="prompt xr-example">
+    A fictional bookshop needs a sign about its new hours. Try <b>All main text</b> to see
+    what the staff briefing gives away.
   </p>
   <p class="prompt xr-own" hidden>
-    <b>What does your task need?</b> Tick only the paragraphs that help. You can cut
-    individual words from the selected text before copying. Nothing goes to an AI here.
+    Choose what belongs in your request. Nothing is preselected or sent to an AI.
   </p>
-  <div class="xray">
-    <div class="xr-bar">
-      <strong class="xr-file"><bdi></bdi></strong>
-      <button class="xr-sample">Reset sample</button>
-      <button class="xr-clear">Clear</button>
-    </div>
+  <div class="xr-bar">
+    <strong class="xr-file"><bdi></bdi></strong>
+    <button class="xr-sample">Reset sample</button>
+    <button class="xr-clear">Clear</button>
     <details class="xr-open">
-      <summary>Open your own Word file</summary>
+      <summary>Open a DOCX</summary>
       <p>
         GitHub Pages serves this page. Your browser reads the file here. Document X-Ray
         doesn’t upload it or save a copy.
@@ -88,40 +87,45 @@ const tool = /* HTML */ ` <p class="prompt xr-example">
         />
       </label>
     </details>
-    <p class="xr-status" role="status"></p>
-    <div class="xr-results" hidden>
+  </div>
+  <p class="xr-status" role="status"></p>
+  <div class="xr-results" hidden>
+    <div class="xr-options" role="group" aria-label="Choose main text">
+      <button data-pick="notice">Customer notice</button>
+      <button data-pick="staff">Staff reminder</button>
+      <button data-pick="all">All main text</button>
+    </div>
+    <div class="xr-impact" role="status" aria-atomic="true">
+      <strong></strong>
+      <span></span>
+    </div>
+    <button class="xr-jump">Review selected text ↓</button>
+    <div class="xr-comparison">
       <div class="xr-sheet">
         <fieldset>
-          <legend>Choose paragraphs</legend>
+          <legend>Original Word file</legend>
           <p>
-            These lines keep additions and leave out deletions and directly hidden text.
-            Word may display the file differently.
+            Pick from the main text, including tracked additions. Deletions, comments,
+            directly hidden text and file properties stay in the file.
           </p>
-          <button class="xr-skip">Skip to selected text</button>
           <div class="xr-lines"></div>
         </fieldset>
-        <button class="xr-jump" hidden>Review selected text ↓</button>
-        <div class="xr-traces">
-          <h2 id="xr-stored">Stored in this file</h2>
-          <p class="xr-more" hidden>Scroll within the list to see all five categories.</p>
-          <dl aria-labelledby="xr-stored"></dl>
-          <p class="xr-why"></p>
-        </div>
+        <button class="xr-evidence">Compare stored details ↓</button>
       </div>
       <div class="xr-selection">
         <h2><label for="xr-output">Selected plain text</label></h2>
         <p id="xr-hint">
-          You can edit the words here. Copy sends only the text in this box to your
-          clipboard, which other apps or devices may be able to read.
+          Edit the text here before copying. Only this box goes to your clipboard. Nothing
+          is sent to an AI.
         </p>
         <textarea
           id="xr-output"
-          rows="4"
+          rows="5"
           autocomplete="off"
           spellcheck="false"
           autocorrect="off"
           autocapitalize="off"
-          aria-describedby="xr-hint"
+          aria-describedby="xr-hint xr-clipboard"
           dir="auto"
         ></textarea>
         <div class="actions">
@@ -129,43 +133,58 @@ const tool = /* HTML */ ` <p class="prompt xr-example">
           <button class="xr-undo" hidden>Discard edits</button>
           <button class="xr-empty">Clear selection</button>
         </div>
+        <p id="xr-clipboard">Other apps or devices may be able to read your clipboard.</p>
         <p class="xr-selected" role="status"></p>
+        <button class="xr-check" aria-live="polite" aria-describedby="xr-exact"></button>
       </div>
     </div>
-    <details class="xr-method">
-      <summary>Why the same file can tell different stories</summary>
-      <p>
-        Word can keep earlier wording and reviewers’ comments in a document.
-        <a
-          href="https://support.microsoft.com/en-gb/office/collab-files/remove-hidden-data-and-personal-information-by-inspecting-documents-presentations-or-workbooks"
-          >Microsoft’s Document Inspector</a
-        >
-        checks for many of these details. Document X-Ray looks for
-        <a
-          href="https://learn.microsoft.com/en-us/office/open-xml/word/how-to-remove-hidden-text-from-a-word-processing-document"
-          >a direct hidden-text mark</a
-        >
-        on individual stretches of text. It can’t reproduce Word’s layout or remove
-        anything from the file.
+    <div class="xr-traces">
+      <h2 id="xr-stored" tabindex="-1">Also stored in this file</h2>
+      <p class="xr-why"></p>
+      <p id="xr-exact">
+        An exact match means the whole value appears somewhere in your copy, with the same
+        capitals and spacing. A partial or reworded detail can still give something away.
       </p>
-      <p>
-        We ran the
-        <a class="xr-download" download="${sampleName}">fictional shop DOCX</a>
-        through <a href="https://pandoc.org/MANUAL.html#option--track-changes">Pandoc</a>,
-        a document converter. With version 3.1.11.1, plain text in
-        <code>accept</code> mode kept 10 am and left out the comment. In
-        <code>all</code> mode we got both opening times and the comment. Both modes
-        included the hidden line “Managers’ draft only.”
-      </p>
-      <p>
-        That comparison tells us how one converter handled one file. It can’t tell us what
-        a particular AI service reads. If the words in the box are enough, paste those
-        instead of attaching the original.
-      </p>
-    </details>
-  </div>`;
+      <p class="xr-more" hidden>Scroll within the list to see all five categories.</p>
+      <dl aria-labelledby="xr-stored"></dl>
+    </div>
+  </div>
+  <details class="xr-method">
+    <summary>Why the same file can tell different stories</summary>
+    <p>
+      Word can keep earlier wording and reviewers’ comments in a document.
+      <a
+        href="https://support.microsoft.com/en-gb/office/collab-files/remove-hidden-data-and-personal-information-by-inspecting-documents-presentations-or-workbooks"
+        >Microsoft’s Document Inspector</a
+      >
+      checks for many of these details. Document X-Ray looks for
+      <a
+        href="https://learn.microsoft.com/en-us/office/open-xml/word/how-to-remove-hidden-text-from-a-word-processing-document"
+        >a direct hidden-text mark</a
+      >
+      on individual stretches of text. It can’t reproduce Word’s layout or remove anything
+      from the file.
+    </p>
+    <p>
+      We ran the
+      <a class="xr-download" download="${sampleName}">fictional shop DOCX</a>
+      through <a href="https://pandoc.org/MANUAL.html#option--track-changes">Pandoc</a>, a
+      document converter. With version 3.1.11.1, plain text in <code>accept</code> mode
+      kept 10 am and left out the comment. In <code>all</code> mode we got both opening
+      times and the comment. Both modes included the hidden line “Managers’ draft only.”
+      Both also kept the wage saving, because it’s an ordinary paragraph.
+    </p>
+    <p>
+      That comparison tells us how one converter handled one file. It can’t tell us what a
+      particular AI service reads. If the words in the box are enough, paste those instead
+      of attaching the original.
+    </p>
+  </details>
+</div>`;
 
 function evidence(list, findings) {
+  const comparisons = [];
+
   for (const [key, label] of Object.entries(categories)) {
     const values = findings[key];
     const row = document.createElement("div");
@@ -176,13 +195,24 @@ function evidence(list, findings) {
 
     for (const value of values.length ? values : ["None detected"]) {
       const detail = document.createElement("dd");
-      detail.textContent = value;
-      detail.dir = "auto";
+      const words = document.createElement("span");
+      words.textContent = value;
+      words.dir = "auto";
+      detail.append(words);
+
+      if (values.length) {
+        const badge = document.createElement("small");
+        comparisons.push({ key, value, badge });
+        detail.append(badge);
+      }
+
       row.append(detail);
     }
 
     list.append(row);
   }
+
+  return comparisons;
 }
 
 export function xray(root) {
@@ -199,6 +229,9 @@ export function xray(root) {
   const copy = get(".xr-copy"),
     undo = get(".xr-undo"),
     jump = get(".xr-jump");
+  const presets = [...root.querySelectorAll("[data-pick]")];
+  const impact = get(".xr-impact");
+  const matches = get(".xr-check");
   const sample = makeDocx();
   const download = URL.createObjectURL(sample);
   get(".xr-download").href = download;
@@ -212,7 +245,10 @@ export function xray(root) {
   });
   monitor.observe(list);
 
-  let reader,
+  let comparisons = [],
+    paragraphs = [],
+    usingSample = false,
+    reader,
     timeout,
     version = 0;
 
@@ -225,6 +261,8 @@ export function xray(root) {
   function reset() {
     stop();
     version++;
+    paragraphs = [];
+    usingSample = false;
     picker.value = "";
     output.value = "";
     lines.scrollTop = list.scrollTop = 0;
@@ -234,35 +272,94 @@ export function xray(root) {
     get(".xr-example").hidden = true;
     get(".xr-own").hidden = false;
     get(".xr-why").textContent = "";
+    comparisons = [];
+    matches.textContent = "";
+    impact.querySelector("strong").textContent = "";
+    impact.querySelector("span").textContent = "";
     selection.textContent = "";
+    status.classList.remove("xr-complete");
     choices.disabled = false;
     results.hidden = jump.hidden = undo.hidden = copy.disabled = true;
     status.textContent = "Cleared. Your clipboard is unchanged.";
   }
 
-  function update() {
-    version++;
-    copy.disabled = !output.value.trim();
-    const count = lines.querySelectorAll(":checked").length;
-    jump.hidden = copy.disabled;
-    const total = lines.childElementCount;
-    const message = choices.disabled
-      ? "Editing your copy. Discard edits to change the ticked paragraphs."
-      : `${count} of ${total} ${total === 1 ? "paragraph" : "paragraphs"} selected.`;
-    if (selection.textContent !== message) selection.textContent = message;
+  const editing = "Editing your copy. Discard edits to change the ticked paragraphs.";
+
+  function compare(text) {
+    let count = 0;
+    let category;
+    let skipped = false;
+
+    for (const { key, value, badge } of comparisons) {
+      const label = compareValue(text, key, value);
+
+      if (label === "Exact match") {
+        count++;
+        category = categories[key];
+      }
+
+      if (label === "Not compared") skipped = true;
+      if (badge.textContent === label) continue;
+      badge.textContent = label;
+      badge.classList.toggle("xr-match", label === "Exact match");
+    }
+
+    matches.hidden = !comparisons.length;
+    let message = `${count} exact matches in stored details ↓`;
+    if (count === 1) message = `Exact match · ${category} ↓`;
+    if (skipped) message = "Copy too long for comparison ↓";
+    if (matches.textContent !== message) matches.textContent = message;
   }
 
-  function choose() {
-    choices.disabled = false;
-    undo.hidden = true;
-    output.value = Array.from(
-      lines.querySelectorAll(":checked"),
-      (box) => box.nextElementSibling.textContent,
-    ).join("\n\n");
-    update();
+  function update(result) {
+    version++;
+    const edited = !result;
+    const text = output.value;
+    copy.disabled = !text.trim();
+    compare(text);
+    const feedback = edited ? editing : "";
+    if (selection.textContent !== feedback) selection.textContent = feedback;
+    if (edited && choices.disabled) return;
+
+    choices.disabled = edited;
+    undo.hidden = !edited;
+    jump.hidden = false;
+
+    for (const button of presets) {
+      button.disabled = edited || !paragraphs.length;
+      button.setAttribute("aria-pressed", String(button.dataset.pick === result?.choice));
+    }
+
+    impact.querySelector("strong").textContent = edited ? "Edited text" : result.summary;
+    impact.querySelector("span").textContent = edited
+      ? "The ticks show your starting point. Check the box itself to see what you’ll copy."
+      : result.reason;
+  }
+
+  function choose(action) {
+    const boxes = [...lines.querySelectorAll("input")];
+
+    if (action) {
+      const selected = selectRows(paragraphs, action, usingSample);
+      boxes.forEach((box, index) => (box.checked = selected[index]));
+    }
+
+    const result = handoff(
+      paragraphs,
+      boxes.map((box) => box.checked),
+      usingSample,
+    );
+    output.value = result.text;
+    output.scrollTop = 0;
+    update(result);
   }
 
   function display(data, isSample) {
+    usingSample = isSample;
+    paragraphs = data.paragraphs;
+    for (const button of presets)
+      button.hidden = !isSample && button.dataset.pick !== "all";
+
     for (const text of data.paragraphs) {
       const label = document.createElement("label");
       const box = document.createElement("input");
@@ -271,20 +368,23 @@ export function xray(root) {
       const words = document.createElement("span");
       words.textContent = text;
       words.dir = "auto";
-      label.append(box, words);
+      const state = document.createElement("small");
+      state.setAttribute("aria-hidden", "true");
+      label.append(box, words, state);
       lines.append(label);
     }
 
-    evidence(list, data);
+    comparisons = evidence(list, data);
     get(".xr-why").textContent = isSample
-      ? "The staffing comment stays out automatically. The keyholders’ arrival time is ordinary text, so it’s up to you to leave that line out of the notice."
-      : "Only ticked paragraphs enter the box below. An addition may already be in a paragraph. “None detected” applies only to the parts checked.";
-    const total = data.paragraphs.length;
+      ? "The old time and the staffing comment are still in the Word file. In the customer notice, change 10 am to 9 am to see the match move from the addition to the deletion."
+      : "See “Open a DOCX” for the parts we check. “None detected” doesn’t mean the file is empty. The original file stays unchanged.";
+    const total = paragraphs.length;
     status.textContent = total
       ? `Inspection complete. ${total} ${total === 1 ? "paragraph" : "paragraphs"} available.`
       : "No supported paragraphs found. Check the original file.";
+    status.classList.toggle("xr-complete", total > 0);
     results.hidden = false;
-    choose();
+    choose(isSample ? "notice" : "none");
   }
 
   function open(file) {
@@ -336,28 +436,27 @@ export function xray(root) {
 
   get(".xr-sample").onclick = () => open(sample);
   get(".xr-clear").onclick = reset;
-  lines.onchange = choose;
+  lines.onchange = () => choose();
+  for (const button of presets) button.onclick = () => choose(button.dataset.pick);
 
-  jump.onclick = get(".xr-skip").onclick = () => {
+  jump.onclick = () => {
     get(".xr-selection").scrollIntoView({ block: "start" });
-    output.focus();
+    output.focus({ preventScroll: true });
   };
 
-  output.oninput = () => {
-    choices.disabled = true;
-    undo.hidden = false;
-    update();
+  matches.onclick = get(".xr-evidence").onclick = () => {
+    get(".xr-traces").scrollIntoView({ block: "start" });
+    get("#xr-stored").focus({ preventScroll: true });
   };
+
+  output.oninput = () => update();
 
   undo.onclick = () => {
     choose();
     output.focus();
   };
 
-  get(".xr-empty").onclick = () => {
-    for (const box of lines.querySelectorAll(":checked")) box.checked = false;
-    choose();
-  };
+  get(".xr-empty").onclick = () => choose("none");
 
   copy.onclick = async () => {
     const current = version;

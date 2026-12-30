@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { deflateRawSync } from "node:zlib";
 import { makeDocx, sampleParts } from "./sample.js";
+import { compareValue, handoff, selectRows } from "./handoff.js";
 import { inspect } from "./inspect.js";
 import { maxFile, parts } from "./zip.js";
 
@@ -24,11 +25,13 @@ async function read(overrides) {
   return inspect(await zip({ ...sampleParts, ...overrides }));
 }
 
-test("the actual sample keeps two candidate paragraphs and separates all five findings", async () => {
+test("the actual sample keeps four candidate paragraphs and separates all five findings", async () => {
   assert.deepEqual(await inspect(await zip()), {
     paragraphs: [
-      "From 9 January, we open at 10 am on Saturdays.",
-      "Keyholders should arrive at 9.30 am.",
+      "From 9 January, the bookshop opens at 10 am on Saturdays.",
+      "Saturday collections start at 10.30 am.",
+      "Keyholders must arrive by 9.30 am for the delivery.",
+      "The shorter shift saves £180 a week in wages.",
     ],
     inserted: ["10 am"],
     deleted: ["9 am"],
@@ -36,6 +39,61 @@ test("the actual sample keeps two candidate paragraphs and separates all five fi
     hidden: ["Managers’ draft only."],
     metadata: ["Creator · Shop office", "Last saved by · Shop manager"],
   });
+});
+
+test("the two briefs share only the opening time and leave out the wage saving", async () => {
+  const { paragraphs } = await inspect(await zip());
+  const [hours, collections, staff, saving] = paragraphs;
+
+  for (const [action, expected] of [
+    ["notice", [hours, collections]],
+    ["staff", [hours, staff]],
+    ["all", [hours, collections, staff, saving]],
+  ]) {
+    const result = handoff(paragraphs, selectRows(paragraphs, action, true), true);
+    assert.equal(result.choice, action);
+    assert.equal(result.text, expected.join("\n\n"));
+    assert.equal(result.summary, `${expected.length} of 4 paragraphs selected`);
+  }
+
+  const custom = handoff(paragraphs, [true, true, true, false], true);
+  assert.equal(custom.choice, "");
+  assert.equal(custom.reason, "You’ve left out the wage saving.");
+  assert.ok(!custom.text.includes("£180"));
+});
+
+test("a picked file gets no preset even with identical sample paragraphs", async () => {
+  const { paragraphs } = await inspect(await zip());
+
+  for (const action of ["none", "notice", "staff"]) {
+    const result = handoff(paragraphs, selectRows(paragraphs, action, false), false);
+    assert.equal(result.text, "");
+    assert.equal(result.choice, "");
+    assert.equal(result.summary, "0 of 4 paragraphs selected");
+  }
+
+  const all = handoff(paragraphs, selectRows(paragraphs, "all", false), false);
+  assert.equal(all.text, paragraphs.join("\n\n"));
+  assert.doesNotMatch(all.reason, /wage|shop/);
+});
+
+test("the literal comparison follows edits, including reintroduced text and property values", async () => {
+  const data = await inspect(await zip());
+  const before = data.paragraphs[0];
+  const after = before.replace("10 am", "9 am");
+
+  for (const [group, value, text, expected] of [
+    ["inserted", data.inserted[0], before, "Exact match"],
+    ["deleted", data.deleted[0], before, "No exact match"],
+    ["inserted", data.inserted[0], after, "No exact match"],
+    ["deleted", data.deleted[0], after, "Exact match"],
+    ["comments", data.comments[0], "Keep the rota internal.", "No exact match"],
+    ["hidden", data.hidden[0], data.hidden[0].toLowerCase(), "No exact match"],
+    ["metadata", data.metadata[0], "Signed by Shop office.", "Exact match"],
+    ["metadata", data.metadata[1], "Shop  manager", "No exact match"],
+    ["deleted", data.deleted[0], "x".repeat(120001), "Not compared"],
+  ])
+    assert.equal(compareValue(text, group, value), expected);
 });
 
 test("ordinary DOCX without optional parts, alternate prefixes, tabs, newlines and Unicode", async () => {

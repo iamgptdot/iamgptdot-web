@@ -26,7 +26,7 @@ export const sampleParts = {
   "word/document.xml": `<w:document xmlns:w="${word}">
     <w:body>
       <w:p>
-        <w:r><w:t xml:space="preserve">From 9 January, we open at </w:t></w:r>
+        <w:r><w:t xml:space="preserve">From 9 January, the bookshop opens at </w:t></w:r>
         <w:commentRangeStart w:id="0"/>
         <w:del w:id="1" w:author="Shop manager">
           <w:r><w:delText>9 am</w:delText></w:r>
@@ -38,7 +38,9 @@ export const sampleParts = {
         <w:r><w:commentReference w:id="0"/></w:r>
         <w:r><w:t xml:space="preserve"> on Saturdays.</w:t></w:r>
       </w:p>
-      <w:p><w:r><w:t>Keyholders should arrive at 9.30 am.</w:t></w:r></w:p>
+      <w:p><w:r><w:t>Saturday collections start at 10.30 am.</w:t></w:r></w:p>
+      <w:p><w:r><w:t>Keyholders must arrive by 9.30 am for the delivery.</w:t></w:r></w:p>
+      <w:p><w:r><w:t>The shorter shift saves £180 a week in wages.</w:t></w:r></w:p>
       <w:p><w:r><w:rPr><w:vanish/></w:rPr><w:t>Managers’ draft only.</w:t></w:r></w:p>
       <w:sectPr/>
     </w:body>
