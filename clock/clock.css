@@ -1,7 +1,7 @@
 .tracker {
   margin: auto;
 }
-.tracker.lab:not(.people) {
+.tracker.lab {
   max-width: none;
 }
 .tracker h1 {
