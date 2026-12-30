@@ -35,10 +35,11 @@ export const posts = [
         same token.
       </p>
       <p>
-        Once the assistant fixed the bug, the cloud provider deleted the workspace. You
-        kept the token active for the nightly tests. If the intruder copied it, they too
-        could download your private code. Cancel it now and, without a replacement,
-        tonight’s tests won’t get as far as the socks.
+        Once the assistant had suggested a fix and your team applied it, you ended the
+        session and the provider deleted the workspace. You kept the token active for the
+        nightly tests. If the intruder copied it, they could download your private code
+        only while the token was valid and npm accepted it from them. Cancel it now and,
+        without a replacement, tonight’s tests won’t get as far as the socks.
       </p>
 
       <h2>The warning from Mistral</h2>
@@ -55,8 +56,9 @@ export const posts = [
       </p>
       <p>
         A Mistral spokesperson told the publication that the company had shut down the
-        affected sandboxes and revoked stolen credentials. So why did Mistral also urge
-        customers to cancel or replace keys they’d kept there?
+        affected sandboxes and revoked stolen credentials. The report doesn’t establish
+        which customer-supplied keys, if any, were copied or revoked. So why did Mistral
+        also urge customers to cancel or replace keys they’d kept there?
       </p>
       <p>
         Mistral’s
@@ -79,7 +81,7 @@ export const posts = [
         recommends checking which services depend on the key and what might break.
       </p>
       <p>
-        Suppose you’d used two tokens, each able to download just the postage package. You
+        Suppose you’d used two read-only tokens, each limited to the postage package. You
         could have revoked the assistant’s token as soon as the fix was ready, weeks
         before the warning arrived. Tonight’s tests could carry on as usual. That cuts the
         time someone could use a copied key. It can’t take back code they’ve already
