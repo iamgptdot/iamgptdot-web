@@ -3,6 +3,108 @@ import { metadata } from "./articles.js";
 // Reviewed local HTML only. Use unique slugs and ISO publication dates.
 export const posts = [
   {
+    slug: "one-key-two-jobs",
+    title: "What else stops when you revoke a key?",
+    date: "2026-12-30",
+    category: "Agent security",
+    summary:
+      "An AI coding assistant and a nightly test need the same private software. Should they share an access key?",
+    body: /* HTML */ `
+      <p class="lead">
+        Imagine your cloud provider tells you an intruder got into the workspace your AI
+        coding assistant used last month. The access key you need to cancel is the one
+        your team needs tonight.
+      </p>
+      <p>
+        You help run an online shop that charges £3 for delivery, however much you buy.
+        One customer found that adding a second pair of socks to the basket took the
+        delivery charge to £6.
+      </p>
+      <p>
+        You asked the assistant to find out why. To reproduce the fault, it needed the
+        code that calculates postage. Your team keeps that code in a private package on
+        npm, a service for sharing software.
+      </p>
+      <p>
+        Every night, your team’s automated checkout tests download a fresh copy of that
+        package. They use an
+        <a href="https://docs.npmjs.com/using-private-packages-in-a-ci-cd-workflow/"
+          >access key called a token</a
+        >
+        to prove they’re allowed to fetch it. You let the assistant’s workspace use the
+        same token.
+      </p>
+      <p>
+        Once the assistant fixed the bug, the cloud provider deleted the workspace. You
+        kept the token active for the nightly tests. If the intruder copied it, they too
+        could download your private code. Cancel it now and, without a replacement,
+        tonight’s tests won’t get as far as the socks.
+      </p>
+
+      <h2>The warning from Mistral</h2>
+      <p>
+        The shop and its npm token are fictional. On 28 December,
+        <a
+          href="https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+          >BleepingComputer reported</a
+        >
+        that Mistral had alerted customers of its AI assistant, Vibe. Mistral said an
+        intruder had accessed a limited number of temporary workspaces, or sandboxes. Only
+        those created on 3 or 4 November and running during the incident were reachable.
+        The company couldn’t confirm what, if anything, the intruder had copied.
+      </p>
+      <p>
+        A Mistral spokesperson told the publication that the company had shut down the
+        affected sandboxes and revoked stolen credentials. So why did Mistral also urge
+        customers to cancel or replace keys they’d kept there?
+      </p>
+      <p>
+        Mistral’s
+        <a href="https://docs.mistral.ai/vibe/code/web/limits-and-lifecycle"
+          >guide to Vibe Code Web</a
+        >
+        says it deletes the sandbox when the session ends. Whether a key still works
+        depends on the service that issued it. In the shop’s setup, nothing tells npm to
+        cancel the token when the cloud provider deletes the workspace.
+      </p>
+
+      <h2>One key for each job</h2>
+      <p>
+        Back at the shop, you’d want to revoke the token promptly, give the nightly tests
+        a replacement and check for unusual activity.
+        <a
+          href="https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret"
+          >GitHub’s guidance on leaked secrets</a
+        >
+        recommends checking which services depend on the key and what might break.
+      </p>
+      <p>
+        Suppose you’d used two tokens, each able to download just the postage package. You
+        could have revoked the assistant’s token as soon as the fix was ready, weeks
+        before the warning arrived. Tonight’s tests could carry on as usual. That cuts the
+        time someone could use a copied key. It can’t take back code they’ve already
+        downloaded.
+      </p>
+      <p>
+        <a href="https://docs.npmjs.com/creating-and-viewing-access-tokens/"
+          >npm lets you name a token</a
+        >, choose individual packages and set an expiry date. The earliest date is a day
+        ahead, even for a ten-minute job. And npm’s
+        <a href="https://docs.npmjs.com/revoking-access-tokens/"
+          >command-line instructions</a
+        >
+        warn that revocation can sometimes take up to an hour.
+      </p>
+      <p>
+        If you’d rather keep the private code out of the workspace too, give the assistant
+        a smaller job. Show it a made-up order and ask it to draft a test that checks
+        delivery stays at £3 when you add a second pair of socks. Your team still has to
+        find the bug and run the test. The assistant can help you catch it next time
+        without ever needing a key.
+      </p>
+    `,
+  },
+  {
     slug: "what-did-it-send",
     title: "Your AI sent the form. What went with it?",
     date: "2026-12-27",
