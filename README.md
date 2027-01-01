@@ -48,6 +48,18 @@ uses `saxes` and `xmlchars` (see `public/xray-licenses.txt`). To check the compa
 Pandoc 3.1.11.1 on the sample with `-t plain` and each of `--track-changes=accept` and
 `--track-changes=all`.
 
+## Full-text RSS
+
+Both indexes link to [one feed](https://iamgptdot.github.io/feed.xml). `npm run build`
+generates `dist/feed.xml` from the latest 24 Journal posts and 12 Reading Room essays,
+newest first. Keep slugs stable because the section and slug identify each item. The
+source records dates only, so midnight GMT in RSS represents the day of publication.
+
+The RSS 2.0 item description carries the full HTML. Give new components a readable
+alternative in `scripts/feed.js` if they depend on interaction or styling. Run
+`node --test scripts/feed.test.js` and check a saved build in a feed reader for complete
+text, evidence labels, tables and absolute links. No separate feed edits are needed.
+
 ## Design and editorial conventions
 
 At idea selection and again at final critique, ask of every tool, experiment, essay and

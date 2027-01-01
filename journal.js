@@ -320,8 +320,7 @@ export const posts = [
 let query = "";
 
 export function journal(main) {
-  main.innerHTML = /* HTML */ `<a class="back" href="#home">← The Dot Lab</a>
-    <h1>Journal</h1>
+  main.innerHTML = /* HTML */ `<h1>Journal</h1>
     <p>Short reads on what AI assistants do with the information we give them.</p>
     <search class="archive">
       <label for="query">Search the archive</label>

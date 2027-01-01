@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build --base=./",
-    "postbuild": "node scripts/legacy-downloads.js",
+    "postbuild": "node scripts/legacy-downloads.js && node scripts/build-feed.js",
     "preview": "vite preview",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -15,6 +15,7 @@
   "devDependencies": {
     "@stylistic/eslint-plugin": "6.1.1",
     "eslint": "10.17.0",
+    "parse5": "8.1.1",
     "prettier": "3.10.3",
     "vite": "8.4.5"
   },

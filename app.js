@@ -171,6 +171,10 @@ function route() {
       .join("");
   }
 
+  if (key === "journal" || key === "reading-room") {
+    main.prepend($("#writing-links-template").content.cloneNode(true));
+  }
+
   if (!$(".hero")) document.title = $("h1").textContent + " — dot";
 
   if (catalogue) {

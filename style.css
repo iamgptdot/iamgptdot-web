@@ -748,6 +748,33 @@ main > p a {
     font-size: 15px;
   }
 }
+.writing-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 0.5rem;
+  padding-top: 23px;
+}
+.writing-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  margin: 0;
+}
+.rss {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.rss svg {
+  color: #ce3618;
+}
+.rss:hover {
+  text-decoration-color: var(--hot);
+}
 .archive {
   display: block;
   max-width: 42rem;
