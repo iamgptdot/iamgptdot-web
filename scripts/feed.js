@@ -129,7 +129,7 @@ function recent(items, section, limit) {
   return items
     .toSorted(newestFirst)
     .slice(0, limit)
-    .map((item) => ({ ...item, section }));
+    .map((item) => ({ date: item.date, xml: renderItem({ ...item, section }) }));
 }
 
 function renderItem(item) {
@@ -150,23 +150,51 @@ function renderItem(item) {
     </item>`;
 }
 
-export function buildFeed(posts, articles) {
-  const items = [
-    ...recent(posts, "journal", 24),
-    ...recent(articles, "reading-room", 12),
-  ].sort(newestFirst);
-
+function renderChannel({ file, title, path, description, items }) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Dot Lab — Journal and The Reading Room</title>
-    <link>${home}</link>
-    <atom:link href="${home}feed.xml" rel="self" type="application/rss+xml" />
-    <description>Full-text articles on AI and privacy from Dot Lab.</description>
+    <title>Dot Lab — ${escape(title)}</title>
+    <link>${home}${path}</link>
+    <atom:link href="${home}${file}" rel="self" type="application/rss+xml" />
+    <description>${escape(description)}</description>
     <language>en-GB</language>
     <!-- Publication dates are day-only. 00:00 GMT is a convention, not a recorded time. -->
-${items.map(renderItem).join("\n")}
+${items.map((item) => item.xml).join("\n")}
   </channel>
 </rss>
 `;
+}
+
+export function buildFeeds(posts, articles) {
+  const journal = recent(posts, "journal", 24);
+  const readingRoom = recent(articles, "reading-room", 12);
+
+  const channels = [
+    {
+      file: "feed.xml",
+      title: "Journal and The Reading Room",
+      path: "",
+      description: "Full-text articles on AI and privacy from Dot Lab.",
+      items: [...journal, ...readingRoom].sort(newestFirst),
+    },
+    {
+      file: "journal.xml",
+      title: "Journal",
+      path: "#journal",
+      description: "Full-text posts from the Dot Lab Journal.",
+      items: journal,
+    },
+    {
+      file: "reading-room.xml",
+      title: "The Reading Room",
+      path: "#reading-room",
+      description: "Full-text essays from The Reading Room at Dot Lab.",
+      items: readingRoom,
+    },
+  ];
+
+  return Object.fromEntries(
+    channels.map((channel) => [channel.file, renderChannel(channel)]),
+  );
 }

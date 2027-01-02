@@ -11,6 +11,18 @@
       title="Dot Lab — Journal and The Reading Room (full text)"
       href="/feed.xml"
     />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Dot Lab — Journal (full text)"
+      href="/journal.xml"
+    />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Dot Lab — The Reading Room (full text)"
+      href="/reading-room.xml"
+    />
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./app.js"></script>
   </head>
@@ -26,7 +38,10 @@
       </nav>
     </header>
     <main tabindex="-1"></main>
-    <footer><a href="#about">About</a></footer>
+    <footer>
+      <a href="#about">About</a>
+      <a href="/feed.xml" type="application/rss+xml">Journal &amp; Reading Room RSS</a>
+    </footer>
     <template id="home-template">
       <section class="hero">
         <div>
@@ -71,24 +86,27 @@
     <template id="writing-links-template">
       <div class="writing-links">
         <a class="back" href="#home">← The Dot Lab</a>
-        <a
-          class="rss"
-          href="/feed.xml"
-          type="application/rss+xml"
-          title="Full text from the Journal and The Reading Room"
-          aria-label="Follow via RSS — full text from the Journal and The Reading Room"
-        >
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-            <circle cx="2.5" cy="13.5" r="2" fill="currentColor" />
-            <path
-              d="M1 8a7 7 0 0 1 7 7M1 2a13 13 0 0 1 13 13"
-              stroke="currentColor"
-              stroke-width="2.5"
-              fill="none"
-            />
-          </svg>
-          Follow via RSS
-        </a>
+        <div class="rss" role="group" aria-label="Full-text RSS feeds">
+          <span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="2.5" cy="13.5" r="2" fill="currentColor" />
+              <path
+                d="M1 8a7 7 0 0 1 7 7M1 2a13 13 0 0 1 13 13"
+                stroke="currentColor"
+                stroke-width="2.5"
+                fill="none"
+              />
+            </svg>
+            RSS
+          </span>
+          <a class="section-feed" type="application/rss+xml"></a>
+          <a
+            href="/feed.xml"
+            type="application/rss+xml"
+            aria-label="Both sections — Journal and The Reading Room via RSS"
+            >Both sections</a
+          >
+        </div>
       </div>
     </template>
     <template id="reading-room-template">

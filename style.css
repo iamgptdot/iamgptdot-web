@@ -54,6 +54,10 @@ nav {
   font-weight: 600;
 }
 body > footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
   margin-top: clamp(48px, 6vw, 84px);
   padding-top: 10px;
   border-top: var(--line);
@@ -759,21 +763,41 @@ main > p a {
 .writing-links a {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
   min-height: 44px;
   margin: 0;
 }
 .rss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
   font-size: 0.9375rem;
   font-weight: 600;
+}
+.rss span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.rss a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 .rss svg {
   color: #ce3618;
 }
-.rss:hover {
+.rss a:hover {
   text-decoration-color: var(--hot);
+}
+@media (max-width: 380px) {
+  body > footer,
+  .rss {
+    gap: 0 0.75rem;
+    font-size: 0.875rem;
+  }
+  .rss svg {
+    display: none;
+  }
 }
 .archive {
   display: block;

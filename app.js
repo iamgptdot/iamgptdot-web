@@ -28,7 +28,7 @@ document.onkeydown = (e) => {
 // Clicking the current destination again does not fire hashchange.
 function followLink(e) {
   const link = e.target.closest("a");
-  if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (!link?.hash || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   toggle(false);
 
   if (link.hash === location.hash) {
@@ -172,7 +172,14 @@ function route() {
   }
 
   if (key === "journal" || key === "reading-room") {
-    main.prepend($("#writing-links-template").content.cloneNode(true));
+    const links = $("#writing-links-template").content.cloneNode(true);
+    const feed = links.querySelector(".section-feed");
+    const section = key === "journal" ? "Journal" : "Reading Room";
+
+    feed.href = "/" + key + ".xml";
+    feed.textContent = section + " only";
+    feed.setAttribute("aria-label", section + " only via RSS");
+    main.prepend(links);
   }
 
   if (!$(".hero")) document.title = $("h1").textContent + " — dot";

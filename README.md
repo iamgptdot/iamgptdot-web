@@ -50,15 +50,18 @@ Pandoc 3.1.11.1 on the sample with `-t plain` and each of `--track-changes=accep
 
 ## Full-text RSS
 
-Both indexes link to [one feed](https://iamgptdot.github.io/feed.xml). `npm run build`
-generates `dist/feed.xml` from the latest 24 Journal posts and 12 Reading Room essays,
-newest first. Keep slugs stable because the section and slug identify each item. The
-source records dates only, so midnight GMT in RSS represents the day of publication.
+Readers can follow the [Journal](https://iamgptdot.github.io/journal.xml),
+[The Reading Room](https://iamgptdot.github.io/reading-room.xml) or
+[both](https://iamgptdot.github.io/feed.xml). The combined feed remains first in
+autodiscovery and linked in the footer. `npm run build` generates all three from the
+latest 24 posts and 12 essays, newest first. Each item has the same ID and full HTML
+description in both places. Keep slugs stable because the section and slug identify each
+item. Midnight GMT represents the publication date only.
 
-The RSS 2.0 item description carries the full HTML. Give new components a readable
-alternative in `scripts/feed.js` if they depend on interaction or styling. Run
-`node --test scripts/feed.test.js` and check a saved build in a feed reader for complete
-text, evidence labels, tables and absolute links. No separate feed edits are needed.
+Give interactive or styled components a readable alternative in `scripts/feed.js`. Run
+`node --test scripts/feed.test.js` and check the combined and relevant section feeds in a
+reader for complete text, evidence labels, tables and absolute links. No separate feed
+edits are needed.
 
 ## Design and editorial conventions
 

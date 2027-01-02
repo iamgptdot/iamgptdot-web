@@ -1,6 +1,8 @@
 import { writeFileSync } from "node:fs";
 import { articles } from "../articles.js";
 import { posts } from "../journal.js";
-import { buildFeed } from "./feed.js";
+import { buildFeeds } from "./feed.js";
 
-writeFileSync("dist/feed.xml", buildFeed(posts, articles));
+for (const [file, xml] of Object.entries(buildFeeds(posts, articles))) {
+  writeFileSync("dist/" + file, xml);
+}
